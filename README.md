@@ -9,6 +9,15 @@ Both experiments use the same pinned BabyBear arithmetic and exact comparisons.
 
 This is an independent project, unaffiliated with OpenAI, RISC Zero, or Succinct.
 
+**Current paper result:** an [executable five-query template](docs/routed-template.md)
+now includes full Hermite repair and actual shared endpoint routing. All 64
+independent 4,096-point Walsh outputs match the direct transform. Its exact
+18,624 shorter-axis calls exceed the direct batch's 768 calls, so this instance
+does not pass the saving gate. Searches of 156 small schedules and 11,685
+expanded schedules, plus a separate astronomical paper-bound certificate,
+are published with their limits. The full
+saving recursion and cyclic-NTT bridge remain unfinished.
+
 **Confirmed complete-proof result:** the [synthetic STARK series](results/stark.md)
 finds 1.50x–1.77x median warm speedups and 1.47x–1.75x fresh-HAL speedups across
 six Native workload/thread configurations. All 600 timed proofs verify and match
@@ -41,6 +50,8 @@ for the missing steps and a reproducible, bounded parameter screen.
 - Genuine synthetic STARK generation and verification through the pinned CPU
   HAL, with Native, Fused and coset-only candidates in fixed Rayon pools.
 - A reusable, forward-only Newton–Toeplitz research control.
+- A complete one-level five-query Walsh template with actual shared routing,
+  exact arithmetic/storage accounting, and a separate strict recursion-budget checker.
 - Dense-DFT, basis-vector, larger differential, convolution, and input-validation tests.
 - A serial-batch benchmark with raw samples, setup cost, warm/cold application
   timings, logical buffer sizes, and a radix-2 operation-count model.
@@ -61,6 +72,8 @@ GPU, account, API key, or private input is needed.
 git clone https://github.com/Aevumist/finite-fourier-lab.git
 cd finite-fourier-lab
 cargo test --locked
+cargo run --release --locked --bin paper-template -- --seed 20261203
+python3 scripts/paper_template_budget.py --include-paper-bound
 cargo run --release --locked --bin ntt-compare -- \
   --min-log 4 --max-log 16 --repeats 11 --batch 4 \
   --output results/planned-run-1.json
@@ -130,12 +143,14 @@ control does not establish a performance bound for other constructions from the 
 
 ## Research direction
 
-1. Attribute remaining complete-proof costs before changing another phase.
-   Existing uninstrumented confirmation results are preserved as the reference.
-2. Test the selected HAL in actual zkVM and application workloads. A synthetic
-   circuit's measured speedup does not directly establish an application result.
-3. Screen additional paper-derived components using exact operation and memory
-   costs, including the finite template's saving inequality.
+1. Construct a runnable paper template that passes the finite saving inequality.
+   The implemented shared-routing instance supplies a complete correctness and
+   cost reference; its q=2 charging schedule cannot win by adding more pencils.
+2. Implement the admitted template's recursion and the convolution/Toeplitz
+   route to cyclic transforms, with complete arithmetic and workspace costs.
+3. Compare a correct cyclic candidate with the existing operator and complete
+   STARK baselines. Further conventional proof-phase profiling and actual zkVM
+   workloads are separate engineering work, not prerequisites to paper reproduction.
 
 KoalaBear/SP1, GPU kernels, actual zkVM integration and the new saving recursion
 remain future work. The experimental CPU HAL wrapper and synthetic core STARK

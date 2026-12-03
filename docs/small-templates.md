@@ -1,5 +1,10 @@
 # Small predictors and exact repair: a bounded experiment
 
+The later [five-query routed template](routed-template.md) executes the missing
+shared endpoint construction and the complete one-level repair. It is exact
+but fails the saving inequality. The three-query results below remain valid
+as the earlier, narrower experiment.
+
 The conservative count-window screen in [paper-vs-kernel.md](paper-vs-kernel.md)
 does not identify the first possible small predictor. The paper explicitly gives
 a three-query binary example with window [1,2]. This experiment instantiates its
@@ -186,9 +191,11 @@ row map and shared routing call is still required. Neither this checker nor
 the prior screen constructs the routing Gram matrix or verifies the complete
 `sigma/W < A^theta` inequality. Those missing costs prevent a speedup claim.
 
-The useful next paper experiment would be an explicit small cubic predictor
-with a completely costed routing schedule. Repeating the three-query repairs
-above as a large CPU benchmark would not answer that question.
+The later five-query experiment now supplies an explicit cubic predictor and
+completely costed routing schedule. Its 18,624 calls for 64 inputs exceed the
+direct budget, and a schedule-specific q=2 obstruction guides subsequent
+candidate selection. Repeating the three-query repairs above as a large CPU
+benchmark would not answer that remaining question.
 
 [repair]: https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/preprints/The-logarithmic-exponent-of-finite-Fourier-transforms-November-24-2026/build/repair.tex
 [kernel]: https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/preprints/The-logarithmic-exponent-of-finite-Fourier-transforms-November-24-2026/build/kernel.tex

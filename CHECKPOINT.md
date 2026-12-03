@@ -1,13 +1,22 @@
-# Experiment status: pipeline and complete synthetic STARK confirmed
+# Experiment status: routed paper template executed; saving gate not met
 
-The candidate comparison and complete synthetic STARK confirmation stage are
-complete. Native remains the default. Source, raw measurements and reports are
-public; the earlier standalone PlannedNtt and paper-control results are preserved.
+The paper track now has a complete one-level five-query template with actual
+shared routing and full Hermite repair. All 262,144 output entries match the
+independent Walsh reference. The template uses 18,624 axis calls versus 768 for
+direct transforms, so its strict saving gate fails. The full saving recursion
+and cyclic-NTT bridge are still unfinished. See the [construction and results](docs/routed-template.md),
+[executed ledger](results/paper-template.json), and [parameter budget](results/paper-template-budget.json).
+
+The conventional candidate comparison and complete synthetic STARK confirmation
+stage remain complete. Native remains the default. The earlier measurements are
+preserved; no new complete-proof performance claim follows from the paper work.
 
 ## Confirmed evidence
 
 | Scope | Result | Evidence |
 | --- | --- | --- |
+| Routed paper template | Complete prediction, repair and shared endpoints are exact; 291 calls/input versus A=12, so no saving | [Report](docs/routed-template.md), [executed ledger](results/paper-template.json) |
+| Finite parameter checks | 156 small and 11,685 expanded schedules fail; a separate astronomical conditional call bound passes theta=3/4 without array execution | [Budget](results/paper-template-budget.json) |
 | Serial polynomial pipeline | Native median speedups 5.071x, 5.531x and 4.986x at input logs 10/14/18; faster than Fused in every size/process pair | [Report](results/pipeline.md), [raw series](results/pipeline-linux-x86_64.json) |
 | Complete synthetic STARK, Native | Six configuration medians: 1.502x–1.775x warm, 1.469x–1.746x fresh-HAL speedup | [Report](results/stark.md), [raw series](results/synthetic-stark-linux-x86_64.json) |
 | Complete-proof controls | Fused also gives substantial gains; coset-only gives about 1.2%–1.3% median warm speedup, with variable four-thread observations | [Ablations](results/stark.md#ablations-what-supplies-the-proof-improvement) |
@@ -20,6 +29,13 @@ Both series retain all raw samples and exact source/build fingerprints.
 
 ## Selected implementation and validation
 
+The current paper change passed 49 root Rust tests, formatting and strict
+Clippy. Its new coverage includes complete routed outputs, exact operation
+ledgers, multi-column endpoint mappings, cross-label cancellation and invalid
+buffer/CLI rejection. The Python budget checks passed for both search bounds
+and the optional conditional paper-bound certificate. No integration source
+or dependency was changed for this research step.
+
 The [integration package](integration/README.md) uses the actual pinned prover
 and verifier, including Merkle commitments and DEEP/FRI. The candidate HAL is
 selectable as Native, Fused or coset-only. Native/Fused preserve upstream native
@@ -30,8 +46,8 @@ Native is selected from its clear pipeline result and confirmed complete-proof
 improvement over upstream. The proof ablations do not establish a robust 5%
 Native-over-Fused advantage across configurations; Fused remains a useful control.
 
-Root 39 tests and integration 4 tests passed; both packages passed formatting
-and strict Clippy. Integration tests cover all candidates with exact valid seals,
+The earlier proof checkpoint passed 39 root tests and 4 integration tests, plus
+formatting and strict Clippy for both packages. Its integration tests cover all candidates with exact valid seals,
 wrong root/length, corrupt seals and invalid-product rejection. No dependency or
 unsafe block was added in this continuation. Independent reviews found no
 correctness blocker, source mismatch or numerical-summary discrepancy.
@@ -40,17 +56,20 @@ The pipeline measured source commit is
 `5d7699d8820bad0942ef951d2a16d551e4f85223abd0f2d38dfd6ee083661167`.
 The complete STARK measured source commit is
 `bd3774a85885c41b42b9276939fc8484dd19fc2d9e60a9ffbfab7759a0225870`.
-Later reporting commits do not change the measured executable source.
+Later reporting commits do not change the measured executable source. The new
+paper implementation is a separate executable; it is not in the measured HAL.
 
 ## Remaining research
 
-1. Profile the complete proof by phase before selecting further changes. Exact
-   remaining shares of NTTs, hashing, constraints, FRI and allocation are unknown.
-2. Evaluate actual zkVM/application workloads and other hosts, particularly ARM.
-   Their speedups and memory behavior have not been measured here.
-3. Treat SP1, GPU and the paper's full saving recursion as separate work. The
-   [small-template experiment](docs/small-templates.md) remains a bounded negative
-   result for those schedules, not a general impossibility result.
+1. Find and execute a finite paper template with an actual strict saving. The
+   implemented q=2 route's charged-common-transform budget has a specific
+   obstruction; merely tuning more instances of that schedule is insufficient.
+2. Implement the admitted template's recursion, then the cyclic-NTT convolution
+   bridge. A numerical planner or symbolic budget certificate does not execute
+   these algorithms.
+3. Use the existing conventional operator and STARK evidence as comparison
+   baselines. Actual zkVM/application workloads, ARM, SP1, GPU and additional
+   conventional phase profiling remain separate work.
 
 This circuit proves a committed multiplication trace for fixed public operands.
 It does not establish zkVM, Groth16, production-security or witness-masking

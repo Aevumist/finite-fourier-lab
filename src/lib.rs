@@ -1,4 +1,6 @@
 //! Exact BabyBear transforms and a bounded Newton–Toeplitz research control.
+pub mod paper;
+mod paper_routing;
 mod planned;
 pub use planned::PlannedNtt;
 mod radix4;

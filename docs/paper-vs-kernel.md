@@ -1,5 +1,10 @@
 # The paper's saving and the measured NTT control
 
+The later [routed five-query experiment](routed-template.md) now executes
+prediction, full Hermite repair and shared endpoints in one complete template.
+It is correct but fails the finite saving inequality. The full saving recursion
+and cyclic convolution bridge described below remain unimplemented.
+
 The initial Newton–Toeplitz experiment measures one classical realization of a
 factorization used in the paper. It does not implement the construction that
 produces the paper's claimed logarithmic exponent. Its slowdown therefore
