@@ -12,7 +12,13 @@ fn command() -> Command {
     command
 }
 
-fn check_report(original: &[u8], path: &Path, schedule: &str, candidate_label: &str) -> Value {
+fn check_report(
+    original: &[u8],
+    path: &Path,
+    schedule: &str,
+    candidate_label: &str,
+    reference: &str,
+) -> Value {
     let report: Value = serde_json::from_slice(original).unwrap();
     let mut keys: Vec<_> = report
         .as_object()
@@ -52,7 +58,16 @@ fn check_report(original: &[u8], path: &Path, schedule: &str, candidate_label: &
     keys.sort_unstable();
     allowed.sort_unstable();
     assert_eq!(keys, allowed);
-    assert_eq!(report["schema"], "finite-fourier-lab/synthetic-stark-v2");
+    assert_eq!(report["schema"], "finite-fourier-lab/synthetic-stark-v3");
+    let baseline_label = match reference {
+        "upstream" => "Unmodified CpuHal<BabyBear>",
+        "native" => "cached NativeNtt radix-2",
+        _ => panic!("unexpected reference"),
+    };
+    assert!(report["baseline"]
+        .as_str()
+        .unwrap()
+        .contains(baseline_label));
     assert!(report["candidate"]
         .as_str()
         .unwrap()
@@ -71,11 +86,12 @@ fn check_report(original: &[u8], path: &Path, schedule: &str, candidate_label: &
     assert_eq!(report["proof_bytes"].as_u64().unwrap() % 4, 0);
     assert!(report["candidate_cache_payload_bytes"].as_u64().unwrap() > 0);
     let config = report["config"].as_object().unwrap();
-    assert_eq!(config.len(), 5);
+    assert_eq!(config.len(), 6);
     for key in ["log_n", "repeats", "threads", "seed"] {
         assert!(config[key].is_u64());
     }
     assert_eq!(config["schedule"], schedule);
+    assert_eq!(config["reference"], reference);
     assert_eq!(
         report["rustc"],
         Value::from(option_env!("FINITE_FOURIER_RUSTC_VERSION").filter(|s| !s.is_empty()))
@@ -145,6 +161,7 @@ fn verified_reports_cover_all_schedules_and_only_public_metadata() {
         ("native", "NativeNtt radix-2"),
         ("fused", "Radix4Ntt fused"),
         ("coset-only", "cached bit-reversed powers of three only"),
+        ("shared-powers", "conventional shared powers"),
     ] {
         let path = directory.join(format!("{schedule}.json"));
         let mut process = command();
@@ -160,13 +177,34 @@ fn verified_reports_cover_all_schedules_and_only_public_metadata() {
         );
         assert!(output.stdout.is_empty());
         let original = fs::read(&path).unwrap();
-        let report = check_report(&original, &path, schedule, label);
+        // The omitted reference flag must retain the original upstream comparison.
+        let report = check_report(&original, &path, schedule, label, "upstream");
         let size = report["proof_bytes"].as_u64().unwrap();
         assert_eq!(*proof_bytes.get_or_insert(size), size);
         if schedule == "coset-only" {
             assert_eq!(report["candidate_cache_payload_bytes"], 4 * (1 << 10));
         }
     }
+    let native_reference_path = directory.join("native-reference.json");
+    let native_reference = command()
+        .args(["--reference", "native", "--schedule", "fused", "--output"])
+        .arg(&native_reference_path)
+        .output()
+        .unwrap();
+    assert!(
+        native_reference.status.success(),
+        "native reference: {}",
+        String::from_utf8_lossy(&native_reference.stderr)
+    );
+    assert!(native_reference.stdout.is_empty());
+    let native_reference_report = check_report(
+        &fs::read(&native_reference_path).unwrap(),
+        &native_reference_path,
+        "fused",
+        "Radix4Ntt fused",
+        "native",
+    );
+    assert_eq!(native_reference_report["proof_bytes"].as_u64(), proof_bytes);
     let path = directory.join("native.json");
     let original = fs::read(&path).unwrap();
     let second = command().arg("--output").arg(&path).output().unwrap();
@@ -181,9 +219,10 @@ fn verified_reports_cover_all_schedules_and_only_public_metadata() {
     assert!(!missing.status.success());
     assert!(String::from_utf8_lossy(&missing.stderr)
         .contains("output parent must be an existing directory"));
-    for schedule in ["native", "fused", "coset-only"] {
+    for schedule in ["native", "fused", "coset-only", "shared-powers"] {
         fs::remove_file(directory.join(format!("{schedule}.json"))).unwrap();
     }
+    fs::remove_file(native_reference_path).unwrap();
     fs::remove_dir(directory).unwrap();
 }
 
@@ -195,6 +234,11 @@ fn invalid_cli_arguments_are_rejected() {
             "schedule must be native, fused, or coset-only",
         ),
         (vec!["--schedule"], "missing value for --schedule"),
+        (
+            vec!["--reference", "unknown"],
+            "reference must be upstream or native",
+        ),
+        (vec!["--reference"], "missing value for --reference"),
         (vec!["--log", "9"], "log must be in 10..=16"),
         (vec!["--log", "17"], "log must be in 10..=16"),
         (vec!["--repeats", "4"], "repeats must be odd and in 3..=11"),

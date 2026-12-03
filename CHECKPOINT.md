@@ -1,4 +1,19 @@
-# Experiment status: finite template reduced; saving gate not met
+# Experiment status: incremental proof savings; paper saving gate not met
+
+The new conventional `shared-powers` HAL schedule has a separate
+[complete-proof confirmation](results/shared-powers.md). Relative to the existing
+Native implementation at 65,536 rows, final median warm reductions are 7.58% with
+one thread and 5.50% with four; fresh-HAL reductions are 8.40% and 11.96%.
+A direct four-thread comparison with original CpuHal measures 1.819x warm speedup.
+All 360 timed and 51 warmup/oracle proofs in that final series verify; all candidate
+and timed reference seals match the original upstream oracle exactly. Small
+multithreaded results are variable, so Native remains the default and the new
+schedule is explicit. No paper saving-recursion claim follows from this result.
+
+The [raw study](results/shared-powers-linux-x86_64.json) preserves exploration,
+final confirmation, both reference identities, noisy same-implementation controls,
+method profiles, and source/build fingerprints. The added powers table is local
+to one HAL call and costs 1 MiB of temporary field payload at the larger size.
 
 The finite-template track compares paired routing, ordinary symmetric recurrence,
 and a common-partial-basis recurrence, with the same one-check first-order
@@ -17,9 +32,9 @@ bridge are unfinished. See the [construction and results](docs/routed-template.m
 [historical Hermite ledger](results/paper-template-hermite.json), and
 [unchanged symbolic parameter budget](results/paper-template-budget.json).
 
-The conventional candidate comparison and complete synthetic STARK confirmation
-stage remain complete. Native remains the default. The earlier measurements are
-preserved; no new complete-proof performance claim follows from the paper work.
+The earlier conventional NTT and complete synthetic STARK measurements are
+preserved. The new point-evaluation result above is a separate engineering step;
+the finite-template work itself supplies no new complete-proof performance claim.
 
 ## Confirmed evidence
 
@@ -29,17 +44,26 @@ preserved; no new complete-proof performance claim follows from the paper work.
 | Finite parameter checks | 156 small and 11,685 expanded schedules fail; a separate astronomical conditional call bound passes theta=3/4 without array execution | [Budget](results/paper-template-budget.json) |
 | Serial polynomial pipeline | Native median speedups 5.071x, 5.531x and 4.986x at input logs 10/14/18; faster than Fused in every size/process pair | [Report](results/pipeline.md), [raw series](results/pipeline-linux-x86_64.json) |
 | Complete synthetic STARK, Native | Six configuration medians: 1.502x–1.775x warm, 1.469x–1.746x fresh-HAL speedup | [Report](results/stark.md), [raw series](results/synthetic-stark-linux-x86_64.json) |
+| Complete synthetic STARK, shared powers versus Native | At 65,536 rows: 7.58%/5.50% median warm reductions with 1/4 threads; 8.40%/11.96% fresh-HAL reductions | [Report](results/shared-powers.md), [raw study](results/shared-powers-linux-x86_64.json) |
 | Complete-proof controls | Fused also gives substantial gains; coset-only gives about 1.2%–1.3% median warm speedup, with variable four-thread observations | [Ablations](results/stark.md#ablations-what-supplies-the-proof-improvement) |
 | Proof bytes | Unchanged: 113,380 bytes at 8,192 rows; 145,764 bytes at 65,536 rows | [Size, verification and memory](results/stark.md#proof-size-verification-and-memory) |
 
-The proof series contains 30 independent serial processes, 600 timed proofs and
+The historical Native proof series contains 30 independent serial processes, 600 timed proofs and
 60 warmup proofs. Every generated proof verifies. All 600 timed proofs and 30
 candidate warmup proofs equal their corresponding verified baseline warmup seal.
-Both series retain all raw samples and exact source/build fingerprints.
+Those historical series retain all raw samples and exact source/build fingerprints.
 
 ## Selected implementation and validation
 
-The current finite-template change passed 56 root Rust tests, formatting, and
+The new point-evaluation and measurement changes passed 56 root tests and 13
+integration test executions, formatting, and all-target strict Clippy for both
+packages. The new independent arithmetic tests cover equal/general extension
+points, zero/one/minus-one, reordered and repeated IDs, one/four-thread chunking,
+fallbacks, and invalid-input rejection before output mutation. All four schedules
+are covered by complete-proof rejection and exact-seal tests. The separate profiler
+keeps instrumentation out of ordinary benchmark timings.
+
+The preceding finite-template change passed 56 root Rust tests, formatting, and
 strict Clippy. The release CLI executed and verified all three strategies with the
 same seed and source fingerprints. Tests also cover the default CLI strategy,
 a second seed, independent predictor/correction and changed-basis oracles, all query-sign patterns,
@@ -47,13 +71,14 @@ exact arithmetic/movement/storage ledgers, multi-column endpoint/product
 mappings, width-one/width-two conjugation, exhaustive smallest-basis cancellation, and invalid buffer/argument
 rejection. The unchanged Python budget and its earlier search/certificate
 evidence remain applicable only to their declared symbolic schedule. No integration source
-or dependency was changed for this research step.
+or dependency was changed for that finite-template research step.
 
 The [integration package](integration/README.md) uses the actual pinned prover
 and verifier, including Merkle commitments and DEEP/FRI. The candidate HAL is
-selectable as Native, Fused or coset-only. Native/Fused preserve upstream native
+selectable as Native, Fused, coset-only or shared powers. Native/Fused preserve upstream native
 ordering and row-parallel expansion/evaluation boundaries. Coset-only delegates
 both NTT operations entirely to unmodified CpuHal.
+Shared powers keeps the Native NTT path and changes arbitrary point evaluation.
 
 Native is selected from its clear pipeline result and confirmed complete-proof
 improvement over upstream. The proof ablations do not establish a robust 5%
@@ -69,8 +94,9 @@ The pipeline measured source commit is
 `5d7699d8820bad0942ef951d2a16d551e4f85223abd0f2d38dfd6ee083661167`.
 The complete STARK measured source commit is
 `bd3774a85885c41b42b9276939fc8484dd19fc2d9e60a9ffbfab7759a0225870`.
-Later reporting commits do not change the measured executable source. The new
-paper implementation is a separate executable; it is not in the measured HAL.
+Reporting changes for those historical series do not change their measured source.
+The newer point-evaluation series identifies its own exact source and executable
+hashes. The paper implementation remains a separate executable outside the HAL.
 
 ## Remaining research
 
@@ -93,8 +119,9 @@ proofs, not executed Fourier templates or general impossibility results.
    bridge. A numerical planner or symbolic budget certificate does not execute
    these algorithms.
 3. Use the existing conventional operator and STARK evidence as comparison
-   baselines. Actual zkVM/application workloads, ARM, SP1, GPU and additional
-   conventional phase profiling remain separate work.
+   baselines. The new profile identifies LDE and hashing as substantial remaining
+   work, but no further savings are measured. Actual zkVM/application workloads,
+   ARM, SP1 and GPU remain separate work.
 
 This circuit proves a committed multiplication trace for fixed public operands.
 It does not establish zkVM, Groth16, production-security or witness-masking

@@ -19,7 +19,10 @@ separate public product list.
 
 ## Candidate schedules
 
-Every run compares unmodified `CpuHal<BabyBear>` against one selected candidate.
+By default, a run compares unmodified `CpuHal<BabyBear>` against one selected
+candidate. `--reference native` instead measures incremental changes against the
+existing optimized Native HAL. The independent upstream seal and verifier remain
+the correctness oracle in either case.
 All candidates cache bit-reversed powers of three for the coset shift.
 
 | `--schedule` | Native forward/inverse transforms | Purpose |
@@ -27,16 +30,21 @@ All candidates cache bit-reversed powers of three for the coset shift.
 | `native` (default) | Reusable `NativeNtt` radix-2 plans | Cached native-order candidate |
 | `fused` | Reusable `Radix4Ntt` fused-stage plans | Alternative transform schedule |
 | `coset-only` | Unmodified `CpuHal` methods, with no NTT plans | Isolate coset-factor reuse |
+| `shared-powers` | Reusable `NativeNtt` radix-2 plans | Share a local powers table for equal-point polynomial evaluation; otherwise use Horner |
 
 Native and fused candidates retain upstream native ordering and the two separate
 row-parallel expansion/evaluation stages. Coset-only delegates those entire
-methods to upstream. Every other HAL operation is unchanged. The same fixed
+methods to upstream. Shared powers retains the Native transform implementation
+and changes only arbitrary point evaluation: at least two equal points and
+length at least 1,024 use a bounded parallel local powers table. It adds `16n`
+temporary field bytes per eligible call, without retaining the table across calls.
+Every other HAL operation is unchanged. The same fixed
 Rayon pool runs both backends. Extension-field NTTs in this prover are already
 represented by four base-field rows. Candidate selection is an experimental
 setting; this package alone does not establish a performance winner.
 
 Every measured seal is verified and required to match the upstream seal exactly.
-All three candidates are covered by tests that reject a wrong operand commitment,
+All four candidates are covered by tests that reject a wrong operand commitment,
 a wrong trace length, a modified seal and an invalid product. A match covers both
 proof bytes and proof size; no smaller-proof claim follows from an equivalent
 kernel.
@@ -61,6 +69,11 @@ Use `--schedule fused` or `--schedule coset-only` with separate output files to
 measure the alternatives against the same upstream baseline. Do not overlap
 performance runs with other benchmarks, builds or tests.
 
+To measure the new point-evaluation optimization against the current Native
+implementation, use `--schedule shared-powers --reference native`. Native remains
+the default because small multithreaded results are variable. To measure the same
+candidate directly against the original implementation, use `--reference upstream`.
+
 Warm timing follows one complete proof per backend. Cold timing constructs a new
 HAL for every proof and includes all on-demand plan/coset construction. Both
 include proof-buffer allocations/copies, constraints, Merkle commitments,
@@ -68,8 +81,9 @@ DEEP/FRI and seal generation. Both exclude fixture generation, the verifier's
 expected code-root preparation, verification and exact comparisons. Final seal
 and HAL/cache destruction is outside timing. Cold does not mean cache-flushed.
 
-The `synthetic-stark-v2` report records `config.schedule` and a matching candidate
-description. It retains every raw sample and reports within-process ratios of
+The `synthetic-stark-v3` report records `config.schedule`, `config.reference`, and
+matching backend descriptions. Historical v2 reports predate reference selection.
+The report retains every raw sample and gives within-process ratios of
 baseline and candidate medians. Quantiles use the lower empirical index
 `sorted[floor((sample_count - 1) * p)]`: with three samples, p10 is the minimum and
 p90 is the median. These descriptive fields are not confidence intervals or
@@ -84,6 +98,20 @@ OS/architecture, validated compiler identity, timings and logical sizes. They
 contain no hostnames, working paths, environment dumps, credentials or private
 inputs.
 
+## Locate costs separately
+
+```sh
+cargo run --release --locked --bin stark-profile -- \
+  --log 16 --threads 4 --repeats 3 --schedule shared-powers \
+  --output results/profile-1.json
+```
+
+This separate executable records inclusive HAL method times, call counts, NTT
+dimensions, and the whole-proof residual. It verifies every proof against the
+original upstream seal. Instrumentation affects its durations; use the ordinary
+benchmark for performance comparisons. Repeat limits for the profiler are 1–7.
+The ordinary unqualified `cargo run` continues to select `finite-fourier-stark`.
+
 ## Confirmed performance series
 
 The [complete synthetic STARK report](../results/stark.md) records three serial
@@ -93,6 +121,15 @@ coset-only controls at log 16 with 1/4 threads. Native's six configuration media
 show 1.502x–1.775x warm speedups and 1.469x–1.746x fresh-HAL speedups. All 600 timed
 proofs verify and match exactly. See the report for ranges, timing boundaries,
 source fingerprints, proof sizes and attribution limits.
+
+The subsequent [shared-powers study](../results/shared-powers.md) directly compares
+the new candidate with Native. At 65,536 rows, final median warm reductions are
+7.58% with one thread and 5.50% with four; fresh-HAL reductions are 8.40% and 11.96%.
+The final series contains 360 timed proofs, all verified and exactly equal to the
+upstream seal. The report preserves the noisy same-implementation control and
+individual small-workload regressions, and discloses the additional temporary
+1 MiB table at the larger size. This conventional optimization does not implement
+the finite-Fourier paper's saving recursion.
 
 ## Dependencies and provenance
 

@@ -1,0 +1,144 @@
+--- a/integration/src/hal.rs
++++ b/integration/src/hal.rs
+@@ -1 +1 @@
+-//! A CPU HAL that changes only native NTT calls and public coset-factor reuse.
++//! A CPU HAL with explicit conventional transform and point-evaluation candidates.
+@@ -28,0 +29 @@
++    Horner,
+@@ -36,0 +38 @@
++            Self::Horner => "Cached NativeNtt radix-2 transforms and coset factors with classical Horner point evaluation; conventional optimization, not the paper's saving recursion",
+@@ -49 +51,2 @@
+-            _ => Err("schedule must be native, fused, or coset-only"),
++            "horner" => Ok(Self::Horner),
++            _ => Err("schedule must be native, fused, or coset-only; experimental option: horner"),
+@@ -62 +65,3 @@
+-            CandidateSchedule::Native => NativeNtt::new(n).map(Self::Native),
++            CandidateSchedule::Native | CandidateSchedule::Horner => {
++                NativeNtt::new(n).map(Self::Native)
++            }
+@@ -244,0 +250,38 @@
++    fn batch_evaluate_any(
++        &self,
++        coeffs: &CpuBuffer<Fp>,
++        poly_count: usize,
++        which: &CpuBuffer<u32>,
++        xs: &CpuBuffer<Fp4>,
++        out: &CpuBuffer<Fp4>,
++    ) {
++        if self.schedule != CandidateSchedule::Horner {
++            self.base
++                .batch_evaluate_any(coeffs, poly_count, which, xs, out);
++            return;
++        }
++        assert!(poly_count > 0 && coeffs.size().is_multiple_of(poly_count));
++        let n = coeffs.size() / poly_count;
++        assert!(n.is_power_of_two());
++        assert_eq!(xs.size(), which.size());
++        assert_eq!(out.size(), which.size());
++        let which = which.as_slice();
++        assert!(which.iter().all(|&id| (id as usize) < poly_count));
++        let coeffs = coeffs.as_slice();
++        let xs = xs.as_slice();
++        let mut out = out.as_slice_mut();
++        (&which[..], &xs[..], &mut out[..])
++            .into_par_iter()
++            .for_each(|(&id, &x, out)| {
++                let start = n * id as usize;
++                let local = &coeffs[start..start + n];
++                // Initialize from the leading coefficient, avoiding one
++                // extension multiplication and every explicit power update.
++                let mut total = Fp4::from(local[n - 1]);
++                for &coefficient in local[..n - 1].iter().rev() {
++                    total = total * x + coefficient;
++                }
++                *out = total;
++            });
++    }
++
+@@ -257 +299,0 @@
+-        fn batch_evaluate_any(coeffs: &CpuBuffer<Fp>, poly_count: usize, which: &CpuBuffer<u32>, xs: &CpuBuffer<Fp4>, out: &CpuBuffer<Fp4>);
+@@ -273,0 +316,84 @@
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++    use risc0_zkp::core::hash::sha::Sha256HashSuite;
++    use std::panic::{catch_unwind, AssertUnwindSafe};
++
++    fn fixture(n: usize) -> Vec<Fp> {
++        let mut state = 73u64;
++        (0..n)
++            .map(|_| {
++                state = state.wrapping_mul(6364136223846793005).wrapping_add(1);
++                Fp::from_u64(state)
++            })
++            .collect()
++    }
++
++    #[test]
++    fn horner_matches_upstream_for_arbitrary_polynomials_and_extension_points() {
++        let suite = Sha256HashSuite::<BabyBear>::new_suite();
++        let baseline = CpuHal::new(suite.clone());
++        let candidate = PlannedCpuHal::new(suite, CandidateSchedule::Horner);
++        let extension = Fp4::from([
++            Fp::from_u64(3),
++            Fp::from_u64(5),
++            Fp::from_u64(7),
++            Fp::from_u64(11),
++        ]);
++        for n in [1, 2, 64, 1024] {
++            for coefficients in [vec![Fp::ZERO; 3 * n], vec![Fp::ONE; 3 * n], fixture(3 * n)] {
++                let coeffs = baseline.copy_from_elem("coeffs", &coefficients);
++                for (indices, points) in [
++                    (vec![], vec![]),
++                    (
++                        vec![2, 0, 1, 2, 0],
++                        vec![Fp4::ZERO, Fp4::ONE, extension, -extension, extension],
++                    ),
++                    (vec![2, 0, 2, 1], vec![extension; 4]),
++                ] {
++                    let which = baseline.copy_from_u32("which", &indices);
++                    let xs = baseline.copy_from_extelem("xs", &points);
++                    let expected = baseline.alloc_extelem("expected", indices.len());
++                    let actual =
++                        baseline.copy_from_extelem("actual", &vec![-Fp4::ONE; indices.len()]);
++                    baseline.batch_evaluate_any(&coeffs, 3, &which, &xs, &expected);
++                    candidate.batch_evaluate_any(&coeffs, 3, &which, &xs, &actual);
++                    assert_eq!(&*actual.as_slice(), &*expected.as_slice(), "n={n}");
++                    assert_eq!(&*coeffs.as_slice(), coefficients.as_slice());
++                    assert_eq!(&*which.as_slice(), indices.as_slice());
++                    assert_eq!(&*xs.as_slice(), points.as_slice());
++                }
++            }
++        }
++        assert_eq!(candidate.cache_payload_bytes(), 0);
++    }
++
++    #[test]
++    fn horner_rejects_invalid_shapes_and_indices_before_writing_output() {
++        let candidate = PlannedCpuHal::new(
++            Sha256HashSuite::<BabyBear>::new_suite(),
++            CandidateSchedule::Horner,
++        );
++        for (coefficient_count, poly_count, indices, point_count, output_count) in [
++            (4, 0, vec![0], 1, 1),
++            (5, 2, vec![0], 1, 1),
++            (6, 2, vec![0], 1, 1),
++            (0, 2, vec![0], 1, 1),
++            (4, 2, vec![0, 1], 1, 2),
++            (4, 2, vec![0, 1], 2, 1),
++            (4, 2, vec![0, 2], 2, 2),
++        ] {
++            let coeffs = candidate.copy_from_elem("coeffs", &fixture(coefficient_count));
++            let which = candidate.copy_from_u32("which", &indices);
++            let xs = candidate.copy_from_extelem("xs", &vec![Fp4::ONE; point_count]);
++            let original = vec![-Fp4::ONE; output_count];
++            let out = candidate.copy_from_extelem("out", &original);
++            let result = catch_unwind(AssertUnwindSafe(|| {
++                candidate.batch_evaluate_any(&coeffs, poly_count, &which, &xs, &out);
++            }));
++            assert!(result.is_err());
++            assert_eq!(&*out.as_slice(), original.as_slice());
++        }
++    }
++}

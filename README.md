@@ -27,10 +27,18 @@ six Native workload/thread configurations. All 600 timed proofs verify and match
 the upstream seal exactly; proof size is unchanged. This measures a complete
 synthetic core STARK, not zkVM execution or an application proof.
 
+**New incremental proof result:** the [shared-powers study](results/shared-powers.md)
+measures an additional 7.58% warm time reduction over Native at 65,536 rows with
+one thread, and 5.50% with four threads. The four-thread fresh-HAL reduction is
+11.96%. A direct fresh comparison with original CpuHal measures 1.819x warm
+speedup. All final 360 timed proofs verify and match exactly. This is conventional
+sharing of polynomial evaluation powers; small multithreaded results are variable,
+so `shared-powers` is explicit and Native remains the default.
+
 The [native-order polynomial pipeline](results/pipeline.md) separately measures
 4.95x–5.63x speedups across three sizes and three serial processes. Native beats
 fused radix-4 throughout that pipeline series. The [STARK integration](integration/README.md)
-retains Native, Fused and coset-only schedules for comparison. See
+retains Native, Fused, coset-only and shared-powers schedules for comparison. See
 [the current checkpoint](CHECKPOINT.md) for validation and remaining work.
 
 The [reusable-plan comparison](results/planned.md) found a **3.27x–3.44x warm
@@ -51,7 +59,8 @@ for the missing steps and a reproducible, bounded parameter screen.
 - Native-order radix-2 and fused radix-4 plans with skipped expansion levels,
   plus a five-variant complete polynomial-pipeline comparator.
 - Genuine synthetic STARK generation and verification through the pinned CPU
-  HAL, with Native, Fused and coset-only candidates in fixed Rayon pools.
+  HAL, with four selectable candidates and an explicit Native/upstream reference
+  in fixed Rayon pools, plus a separate method-level locating profiler.
 - A reusable, forward-only Newton–Toeplitz research control.
 - A complete one-level five-query Walsh template with actual shared routing,
   exact arithmetic/storage accounting, and a separate strict recursion-budget checker.

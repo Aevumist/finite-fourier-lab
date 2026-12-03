@@ -6,7 +6,11 @@ use crate::{
     hal::{CandidateSchedule, PlannedCpuHal},
 };
 use rayon::ThreadPoolBuilder;
-use risc0_zkp::{core::hash::sha::Sha256HashSuite, field::baby_bear::BabyBear, hal::cpu::CpuHal};
+use risc0_zkp::{
+    core::hash::{sha::Sha256HashSuite, HashSuite},
+    field::baby_bear::BabyBear,
+    hal::cpu::CpuHal,
+};
 use serde::Serialize;
 use std::{
     env,
@@ -15,10 +19,62 @@ use std::{
     hint::black_box,
     io::Write,
     path::{Path, PathBuf},
+    str::FromStr,
     time::Instant,
 };
 
 type Result<T> = std::result::Result<T, Box<dyn Error + Send + Sync>>;
+
+#[derive(Clone, Copy, PartialEq, Eq, Serialize)]
+#[serde(rename_all = "kebab-case")]
+enum ReferenceKind {
+    Upstream,
+    Native,
+}
+
+impl FromStr for ReferenceKind {
+    type Err = &'static str;
+
+    fn from_str(value: &str) -> std::result::Result<Self, Self::Err> {
+        match value {
+            "upstream" => Ok(Self::Upstream),
+            "native" => Ok(Self::Native),
+            _ => Err("reference must be upstream or native"),
+        }
+    }
+}
+
+// Dispatch only at the proof boundary: the benchmark does not add a HAL wrapper
+// or method-level timers to either measured backend.
+enum ReferenceHal {
+    Upstream(CpuHal<BabyBear>),
+    Native(PlannedCpuHal),
+}
+
+impl ReferenceHal {
+    fn new(kind: ReferenceKind, suite: HashSuite<BabyBear>) -> Self {
+        match kind {
+            ReferenceKind::Upstream => Self::Upstream(CpuHal::new(suite)),
+            ReferenceKind::Native => {
+                Self::Native(PlannedCpuHal::new(suite, CandidateSchedule::Native))
+            }
+        }
+    }
+
+    fn prove(&self, witness: &Witness) -> Vec<u32> {
+        match self {
+            Self::Upstream(hal) => prove(hal, witness),
+            Self::Native(hal) => prove(hal, witness),
+        }
+    }
+
+    fn description(&self) -> &'static str {
+        match self {
+            Self::Upstream(_) => "Unmodified CpuHal<BabyBear>, SHA-256, same fixed Rayon pool and exact synthetic witness",
+            Self::Native(_) => CandidateSchedule::Native.description(),
+        }
+    }
+}
 
 #[derive(Serialize)]
 struct Config {
@@ -27,6 +83,7 @@ struct Config {
     threads: usize,
     seed: u64,
     schedule: CandidateSchedule,
+    reference: ReferenceKind,
     #[serde(skip)]
     output: Option<PathBuf>,
 }
@@ -91,12 +148,13 @@ fn parse() -> Result<Option<Config>> {
         threads: 2,
         seed: 20261203,
         schedule: CandidateSchedule::Native,
+        reference: ReferenceKind::Upstream,
         output: None,
     };
     let mut args = env::args().skip(1);
     while let Some(flag) = args.next() {
         if flag == "--help" || flag == "-h" {
-            println!("finite-fourier-stark [--log 13] [--repeats 3] [--threads 2] [--seed 20261203] [--schedule native|fused|coset-only] [--output results/run.json]\n\nReal synthetic core STARK generation and verification using pinned RISC Zero; not a zkVM receipt, Groth16 proof, or production-security claim. All inputs are public deterministic fixtures. The default candidate schedule is native. Use a release build for timing.");
+            println!("finite-fourier-stark [--log 13] [--repeats 3] [--threads 2] [--seed 20261203] [--schedule native|fused|coset-only|shared-powers] [--reference upstream|native] [--output results/run.json]\n\nReal synthetic core STARK generation and verification using pinned RISC Zero; not a zkVM receipt, Groth16 proof, or production-security claim. All inputs are public deterministic fixtures. The default candidate schedule is native and the default reference is the original upstream CpuHal. Use native as the reference to measure incremental gains over the existing optimized implementation. Every seal is checked against an independent upstream proof regardless of the timed reference. Use a release build for timing.");
             return Ok(None);
         }
         let value = args
@@ -108,6 +166,7 @@ fn parse() -> Result<Option<Config>> {
             "--threads" => config.threads = value.parse()?,
             "--seed" => config.seed = value.parse()?,
             "--schedule" => config.schedule = value.parse()?,
+            "--reference" => config.reference = value.parse()?,
             "--output" => config.output = Some(PathBuf::from(value)),
             _ => return Err(format!("unknown argument {flag}").into()),
         }
@@ -147,10 +206,16 @@ fn benchmark(config: Config) -> Result<Report> {
     let suite = Sha256HashSuite::<BabyBear>::new_suite();
     let witness = Witness::new(config.log_n, config.seed);
     let expected_root = expected_code_root(&suite, &witness);
-    let baseline = CpuHal::new(suite.clone());
+    let upstream = CpuHal::new(suite.clone());
     let candidate = PlannedCpuHal::new(suite.clone(), config.schedule);
-    let expected_seal = prove(&baseline, &witness);
+    // The correctness oracle always remains the unmodified upstream HAL, even
+    // when the timed reference is the previously optimized Native schedule.
+    let expected_seal = prove(&upstream, &witness);
     verify_seal(&suite, &expected_seal, config.log_n, &expected_root)?;
+    let baseline = match config.reference {
+        ReferenceKind::Upstream => ReferenceHal::Upstream(upstream),
+        ReferenceKind::Native => ReferenceHal::new(config.reference, suite.clone()),
+    };
     let verify_output = |seal: &[u32]| -> Result<u64> {
         let start = Instant::now();
         verify_seal(&suite, seal, config.log_n, &expected_root)?;
@@ -163,6 +228,10 @@ fn benchmark(config: Config) -> Result<Report> {
     };
     // One complete verified proof warms each backend; candidate caches are
     // populated only by actual production HAL calls made during proving.
+    // The upstream oracle proof above already warmed the upstream reference.
+    if config.reference == ReferenceKind::Native {
+        verify_output(&baseline.prove(&witness))?;
+    }
     verify_output(&prove(&candidate, &witness))?;
     let mut bw = Vec::with_capacity(config.repeats);
     let mut cw = Vec::with_capacity(config.repeats);
@@ -179,7 +248,7 @@ fn benchmark(config: Config) -> Result<Report> {
                 cwv.push(verify_output(&seal)?);
                 cw.push(elapsed);
             } else {
-                let (elapsed, seal) = timed(|| prove(&baseline, black_box(&witness)));
+                let (elapsed, seal) = timed(|| baseline.prove(black_box(&witness)));
                 bwv.push(verify_output(&seal)?);
                 bw.push(elapsed);
             }
@@ -198,8 +267,8 @@ fn benchmark(config: Config) -> Result<Report> {
                 black_box(&fresh);
             } else {
                 let (elapsed, (fresh, seal)) = timed(|| {
-                    let fresh = CpuHal::new(suite.clone());
-                    let seal = prove(&fresh, black_box(&witness));
+                    let fresh = ReferenceHal::new(config.reference, suite.clone());
+                    let seal = fresh.prove(black_box(&witness));
                     (fresh, seal)
                 });
                 bcv.push(verify_output(&seal)?);
@@ -213,10 +282,10 @@ fn benchmark(config: Config) -> Result<Report> {
     let bc = Samples::new(bc);
     let cc = Samples::new(cc);
     Ok(Report {
-        schema: "finite-fourier-lab/synthetic-stark-v2",
+        schema: "finite-fourier-lab/synthetic-stark-v3",
         scope: "Complete synthetic core STARK seal generated by risc0-zkp 3.0.6 and accepted by its independent verifier; no zkVM execution, recursion, Groth16 wrapping, or zero-knowledge masking claim",
         statement: "The committed product column equals the rowwise product of two public deterministic operand columns; operand commitment and trace length independently fixed by the verifier; accumulator column is constrained to zero",
-        baseline: "Unmodified CpuHal<BabyBear>, SHA-256, same fixed Rayon pool and exact synthetic witness",
+        baseline: baseline.description(),
         candidate: config.schedule.description(),
         timing: "ns per complete proof; includes host buffer allocations/copies, commitments, constraint evaluation, DEEP/FRI and seal generation; excludes deterministic fixture generation, expected code-root computation, verification and comparisons; warm uses one prior complete proof per backend; cold includes fresh HAL and on-demand cache construction, excludes final HAL/cache and seal drops; alternating backend order; same Rayon thread count; no cache flushing; separate verification fields time the upstream verifier and fixed-statement check, excluding seal comparisons",
         statistics: "All raw samples retained; medians use the middle sorted sample; p10/p90 use sorted[floor((sample_count-1)*p)] and are descriptive, not confidence intervals; with three samples p90 equals the median; speedups are the baseline median divided by the candidate median within this process",

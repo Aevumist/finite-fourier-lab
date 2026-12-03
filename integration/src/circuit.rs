@@ -267,10 +267,11 @@ mod tests {
     use crate::hal::{CandidateSchedule, PlannedCpuHal};
     use risc0_zkp::core::hash::sha::Sha256HashSuite;
 
-    const SCHEDULES: [CandidateSchedule; 3] = [
+    const SCHEDULES: [CandidateSchedule; 4] = [
         CandidateSchedule::Native,
         CandidateSchedule::Fused,
         CandidateSchedule::CosetOnly,
+        CandidateSchedule::SharedPowers,
     ];
 
     #[test]

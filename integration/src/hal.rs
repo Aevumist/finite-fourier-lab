@@ -1,4 +1,4 @@
-//! A CPU HAL that changes only native NTT calls and public coset-factor reuse.
+//! A CPU HAL with explicit conventional transform and point-evaluation candidates.
 use finite_fourier_lab::{NativeNtt, Radix4Ntt, TransformError};
 use rayon::prelude::*;
 use risc0_zkp::{
@@ -26,6 +26,7 @@ pub enum CandidateSchedule {
     Native,
     Fused,
     CosetOnly,
+    SharedPowers,
 }
 
 impl CandidateSchedule {
@@ -34,6 +35,7 @@ impl CandidateSchedule {
             Self::Native => "Delegating CpuHal with cached NativeNtt radix-2 native transforms and cached bit-reversed powers of three; all other HAL operations unchanged",
             Self::Fused => "Delegating CpuHal with cached Radix4Ntt fused native transforms and cached bit-reversed powers of three; all other HAL operations unchanged",
             Self::CosetOnly => "Delegating CpuHal with cached bit-reversed powers of three only; native transforms and every other HAL operation use the unmodified CpuHal implementation",
+            Self::SharedPowers => "Cached NativeNtt transforms and coset factors with conventional shared powers for equal-point evaluation and Horner fallback; local table uses 16n temporary bytes, not retained across calls; not the paper's saving recursion",
         }
     }
 }
@@ -46,7 +48,10 @@ impl FromStr for CandidateSchedule {
             "native" => Ok(Self::Native),
             "fused" => Ok(Self::Fused),
             "coset-only" => Ok(Self::CosetOnly),
-            _ => Err("schedule must be native, fused, or coset-only"),
+            "shared-powers" => Ok(Self::SharedPowers),
+            _ => Err(
+                "schedule must be native, fused, or coset-only; experimental option: shared-powers",
+            ),
         }
     }
 }
@@ -59,7 +64,9 @@ enum NttPlan {
 impl NttPlan {
     fn new(schedule: CandidateSchedule, n: usize) -> Result<Self, TransformError> {
         match schedule {
-            CandidateSchedule::Native => NativeNtt::new(n).map(Self::Native),
+            CandidateSchedule::Native | CandidateSchedule::SharedPowers => {
+                NativeNtt::new(n).map(Self::Native)
+            }
             CandidateSchedule::Fused => Radix4Ntt::new(n).map(Self::Fused),
             CandidateSchedule::CosetOnly => unreachable!("coset-only delegates all transforms"),
         }
@@ -242,6 +249,79 @@ impl Hal for PlannedCpuHal {
             });
     }
 
+    fn batch_evaluate_any(
+        &self,
+        coeffs: &CpuBuffer<Fp>,
+        poly_count: usize,
+        which: &CpuBuffer<u32>,
+        xs: &CpuBuffer<Fp4>,
+        out: &CpuBuffer<Fp4>,
+    ) {
+        if self.schedule != CandidateSchedule::SharedPowers {
+            self.base
+                .batch_evaluate_any(coeffs, poly_count, which, xs, out);
+            return;
+        }
+        assert!(poly_count > 0 && coeffs.size().is_multiple_of(poly_count));
+        let n = coeffs.size() / poly_count;
+        assert!(n.is_power_of_two());
+        assert_eq!(xs.size(), which.size());
+        assert_eq!(out.size(), which.size());
+        let which = which.as_slice();
+        assert!(which.iter().all(|&id| (id as usize) < poly_count));
+        let coeffs = coeffs.as_slice();
+        let xs = xs.as_slice();
+
+        // This is classical reuse of the common point, not a Fourier saving
+        // template. The fixed size threshold bounds setup overhead for short
+        // polynomials. Independent coefficient rows remain independent.
+        if which.len() >= 2 && n >= 1024 && xs.iter().all(|&x| x == xs[0]) {
+            let x = xs[0];
+            // Exactly 16n bytes of temporary field payload, released in this
+            // call. Parallel chunks avoid a serial power-generation bottleneck.
+            let mut powers = vec![Fp4::ZERO; n];
+            let workers = rayon::current_num_threads().min(n / 1024);
+            let chunk_len = n.div_ceil(workers);
+            powers
+                .par_chunks_mut(chunk_len)
+                .enumerate()
+                .for_each(|(chunk_index, chunk)| {
+                    let mut power = x.pow(chunk_index * chunk_len);
+                    chunk[0] = power;
+                    for value in &mut chunk[1..] {
+                        power *= x;
+                        *value = power;
+                    }
+                });
+            let mut out = out.as_slice_mut();
+            which
+                .par_iter()
+                .zip(out.par_iter_mut())
+                .for_each(|(&id, out)| {
+                    let start = n * id as usize;
+                    let local = &coeffs[start..start + n];
+                    let mut total = Fp4::from(local[0]);
+                    for (&coefficient, &power) in local[1..].iter().zip(&powers[1..]) {
+                        total += power * coefficient;
+                    }
+                    *out = total;
+                });
+        } else {
+            let mut out = out.as_slice_mut();
+            (&which[..], &xs[..], &mut out[..])
+                .into_par_iter()
+                .for_each(|(&id, &x, out)| {
+                    let start = n * id as usize;
+                    let local = &coeffs[start..start + n];
+                    let mut total = Fp4::from(local[n - 1]);
+                    for &coefficient in local[..n - 1].iter().rev() {
+                        total = total * x + coefficient;
+                    }
+                    *out = total;
+                });
+        }
+    }
+
     delegate! {
         fn has_unified_memory() -> bool;
         fn get_hash_suite() -> &HashSuite<BabyBear>;
@@ -254,7 +334,6 @@ impl Hal for PlannedCpuHal {
         fn copy_from_extelem(name: &'static str, values: &[Fp4]) -> CpuBuffer<Fp4>;
         fn copy_from_u32(name: &'static str, values: &[u32]) -> CpuBuffer<u32>;
         fn batch_bit_reverse(io: &CpuBuffer<Fp>, count: usize);
-        fn batch_evaluate_any(coeffs: &CpuBuffer<Fp>, poly_count: usize, which: &CpuBuffer<u32>, xs: &CpuBuffer<Fp4>, out: &CpuBuffer<Fp4>);
         fn mix_poly_coeffs(out: &CpuBuffer<Fp4>, mix_start: &Fp4, mix: &Fp4, input: &CpuBuffer<Fp>, combos: &CpuBuffer<u32>, input_size: usize, count: usize);
         fn eltwise_add_elem(output: &CpuBuffer<Fp>, input1: &CpuBuffer<Fp>, input2: &CpuBuffer<Fp>);
         fn eltwise_sum_extelem(output: &CpuBuffer<Fp>, input: &CpuBuffer<Fp4>);
@@ -269,5 +348,120 @@ impl Hal for PlannedCpuHal {
         fn prefix_products(io: &CpuBuffer<Fp4>);
         fn combos_prepare(combos: &CpuBuffer<Fp4>, coeff_u: &[Fp4], combo_count: usize, cycles: usize, reg_sizes: &[u32], reg_combo_ids: &[u32], mix: &Fp4);
         fn combos_divide(combos: &CpuBuffer<Fp4>, chunks: Vec<(usize, Vec<Fp4>)>, cycles: usize);
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use rayon::ThreadPoolBuilder;
+    use risc0_zkp::core::hash::sha::Sha256HashSuite;
+    use std::panic::{catch_unwind, AssertUnwindSafe};
+
+    fn fixture(n: usize) -> Vec<Fp> {
+        let mut state = 73u64;
+        (0..n)
+            .map(|_| {
+                state = state.wrapping_mul(6364136223846793005).wrapping_add(1);
+                Fp::from_u64(state)
+            })
+            .collect()
+    }
+
+    fn extension_point() -> Fp4 {
+        Fp4::from([
+            Fp::from_u64(3),
+            Fp::from_u64(5),
+            Fp::from_u64(7),
+            Fp::from_u64(11),
+        ])
+    }
+
+    fn compare_points(
+        baseline: &CpuHal<BabyBear>,
+        candidate: &PlannedCpuHal,
+        n: usize,
+        indices: &[u32],
+        points: &[Fp4],
+    ) {
+        let coefficients = fixture(16 * n);
+        let coeffs = baseline.copy_from_elem("coeffs", &coefficients);
+        let which = baseline.copy_from_u32("which", indices);
+        let xs = baseline.copy_from_extelem("xs", points);
+        let expected = baseline.alloc_extelem("expected", indices.len());
+        let actual = baseline.copy_from_extelem("actual", &vec![-Fp4::ONE; indices.len()]);
+        baseline.batch_evaluate_any(&coeffs, 16, &which, &xs, &expected);
+        candidate.batch_evaluate_any(&coeffs, 16, &which, &xs, &actual);
+        assert_eq!(&*actual.as_slice(), &*expected.as_slice(), "n={n}");
+        assert_eq!(&*coeffs.as_slice(), coefficients.as_slice());
+        assert_eq!(&*which.as_slice(), indices);
+        assert_eq!(&*xs.as_slice(), points);
+    }
+
+    #[test]
+    fn shared_powers_match_upstream_across_points_and_thread_counts() {
+        for threads in [1, 4] {
+            let pool = ThreadPoolBuilder::new()
+                .num_threads(threads)
+                .build()
+                .unwrap();
+            pool.install(|| {
+                let suite = Sha256HashSuite::<BabyBear>::new_suite();
+                let baseline = CpuHal::new(suite.clone());
+                let candidate = PlannedCpuHal::new(suite, CandidateSchedule::SharedPowers);
+                let indices = [15, 0, 8, 3, 12, 1, 14, 5, 10, 7, 4, 11, 2, 13, 6, 9, 15, 0];
+                for n in [1024, 4096] {
+                    for x in [Fp4::ZERO, Fp4::ONE, -Fp4::ONE, extension_point()] {
+                        compare_points(&baseline, &candidate, n, &indices, &vec![x; indices.len()]);
+                    }
+                }
+                assert_eq!(candidate.cache_payload_bytes(), 0);
+            });
+        }
+    }
+
+    #[test]
+    fn shared_power_fallbacks_match_upstream() {
+        let suite = Sha256HashSuite::<BabyBear>::new_suite();
+        let baseline = CpuHal::new(suite.clone());
+        let candidate = PlannedCpuHal::new(suite, CandidateSchedule::SharedPowers);
+        let x = extension_point();
+        for n in [1, 64, 1024, 4096] {
+            compare_points(&baseline, &candidate, n, &[], &[]);
+            compare_points(&baseline, &candidate, n, &[15], &[x]);
+            compare_points(&baseline, &candidate, n, &[4, 0, 4], &[x, -x, x]);
+            if n < 1024 {
+                compare_points(&baseline, &candidate, n, &[15, 0, 15], &[x; 3]);
+            }
+        }
+        assert_eq!(candidate.cache_payload_bytes(), 0);
+    }
+
+    #[test]
+    fn point_evaluation_rejects_invalid_inputs_before_writing_output() {
+        let candidate = PlannedCpuHal::new(
+            Sha256HashSuite::<BabyBear>::new_suite(),
+            CandidateSchedule::SharedPowers,
+        );
+        for (coefficient_count, poly_count, indices, point_count, output_count) in [
+            (4, 0, vec![0], 1, 1),
+            (5, 2, vec![0], 1, 1),
+            (6, 2, vec![0], 1, 1),
+            (0, 2, vec![0], 1, 1),
+            (4, 2, vec![0, 1], 1, 2),
+            (4, 2, vec![0, 1], 2, 1),
+            (4, 2, vec![0, 2], 2, 2),
+        ] {
+            let coeffs = candidate.copy_from_elem("coeffs", &fixture(coefficient_count));
+            let which = candidate.copy_from_u32("which", &indices);
+            let xs = candidate.copy_from_extelem("xs", &vec![Fp4::ONE; point_count]);
+            let original = vec![-Fp4::ONE; output_count];
+            let out = candidate.copy_from_extelem("out", &original);
+            let result = catch_unwind(AssertUnwindSafe(|| {
+                candidate.batch_evaluate_any(&coeffs, poly_count, &which, &xs, &out);
+            }));
+            assert!(result.is_err());
+            assert_eq!(&*out.as_slice(), original.as_slice());
+        }
     }
 }

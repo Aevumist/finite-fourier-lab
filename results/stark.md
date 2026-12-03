@@ -1,5 +1,10 @@
 # Complete synthetic STARK performance
 
+This is the historical Native confirmation series. The later
+[shared-powers study](shared-powers.md) measures an additional point-evaluation
+optimization against Native and directly against upstream. Current CLI reports
+use schema v3 with an explicit reference; the v2 samples below remain unchanged.
+
 The selected Native HAL reduces complete synthetic STARK proving time in every
 measured Native confirmation process, including fresh-HAL runs. Across the six
 workload/thread configurations, median warm speedups are **1.502x–1.775x**, or
@@ -178,8 +183,11 @@ Repeat serially with fresh filenames for three independent processes per
 configuration. For the Native grid use logs 13/16 and threads 1/2/4. For the two
 controls use `--schedule fused` and `--schedule coset-only` at log 16, threads
 1/4. Rotate workload and candidate process order across rounds. Do not run
-compilation, other benchmarks or tests concurrently. The report schema must be
-`finite-fourier-lab/synthetic-stark-v2` and `debug_assertions` must be false.
+compilation, other benchmarks or tests concurrently. Exact reproduction of this
+historical implementation requires the source commit pinned above, which emits
+`finite-fourier-lab/synthetic-stark-v2`. The current checkout emits v3 and retains
+the original comparison through `config.reference = upstream`. In either case,
+`debug_assertions` must be false.
 
 ## Remaining work
 
