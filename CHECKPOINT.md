@@ -1,20 +1,29 @@
-# Initial experiment status
+# Experiment status
 
-The first experiment is complete and reproducible. See the [README](README.md),
-[method](docs/method.md), and [measured results](results/README.md).
-
-## Completed
+## Implemented and measured
 
 - Pinned RISC Zero core BabyBear forward and inverse adapters.
-- An exact, reusable Newton–Toeplitz forward control built from conventional NTTs.
-- Five numerical tests, five CLI tests, and three compiler-metadata tests.
-- Passing formatting and strict Clippy checks.
-- A release smoke run at 17 lengths from 16 through 1,048,576, with a serial
-  batch of four and eleven samples per measurement. Every exact comparison passed.
-- Build-time compiler identity validation and explicit timing units distinguishing
-  complete serial batches from one reusable plan construction.
-- Public raw samples with fingerprints for the measured source and build files.
+- An exact Newton–Toeplitz forward control using conventional inner NTTs.
+- A conventional reusable direct NTT plan with cached twiddles for both directions.
+- Three serial confirmation runs at 17 sizes from 16 through 1,048,576, with
+  batches of four and eleven samples per measurement. Every timed output matched.
+- Warm and cold costs, one-plan setup, retained field-buffer payload, and
+  explicitly defined aggregation in the [planned comparison](results/planned.md).
+- Twenty-two passing integration tests, formatting, strict Clippy, and the
+  parameter checker's fixed mathematical self-checks.
+- A [paper-construction audit](docs/paper-vs-kernel.md) and exact-integer
+  [finite-template screen](scripts/finite_template_screen.py).
 
-The control showed no speedup. The full saving recursion, production HAL/GPU
-integration, SP1 support, and full-proof measurements remain future work.
-All inputs in this experiment are synthetic; no private application data is used.
+The original control is slower than direct upstream. The new conventional plan
+improves measured core runtime. Neither result measures the complete new saving
+recursion or a full prover. The original records remain identifiable by their
+pinned source snapshots; new records include measured-source fingerprints.
+
+## Remaining integration work
+
+Production HAL comparison, native ordering and expansion APIs, extension-field
+support, SP1, GPU kernels, and complete proof measurements remain unimplemented.
+The full finite-Fourier saving construction also remains unimplemented.
+
+All experiment inputs are synthetic. Public reports omit host identifiers,
+credentials, machine paths, and private application data.

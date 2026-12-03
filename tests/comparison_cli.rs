@@ -169,7 +169,7 @@ fn comparison_report_has_exact_directions_and_consistent_statistics() {
 }
 
 #[test]
-fn comparison_output_omits_destination_and_preserves_existing_file() {
+fn comparison_output_validates_parent_omits_destination_and_preserves_existing_file() {
     let nonce = SystemTime::now()
         .duration_since(UNIX_EPOCH)
         .unwrap()
@@ -205,6 +205,33 @@ fn comparison_output_omits_destination_and_preserves_existing_file() {
     assert!(!second.status.success());
     assert!(String::from_utf8_lossy(&second.stderr).contains("output already exists"));
     assert_eq!(fs::read(&path).unwrap(), original);
+
+    for invalid in [
+        directory.join("missing/report.json"),
+        path.join("report.json"),
+    ] {
+        let output = small_comparison()
+            .arg("--output")
+            .arg(invalid)
+            .output()
+            .unwrap();
+        assert!(!output.status.success());
+        assert!(output.stdout.is_empty());
+        assert!(String::from_utf8_lossy(&output.stderr)
+            .contains("output parent must be an existing directory"));
+    }
+    assert!(!directory.join("missing").exists());
+
+    let bare_name = small_comparison()
+        .current_dir(&directory)
+        .args(["--output", "bare.json"])
+        .output()
+        .unwrap();
+    assert!(bare_name.status.success());
+    let bare_report: Value =
+        serde_json::from_slice(&fs::read(directory.join("bare.json")).unwrap()).unwrap();
+    assert_public_metadata(&bare_report);
+    fs::remove_file(directory.join("bare.json")).unwrap();
     fs::remove_file(path).unwrap();
     fs::remove_dir(directory).unwrap();
 }

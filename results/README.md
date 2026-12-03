@@ -1,5 +1,7 @@
 # Initial smoke benchmark
 
+This is the original Newton–Toeplitz control record from [source snapshot 98ae799](https://github.com/Aevumist/finite-fourier-lab/commit/98ae7991074a0e1b1280f381685ec8aaa30ce2cb4aa70d0d50e2ece426d5dce4). Its fingerprints identify that snapshot. See the separate [reusable-plan comparison](planned.md) for the later conventional direct-NTT optimization.
+
 This is a measured, synthetic, single-thread **core-operator** experiment from a shared Linux x86_64 environment. It is not a controlled hardware study, production HAL benchmark, GPU benchmark, or full-proof measurement.
 
 Both paths produced exactly the same output at all 17 measured lengths. The Newton–Toeplitz control was slower than the direct upstream NTT throughout this run. This result applies to this conventional-NTT realization of one factorization; it does not test the paper's complete saving recursion.

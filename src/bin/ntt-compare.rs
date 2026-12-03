@@ -1,7 +1,15 @@
 //! Same-process comparisons of reusable plans and the pinned scalar upstream NTT.
 use finite_fourier_lab::{forward, inverse, FieldElem, Fp, PlannedNtt};
 use serde::Serialize;
-use std::{env, error::Error, fs::File, hint::black_box, io::Write, path::PathBuf, time::Instant};
+use std::{
+    env,
+    error::Error,
+    fs::File,
+    hint::black_box,
+    io::Write,
+    path::{Path, PathBuf},
+    time::Instant,
+};
 
 type Result<T> = std::result::Result<T, Box<dyn Error>>;
 
@@ -119,8 +127,17 @@ fn parse() -> Result<Option<Config>> {
     if (1u64 << c.max_log) * (4 * c.batch as u64 + 4) * 4 > 512 * 1024 * 1024 {
         return Err("requested benchmark exceeds the 512 MiB field-payload budget".into());
     }
-    if c.output.as_ref().is_some_and(|p| p.exists()) {
-        return Err("output already exists; choose a new filename".into());
+    if let Some(path) = &c.output {
+        if path.exists() {
+            return Err("output already exists; choose a new filename".into());
+        }
+        let parent = path
+            .parent()
+            .filter(|p| !p.as_os_str().is_empty())
+            .unwrap_or_else(|| Path::new("."));
+        if !parent.is_dir() {
+            return Err("output parent must be an existing directory".into());
+        }
     }
     Ok(Some(c))
 }

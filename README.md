@@ -3,21 +3,27 @@
 Reproducible experiments with exact finite-field Fourier transforms, starting
 with the BabyBear NTT used by RISC Zero.
 
-The first experiment compares a pinned, single-thread RISC Zero core NTT with
-a Newton–Toeplitz factorization used in OpenAI's November 24, 2026 finite
-Fourier preprint. The control uses conventional NTTs internally and remains
-**O(n log n)**. It does **not** implement the paper's saving recursive
-construction, and it is not a production zkVM backend.
+The lab separates two questions: what the finite-Fourier paper's construction
+requires, and which conventional kernel changes improve practical NTT runtime.
+Both experiments use the same pinned BabyBear arithmetic and exact comparisons.
 
 This is an independent project, unaffiliated with OpenAI, RISC Zero, or Succinct.
 
-The [initial smoke run](results/README.md) found no speedup: this control was
-slower at all 17 measured lengths from 16 through 1,048,576. That result applies
-to this component and realization; the complete new recursion remains unimplemented.
+The [reusable-plan comparison](results/planned.md) found a **3.27x–3.44x warm
+forward speedup** at length 1,048,576 across three serial Linux x86_64 runs.
+Inverse speedup was 2.67x–2.73x. This is conventional cached-twiddle NTT
+engineering; it remains O(n log n) and is not a full-proof measurement.
+
+The [initial Newton–Toeplitz control](results/README.md) was slower throughout
+its run. It uses four ordinary NTTs of length 2n and does not implement the
+paper's saving recursion. See [the construction and cost analysis](docs/paper-vs-kernel.md)
+for the missing steps and a reproducible, bounded parameter screen.
 
 ## What runs today
 
 - Exact natural-order forward and normalized inverse BabyBear NTT adapters.
+- A reusable direct NTT plan with both direction tables and no application-time
+  workspace allocation.
 - A reusable, forward-only Newton–Toeplitz research control.
 - Dense-DFT, basis-vector, larger differential, convolution, and input-validation tests.
 - A serial-batch benchmark with raw samples, setup cost, warm/cold application
@@ -38,18 +44,48 @@ GPU, account, API key, or private input is needed.
 git clone https://github.com/Aevumist/finite-fourier-lab.git
 cd finite-fourier-lab
 cargo test --locked
-cargo run --release --locked --bin ntt-bench -- \
+cargo run --release --locked --bin ntt-compare -- \
   --min-log 4 --max-log 16 --repeats 11 --batch 4 \
-  --output results/my-run.json
+  --output results/planned-run-1.json
 ```
 
 The output file must not already exist. Omit `--output` to write JSON to stdout.
-Run `ntt-bench --help` for parameters. The CLI checks a 512 MiB logical field-buffer
-budget and caps `max-log` at 22; these are benchmark resource limits. The
-mathematical control supports powers of two up to 2^26 because its convolution
-needs a root of order 2n. The direct NTT's field limit is 2^27.
+Run `ntt-compare --help` for parameters. It checks a 512 MiB logical field-buffer
+budget and caps `max-log` at 20. The original control benchmark remains available
+as `ntt-bench`, with its own `max-log` cap of 22. These are benchmark resource
+limits. The mathematical control supports powers of two up to 2^26 because its
+convolution needs a root of order 2n. The direct NTT's field limit is 2^27.
 
-## Read a result
+## Use a plan
+
+```rust
+use finite_fourier_lab::{FieldElem, Fp, PlannedNtt};
+
+fn main() -> Result<(), finite_fourier_lab::TransformError> {
+    let plan = PlannedNtt::new(1024)?;
+    let mut values = vec![Fp::ONE; 1024];
+    plan.forward(&mut values)?;
+    plan.inverse(&mut values)?;
+    Ok(())
+}
+```
+
+Both methods consume and produce natural-order values; inverse normalization is
+included. Construction retains 8(n−1) bytes of field-buffer payload for the two
+tables. Reuse the plan when appropriate; the smallest cold cases can be slower
+than upstream. This BabyBear plan does not implement all generic upstream
+signatures, expansion modes, or extension-field operations.
+
+## Read the comparisons
+
+In `ntt-compare`, `planned_over_upstream_*_ratio` is **planned time / upstream
+time**, so values below 1 are faster. The [human-readable report](results/planned.md)
+instead uses its reciprocal, **upstream time / planned time**, for speedup.
+Warm and cold durations cover a whole serial batch; setup constructs one plan
+containing both direction tables. Raw samples and all three confirmation runs
+are retained. The report defines the paired aggregation and its limitations.
+
+## Read the original control result
 
 `control_over_upstream_warm_ratio` is **control time / upstream time**:
 values above 1 mean the control is slower. `upstream_warm_batch`,
@@ -70,20 +106,23 @@ Memory figures count owned field-buffer payload only. They are not process RSS
 or peak prover memory. Butterfly counts are a reference radix-2 model, not
 hardware instruction counts.
 
-See [the method and exact identity](docs/method.md) and
-[the measured smoke result](results/README.md). A result on this control does not
-establish a performance bound for other constructions from the paper.
+See [the method and exact identity](docs/method.md),
+[the measured smoke result](results/README.md), and
+[the paper applicability analysis](docs/paper-vs-kernel.md). A result on this
+control does not establish a performance bound for other constructions from the paper.
 
 ## Research direction
 
-1. Establish repeatable measurements across practical sizes and serial batches.
-2. Screen additional paper-derived components using exact operation and memory costs.
-3. Integrate a candidate with a prover only after it wins against the same-field
-   upstream baseline with all required layout costs included.
+1. Validate the planned kernel against the intended production CPU backend,
+   including its native ordering, expansion and extension-field contracts.
+2. Measure a complete prover before making a proof-time claim. A core-operator
+   speedup does not directly give the same whole-prover speedup.
+3. Screen additional paper-derived components using exact operation and memory
+   costs, including the finite template's saving inequality.
 
 KoalaBear/SP1, GPU kernels, production HAL integration, full-proof profiling,
 and the new saving recursion remain future work. There is no claim of smaller
-proofs or reduced proof-generation time from this first experiment.
+proofs or measured proof-generation acceleration from these kernel experiments.
 
 ## Public data only
 
