@@ -1,4 +1,7 @@
 //! Exact BabyBear transforms and a bounded Newton–Toeplitz research control.
+mod planned;
+pub use planned::PlannedNtt;
+
 pub use risc0_zkp::field::{baby_bear::Elem as Fp, Elem as FieldElem, RootsOfUnity};
 
 use risc0_zkp::core::ntt::{bit_reverse, evaluate_ntt, interpolate_ntt};
