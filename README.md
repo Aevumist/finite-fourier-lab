@@ -1,7 +1,5 @@
 # Finite Fourier Lab
 
-**Research checkpoint:** core numerical tests pass; two report-metadata fixes are being finalized. See [checkpoint status](CHECKPOINT.md).
-
 Reproducible experiments with exact finite-field Fourier transforms, starting
 with the BabyBear NTT used by RISC Zero.
 
@@ -12,6 +10,10 @@ Fourier preprint. The control uses conventional NTTs internally and remains
 construction, and it is not a production zkVM backend.
 
 This is an independent project, unaffiliated with OpenAI, RISC Zero, or Succinct.
+
+The [initial smoke run](results/README.md) found no speedup: this control was
+slower at all 17 measured lengths from 16 through 1,048,576. That result applies
+to this component and realization; the complete new recursion remains unimplemented.
 
 ## What runs today
 
@@ -50,14 +52,17 @@ needs a root of order 2n. The direct NTT's field limit is 2^27.
 ## Read a result
 
 `control_over_upstream_warm_ratio` is **control time / upstream time**:
-values above 1 mean the control is slower. Each timing sample covers the complete
-serial batch, not one polynomial. Inputs are deterministic synthetic field
-elements and both paths receive the same inputs.
+values above 1 mean the control is slower. `upstream_warm_batch`,
+`control_warm_batch`, and `control_cold_batch` each time the complete serial batch.
+`control_plan_setup` times one reusable plan construction, independent of batch
+width. Inputs are deterministic synthetic field elements and both paths receive
+the same inputs.
 
 The warm comparison includes each adapter's bit reversal, internal copies,
 pointwise products, and diagonal scalings. Both exclude the identical input reset.
-The control's cold timing additionally includes a fresh plan and workspace
-allocation; setup is also measured separately. Deallocation is outside the timers.
+The control's cold timing additionally includes one fresh plan and one workspace
+allocation. The separate plan-setup measurement excludes workspace allocation.
+Deallocation is outside the timers.
 Here "cold" means a fresh plan/workspace, **not** a flushed CPU cache or a new
 process. Warm measurements alternate execution order.
 
@@ -84,6 +89,9 @@ proofs or reduced proof-generation time from this first experiment.
 
 The benchmark collects an allowlisted report: OS/architecture, compiler version,
 public dependency versions, numeric run settings, timings, and logical costs.
+The compiler identity is captured from Cargo's selected compiler at build time;
+only validated, bounded version, commit-hash, and date tokens are embedded. Missing
+or noncanonical compiler metadata is reported as `null`.
 It does not collect hostnames, usernames, environment variables, Git configuration,
 working paths, source inputs, credentials, or application data. Local results are
 ignored by default; review an individual result before choosing to publish it.

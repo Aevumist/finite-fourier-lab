@@ -2,7 +2,7 @@ use finite_fourier_lab::{forward, FieldElem, Fp, NewtonToeplitzPlan};
 use serde::Serialize;
 use std::{
     env, error::Error, fs::File, hint::black_box, io::Write, mem::size_of, path::PathBuf,
-    process::Command, time::Instant,
+    time::Instant,
 };
 
 type Result<T> = std::result::Result<T, Box<dyn Error>>;
@@ -72,7 +72,7 @@ struct Report<'a> {
     risc0_core_version: &'static str,
     os: &'static str,
     architecture: &'static str,
-    rustc: Option<String>,
+    rustc: Option<&'static str>,
     debug_assertions: bool,
     worker_threads: usize,
     timing: &'static str,
@@ -270,13 +270,7 @@ fn run() -> Result<()> {
     for log_n in c.min_log..=c.max_log {
         cases.push(benchmark(&c, log_n)?);
     }
-    let rustc = Command::new("rustc")
-        .arg("--version")
-        .output()
-        .ok()
-        .filter(|r| r.status.success())
-        .and_then(|r| String::from_utf8(r.stdout).ok())
-        .map(|s| s.trim().to_owned());
+    let rustc = option_env!("FINITE_FOURIER_RUSTC_VERSION").filter(|identity| !identity.is_empty());
     let report = Report {
         schema: "finite-fourier-lab/benchmark-v1", package_version: env!("CARGO_PKG_VERSION"),
         benchmark_scope: "single-thread core NTT; serial synthetic batch; no HAL, GPU, or zkVM proof",
@@ -284,7 +278,7 @@ fn run() -> Result<()> {
         upstream_sdk_tag: "v3.1.0", risc0_zkp_version: "3.0.6", risc0_core_version: "3.0.2",
         os: env::consts::OS, architecture: env::consts::ARCH, rustc,
         debug_assertions: cfg!(debug_assertions), worker_threads: 1,
-        timing: "ns per complete serial batch; 2 warmups; alternating warm order; input reset excluded for both; bit reversal and internal copies included; cold includes plan and workspace allocation; deallocation excluded",
+        timing: "ns; upstream_warm_batch, control_warm_batch and control_cold_batch cover one complete serial batch; control_plan_setup covers one reusable plan construction; 2 warmups per warm path; alternating warm order; input reset excluded; bit reversal and internal copies included; cold includes one plan and workspace allocation; deallocation excluded",
         memory: "logical field-buffer payload, not process RSS; excludes allocator overhead, fixture copies and benchmark storage",
         config: &c, cases,
     };

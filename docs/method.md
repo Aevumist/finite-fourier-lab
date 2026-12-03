@@ -76,10 +76,11 @@ benchmark's fixture/working copies, allocator overhead, Vec headers, and process
 - Run two warmups per path, then alternate which path runs first each repetition.
 - Reset input outside both timers. Include all work inside each natural-order
   operator. Reuse the control's plan and workspace in warm samples.
-- Separately measure plan construction. The control's cold sample includes a
-  fresh plan and workspace allocation plus a complete serial batch. The term
-  cold does not describe cache flushing or process startup. Drop/deallocation
-  occurs after the timer.
+- Each warm sample covers a complete serial batch. `control_plan_setup` separately
+  measures one reusable plan construction, independent of batch width, and excludes
+  workspace allocation. The control's cold sample includes one fresh plan and one
+  workspace allocation plus a complete serial batch. The term cold does not describe
+  cache flushing or process startup. Drop/deallocation occurs after the timer.
 - Choose an odd repetition count. Report the middle ordered sample as median;
   p10 and p90 use indices floor((r-1)*0.1) and floor((r-1)*0.9).
 - Report logical payload sizes separately from timing. Do not interpret them as
@@ -89,6 +90,9 @@ The public smoke sample comes from a shared Linux x86_64 execution environment.
 It is a reproducibility smoke measurement, not a controlled hardware comparison.
 CPU model, clock, load, and host identifiers are not collected. A maintainer may
 add voluntarily reviewed, non-sensitive hardware information to a separate report.
+The reported compiler identity is embedded from Cargo's selected build compiler
+after strict version/hash/date validation; it is `null` if that metadata is missing
+or noncanonical. Runtime toolchain or `PATH` changes do not alter that identity.
 
 ## Sources
 
