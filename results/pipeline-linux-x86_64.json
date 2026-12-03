@@ -1,0 +1,2661 @@
+{
+  "schema": "finite-fourier-lab/pipeline-series-v1",
+  "source_commit": "5d7699d8820bad0942ef951d2a16d551e4f85223abd0f2d38dfd6ee083661167",
+  "source_files_sha256": {
+    "Cargo.toml": "e22d15ca0e7b19f76290b90492c292f086b17ab6023d2131fec401b7c5bdb7f1",
+    "Cargo.lock": "bf0f1f64db5d9bf1fa41b020d5f0ca4b24f33bd4a6a44b02e6046732ba8791f9",
+    "build.rs": "552aecdfd3f0abc6e6fd7ebef01d53c55dc186f8d9fcebb3f8d286298b3a4b67",
+    "build_support/rustc_version.rs": "b98c6b5531e179a107e302d5f682ff692f699e767fd6ca76affbb9e3bf520d95",
+    "src/bin/ntt-compare.rs": "ae5cde16cd63a1fc04ec9f7de045d9772829d3035de1dcf28c56e69b79b65b74",
+    "src/bin/ntt-costs.rs": "1882e46fadc3607843751d8fd683ad043a46a326b546e6352163f0692a4a0fef",
+    "src/bin/ntt-pipeline.rs": "a533ab6e2125008170804f0f1bb0e7e6a3c3640e9d6cbbc6bef1d9cecaef8813",
+    "src/lib.rs": "5ff4c8d40bda72c6694484ecc6380c106753c2c4e3b27f1707ee59f8e23f4917",
+    "src/main.rs": "0de99fd6701a1d4083b00f0065aa3db48713b252d068659780ddbc1d724f4339",
+    "src/pipeline.rs": "c4a22a5b70b3d761005c6045adc601bdb57a5937e72d3d03c924418685b7cdb2",
+    "src/planned.rs": "c23a20d1ac48bee0d509eb699736aa50f4b9404403e066a3e75e0bae82c06595",
+    "src/radix4.rs": "0d56d302a1ef28204b458333df5f2eda1a6e1d797157c49e1b16befe084dfbe1",
+    "tests/cli.rs": "da2357b0e8fa43544c55ebf4828ec59bedec6f9771c32d5801319aaa53aace57",
+    "tests/comparison_cli.rs": "491903994eb3ecb7413dc8247263d2b8fe7782c2a674e69a44be77d9c70c72cf",
+    "tests/compiler_metadata.rs": "e70bcd39021adf0efef9ab9baaffb16f15b86217298818d15980606bb5020973",
+    "tests/correctness.rs": "86b159b8961f6775df592f8b8add262b76944741892136cf20da1f6332fecb3c",
+    "tests/native.rs": "ee5f6c22d5104c4af8c4b241114dcea8fb4ce2e77541bce16f061fd1bd5ca577",
+    "tests/pipeline.rs": "7b163a48b4f30fb245b57d6d8ead29eaf78c2a5b72746f10736d18491f32b039",
+    "tests/planned.rs": "622fdd1ffefa9be3992db9e88e35844db68ac252d8fb7ad3830a34d949dc660c",
+    "tests/radix4.rs": "6f94eb6ae40ea5b5ccd85e27f5028825298b6cf2e7e6b5ae4733bfb001f9d104"
+  },
+  "binary_sha256": "7863ea2dd6640f73d3cb64729f870d4817ef404e3de7cb8a696fabc6f05a63f0",
+  "build": {
+    "profile": "release",
+    "lto": "thin",
+    "codegen_units": 1,
+    "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+    "target": "x86_64-unknown-linux-gnu",
+    "explicit_rustflags": null
+  },
+  "environment_scope": "shared Linux x86_64; 9 logical CPUs visible; no CPU affinity or controlled host load; no simultaneous builds or benchmarks; no host identifiers collected",
+  "protocol": "three separate serial processes; logs 10,14,18; batch 4; expansion 4; 11 timed samples after 2 warmups for each warm path; rotating variant order; all results checked exactly",
+  "aggregation": "median of within-process ratios of time medians; run min/max are observed ranges, not confidence intervals; all raw samples retained; setup and cold apply to Native only",
+  "runs": [
+    {
+      "run": 1,
+      "report": {
+        "attribution": "conventional radix fusion, native order, cached coset powers; no new finite-Fourier recursion",
+        "cases": [
+          {
+            "batch": 4,
+            "cached_coset_only_pipeline": {
+              "median_ns": 420033,
+              "p10_ns": 397610,
+              "p90_ns": 447255,
+              "samples_ns": [
+                397900,
+                445803,
+                420033,
+                499664,
+                397779,
+                397760,
+                397610,
+                445672,
+                424150,
+                397559,
+                447255
+              ]
+            },
+            "cold_pipeline": {
+              "median_ns": 128834,
+              "p10_ns": 128294,
+              "p90_ns": 152319,
+              "samples_ns": [
+                128694,
+                177758,
+                128704,
+                152020,
+                128834,
+                128294,
+                128254,
+                129055,
+                152319,
+                128944,
+                128474
+              ]
+            },
+            "exact_codewords": true,
+            "exact_coefficients": true,
+            "exact_natural_ntt": true,
+            "expanded_n": 4096,
+            "fused_natural_forward": {
+              "median_ns": 28563,
+              "p10_ns": 28442,
+              "p90_ns": 29264,
+              "samples_ns": [
+                29835,
+                28823,
+                28463,
+                28563,
+                29264,
+                28633,
+                28403,
+                28442,
+                28443,
+                28453,
+                28583
+              ]
+            },
+            "fused_natural_inverse": {
+              "median_ns": 30426,
+              "p10_ns": 30236,
+              "p90_ns": 30967,
+              "samples_ns": [
+                30426,
+                29995,
+                30967,
+                75634,
+                30526,
+                30366,
+                30236,
+                30486,
+                30396,
+                30386,
+                30476
+              ]
+            },
+            "fused_over_old_plan_ratio": 0.44086890254658867,
+            "fused_over_upstream_ratio": 0.2241899601707991,
+            "fused_pipeline": {
+              "median_ns": 124959,
+              "p10_ns": 123115,
+              "p90_ns": 168834,
+              "samples_ns": [
+                171990,
+                149566,
+                124959,
+                168834,
+                125419,
+                161554,
+                124577,
+                123115,
+                123826,
+                123115,
+                122435
+              ]
+            },
+            "n": 1024,
+            "native_natural_forward": {
+              "median_ns": 24627,
+              "p10_ns": 24527,
+              "p90_ns": 24738,
+              "samples_ns": [
+                25909,
+                24727,
+                24627,
+                24557,
+                24738,
+                24697,
+                24547,
+                24527,
+                24517,
+                24557,
+                24667
+              ]
+            },
+            "native_natural_forward_ratio": 1.0044866827099563,
+            "native_natural_inverse": {
+              "median_ns": 28363,
+              "p10_ns": 28262,
+              "p90_ns": 29845,
+              "samples_ns": [
+                28263,
+                45899,
+                28232,
+                28363,
+                28994,
+                28262,
+                28262,
+                28272,
+                28452,
+                28383,
+                29845
+              ]
+            },
+            "native_natural_inverse_ratio": 1.10366162107475,
+            "native_over_fused_ratio": 0.852767707808161,
+            "native_over_old_plan_ratio": 0.37595876346855395,
+            "native_over_upstream_ratio": 0.19118195844845529,
+            "native_pipeline": {
+              "median_ns": 106561,
+              "p10_ns": 105129,
+              "p90_ns": 156777,
+              "samples_ns": [
+                105129,
+                106270,
+                105088,
+                105519,
+                140272,
+                107011,
+                122115,
+                187944,
+                156777,
+                106561,
+                105479
+              ]
+            },
+            "natural_forward_ratio": 1.165028347677122,
+            "natural_inverse_ratio": 1.1839371181758045,
+            "old_natural_forward": {
+              "median_ns": 24517,
+              "p10_ns": 24477,
+              "p90_ns": 24617,
+              "samples_ns": [
+                24517,
+                24577,
+                24537,
+                24497,
+                24617,
+                24477,
+                24457,
+                24477,
+                24517,
+                24477,
+                35353
+              ]
+            },
+            "old_natural_inverse": {
+              "median_ns": 25699,
+              "p10_ns": 25678,
+              "p90_ns": 25789,
+              "samples_ns": [
+                25789,
+                25669,
+                25769,
+                25678,
+                56124,
+                25718,
+                25689,
+                25689,
+                25698,
+                25699,
+                25759
+              ]
+            },
+            "old_plan_pipeline": {
+              "median_ns": 283438,
+              "p10_ns": 251629,
+              "p90_ns": 336397,
+              "samples_ns": [
+                357339,
+                251629,
+                262176,
+                254744,
+                283438,
+                289236,
+                251279,
+                299441,
+                307284,
+                276217,
+                336397
+              ]
+            },
+            "one_pipeline_plan_setup": {
+              "median_ns": 22935,
+              "p10_ns": 22514,
+              "p90_ns": 66631,
+              "samples_ns": [
+                70477,
+                22935,
+                23185,
+                22604,
+                23115,
+                22514,
+                23235,
+                66631,
+                22664,
+                22724,
+                22414
+              ]
+            },
+            "plan_payload_bytes": 45040,
+            "upstream_pipeline": {
+              "median_ns": 557380,
+              "p10_ns": 520806,
+              "p90_ns": 648108,
+              "samples_ns": [
+                675880,
+                520806,
+                519744,
+                544391,
+                636901,
+                534717,
+                626805,
+                557380,
+                587786,
+                648108,
+                531342
+              ]
+            }
+          },
+          {
+            "batch": 4,
+            "cached_coset_only_pipeline": {
+              "median_ns": 10086950,
+              "p10_ns": 9732806,
+              "p90_ns": 10607936,
+              "samples_ns": [
+                9704503,
+                10086950,
+                10607936,
+                10509557,
+                9986057,
+                10006368,
+                10089333,
+                9732806,
+                9826817,
+                10153871,
+                12755784
+              ]
+            },
+            "cold_pipeline": {
+              "median_ns": 2853913,
+              "p10_ns": 2766792,
+              "p90_ns": 2984240,
+              "samples_ns": [
+                2710077,
+                2803437,
+                2938391,
+                2907184,
+                2984240,
+                2979102,
+                2853913,
+                2766792,
+                2823618,
+                3208147,
+                2829657
+              ]
+            },
+            "exact_codewords": true,
+            "exact_coefficients": true,
+            "exact_natural_ntt": true,
+            "expanded_n": 65536,
+            "fused_natural_forward": {
+              "median_ns": 607366,
+              "p10_ns": 591362,
+              "p90_ns": 791594,
+              "samples_ns": [
+                591362,
+                604692,
+                802711,
+                605884,
+                791594,
+                667507,
+                577100,
+                632524,
+                597992,
+                759285,
+                607366
+              ]
+            },
+            "fused_natural_inverse": {
+              "median_ns": 674638,
+              "p10_ns": 596990,
+              "p90_ns": 820867,
+              "samples_ns": [
+                603249,
+                692705,
+                687206,
+                914910,
+                658623,
+                674638,
+                597932,
+                820867,
+                595678,
+                596990,
+                675549
+              ]
+            },
+            "fused_over_old_plan_ratio": 0.4303100350883542,
+            "fused_over_upstream_ratio": 0.2109546164264618,
+            "fused_pipeline": {
+              "median_ns": 2853743,
+              "p10_ns": 2570936,
+              "p90_ns": 3082328,
+              "samples_ns": [
+                2860663,
+                2559410,
+                2847383,
+                2853743,
+                2859101,
+                3049589,
+                2570936,
+                2829065,
+                2799501,
+                3082328,
+                3752137
+              ]
+            },
+            "n": 16384,
+            "native_natural_forward": {
+              "median_ns": 574626,
+              "p10_ns": 511521,
+              "p90_ns": 671903,
+              "samples_ns": [
+                508737,
+                543118,
+                531241,
+                618583,
+                587535,
+                690191,
+                511521,
+                671333,
+                574626,
+                528086,
+                671903
+              ]
+            },
+            "native_natural_forward_ratio": 0.9925947422151515,
+            "native_natural_inverse": {
+              "median_ns": 655809,
+              "p10_ns": 603109,
+              "p90_ns": 713276,
+              "samples_ns": [
+                633365,
+                694056,
+                648618,
+                579173,
+                640887,
+                713276,
+                672484,
+                660987,
+                733155,
+                655809,
+                603109
+              ]
+            },
+            "native_natural_inverse_ratio": 1.1572521373931304,
+            "native_over_fused_ratio": 0.8705465068157855,
+            "native_over_old_plan_ratio": 0.3746048978939448,
+            "native_over_upstream_ratio": 0.18364580442672024,
+            "native_pipeline": {
+              "median_ns": 2484316,
+              "p10_ns": 2324164,
+              "p90_ns": 2732079,
+              "samples_ns": [
+                2374751,
+                2324164,
+                2484316,
+                2381041,
+                2586641,
+                2351556,
+                2499990,
+                2732079,
+                2879742,
+                2303243,
+                2529754
+              ]
+            },
+            "natural_forward_ratio": 1.0491490085729636,
+            "natural_inverse_ratio": 1.190478123152666,
+            "old_natural_forward": {
+              "median_ns": 578913,
+              "p10_ns": 536239,
+              "p90_ns": 632444,
+              "samples_ns": [
+                557651,
+                639965,
+                540044,
+                621577,
+                603280,
+                578913,
+                594686,
+                536239,
+                525913,
+                541827,
+                632444
+              ]
+            },
+            "old_natural_inverse": {
+              "median_ns": 566695,
+              "p10_ns": 526974,
+              "p90_ns": 682379,
+              "samples_ns": [
+                526224,
+                526974,
+                542928,
+                775369,
+                574606,
+                533245,
+                544612,
+                566695,
+                601868,
+                682379,
+                629699
+              ]
+            },
+            "old_plan_pipeline": {
+              "median_ns": 6631830,
+              "p10_ns": 6422064,
+              "p90_ns": 6960816,
+              "samples_ns": [
+                6481564,
+                6466030,
+                6719101,
+                6764780,
+                7050432,
+                6764140,
+                6422064,
+                6273179,
+                6610028,
+                6960816,
+                6631830
+              ]
+            },
+            "one_pipeline_plan_setup": {
+              "median_ns": 527245,
+              "p10_ns": 438041,
+              "p90_ns": 643651,
+              "samples_ns": [
+                2623106,
+                438041,
+                588577,
+                538382,
+                479994,
+                527245,
+                544902,
+                432483,
+                462227,
+                524261,
+                643651
+              ]
+            },
+            "plan_payload_bytes": 720880,
+            "upstream_pipeline": {
+              "median_ns": 13527758,
+              "p10_ns": 12949787,
+              "p90_ns": 14076406,
+              "samples_ns": [
+                13647499,
+                12954103,
+                14096615,
+                13135817,
+                13869523,
+                14076406,
+                13551984,
+                12949787,
+                13200154,
+                12851198,
+                13527758
+              ]
+            }
+          },
+          {
+            "batch": 4,
+            "cached_coset_only_pipeline": {
+              "median_ns": 210298834,
+              "p10_ns": 206943266,
+              "p90_ns": 218039497,
+              "samples_ns": [
+                209238557,
+                206425635,
+                222521336,
+                206943266,
+                218039497,
+                216102760,
+                210532816,
+                210298834,
+                209947754,
+                209681182,
+                212839664
+              ]
+            },
+            "cold_pipeline": {
+              "median_ns": 62571670,
+              "p10_ns": 59655583,
+              "p90_ns": 65459895,
+              "samples_ns": [
+                61364610,
+                59655583,
+                65459895,
+                65634699,
+                61727026,
+                59463323,
+                62571670,
+                62666022,
+                65022376,
+                64789734,
+                60384742
+              ]
+            },
+            "exact_codewords": true,
+            "exact_coefficients": true,
+            "exact_natural_ntt": true,
+            "expanded_n": 1048576,
+            "fused_natural_forward": {
+              "median_ns": 14390479,
+              "p10_ns": 12268829,
+              "p90_ns": 15686032,
+              "samples_ns": [
+                13034074,
+                15686032,
+                15458108,
+                13987631,
+                12646459,
+                15872855,
+                12268829,
+                14953668,
+                14390479,
+                14443389,
+                12009579
+              ]
+            },
+            "fused_natural_inverse": {
+              "median_ns": 13435478,
+              "p10_ns": 13238382,
+              "p90_ns": 14208815,
+              "samples_ns": [
+                14377700,
+                14208815,
+                13238382,
+                13488989,
+                13263650,
+                14170126,
+                13536791,
+                13420626,
+                13435478,
+                13391673,
+                12824478
+              ]
+            },
+            "fused_over_old_plan_ratio": 0.4624840218208079,
+            "fused_over_upstream_ratio": 0.22856288085959495,
+            "fused_pipeline": {
+              "median_ns": 63031483,
+              "p10_ns": 59397844,
+              "p90_ns": 67024244,
+              "samples_ns": [
+                67992625,
+                65147854,
+                63936548,
+                61673285,
+                64393307,
+                59397844,
+                63031483,
+                58799371,
+                62887517,
+                59872050,
+                67024244
+              ]
+            },
+            "n": 262144,
+            "native_natural_forward": {
+              "median_ns": 12588151,
+              "p10_ns": 11466720,
+              "p90_ns": 13066442,
+              "samples_ns": [
+                10983462,
+                12845028,
+                13526006,
+                12929666,
+                13066442,
+                11466720,
+                12588151,
+                11575875,
+                12583074,
+                12690967,
+                12005973
+              ]
+            },
+            "native_natural_forward_ratio": 1.0202927041031031,
+            "native_natural_inverse": {
+              "median_ns": 12314739,
+              "p10_ns": 11680893,
+              "p90_ns": 12974174,
+              "samples_ns": [
+                12870386,
+                12821553,
+                12314739,
+                11748866,
+                12151423,
+                11716227,
+                12974174,
+                14011277,
+                12845780,
+                11584408,
+                11680893
+              ]
+            },
+            "native_natural_inverse_ratio": 0.9766034479313015,
+            "native_over_fused_ratio": 0.8403385971420029,
+            "native_over_old_plan_ratio": 0.3886431740974891,
+            "native_over_upstream_ratio": 0.19207021066028673,
+            "native_pipeline": {
+              "median_ns": 52967788,
+              "p10_ns": 51131580,
+              "p90_ns": 56478522,
+              "samples_ns": [
+                54776947,
+                51965929,
+                51484022,
+                54941816,
+                52729499,
+                56478522,
+                53282964,
+                52967788,
+                51131580,
+                50712077,
+                56806587
+              ]
+            },
+            "natural_forward_ratio": 1.1663746909493633,
+            "natural_inverse_ratio": 1.0654821137017314,
+            "old_natural_forward": {
+              "median_ns": 12337784,
+              "p10_ns": 10982130,
+              "p90_ns": 13099192,
+              "samples_ns": [
+                13390131,
+                13099192,
+                12236461,
+                10982130,
+                12793461,
+                10906987,
+                11664339,
+                12190041,
+                12737106,
+                12337784,
+                12564025
+              ]
+            },
+            "old_natural_inverse": {
+              "median_ns": 12609764,
+              "p10_ns": 11909849,
+              "p90_ns": 13831687,
+              "samples_ns": [
+                11909849,
+                12222971,
+                13029006,
+                14478141,
+                13831687,
+                12049829,
+                13318372,
+                12609764,
+                13112562,
+                11405538,
+                12274649
+              ]
+            },
+            "old_plan_pipeline": {
+              "median_ns": 136288996,
+              "p10_ns": 131982513,
+              "p90_ns": 140332983,
+              "samples_ns": [
+                136829712,
+                135855855,
+                131982513,
+                131655020,
+                138809147,
+                142327371,
+                140332983,
+                136338661,
+                133544086,
+                136288996,
+                132452081
+              ]
+            },
+            "one_pipeline_plan_setup": {
+              "median_ns": 8615001,
+              "p10_ns": 8409411,
+              "p90_ns": 9493114,
+              "samples_ns": [
+                35357895,
+                8672968,
+                9493114,
+                8876915,
+                8454919,
+                8593648,
+                8409411,
+                8774681,
+                8360567,
+                8615001,
+                8446176
+              ]
+            },
+            "plan_payload_bytes": 11534320,
+            "upstream_pipeline": {
+              "median_ns": 275773051,
+              "p10_ns": 273976982,
+              "p90_ns": 283819582,
+              "samples_ns": [
+                289526461,
+                274832133,
+                274839705,
+                272566398,
+                276279406,
+                275112062,
+                282232029,
+                275773051,
+                273976982,
+                283819582,
+                277225329
+              ]
+            }
+          }
+        ],
+        "config": {
+          "batch": 4,
+          "logs": [
+            10,
+            14,
+            18
+          ],
+          "repeats": 11,
+          "seed": 20261203
+        },
+        "contract": "natural trace -> normalized interpolation -> multiply coefficient i by 3^i -> 4x LDE -> natural coefficients and codeword",
+        "memory": "field-buffer payload only; no RSS or allocator overhead; no apply-time allocation",
+        "metadata": {
+          "architecture": "x86_64",
+          "debug_assertions": false,
+          "os": "linux",
+          "risc0_core": "3.0.2",
+          "risc0_zkp": "3.0.6",
+          "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)"
+        },
+        "schema": "finite-fourier-lab/polynomial-pipeline-v2",
+        "scope": "one-thread serial public CPU polynomial arithmetic; excludes Rayon scheduling, Merkle commitment and full proofs",
+        "timing": "ns for complete batch; every pipeline includes input copy and all output preparation/reorders; setup excluded from warm; cold includes one fresh native radix2 plan; outputs poisoned with expected+ONE before every pipeline timer; destruction, poisoning and exact checks excluded equally; rotating variant order; 2 warmups"
+      }
+    },
+    {
+      "run": 2,
+      "report": {
+        "attribution": "conventional radix fusion, native order, cached coset powers; no new finite-Fourier recursion",
+        "cases": [
+          {
+            "batch": 4,
+            "cached_coset_only_pipeline": {
+              "median_ns": 423568,
+              "p10_ns": 401606,
+              "p90_ns": 563369,
+              "samples_ns": [
+                436468,
+                409978,
+                447174,
+                563369,
+                564912,
+                414695,
+                398181,
+                423568,
+                424931,
+                401606,
+                420954
+              ]
+            },
+            "cold_pipeline": {
+              "median_ns": 128083,
+              "p10_ns": 127342,
+              "p90_ns": 145439,
+              "samples_ns": [
+                131228,
+                128283,
+                151658,
+                126922,
+                145439,
+                128083,
+                127953,
+                127813,
+                141543,
+                127382,
+                127342
+              ]
+            },
+            "exact_codewords": true,
+            "exact_coefficients": true,
+            "exact_natural_ntt": true,
+            "expanded_n": 4096,
+            "fused_natural_forward": {
+              "median_ns": 28503,
+              "p10_ns": 28433,
+              "p90_ns": 28563,
+              "samples_ns": [
+                28523,
+                28433,
+                28463,
+                28433,
+                28443,
+                28533,
+                28543,
+                28503,
+                28503,
+                28563,
+                28563
+              ]
+            },
+            "fused_natural_inverse": {
+              "median_ns": 30425,
+              "p10_ns": 30265,
+              "p90_ns": 30987,
+              "samples_ns": [
+                30987,
+                30686,
+                30436,
+                30336,
+                30425,
+                41313,
+                30256,
+                30265,
+                30506,
+                30355,
+                30335
+              ]
+            },
+            "fused_over_old_plan_ratio": 0.47177980984678736,
+            "fused_over_upstream_ratio": 0.23080184792571265,
+            "fused_pipeline": {
+              "median_ns": 124648,
+              "p10_ns": 123275,
+              "p90_ns": 177447,
+              "samples_ns": [
+                124839,
+                124578,
+                340904,
+                124347,
+                124838,
+                124568,
+                177447,
+                124648,
+                122846,
+                124939,
+                123275
+              ]
+            },
+            "n": 1024,
+            "native_natural_forward": {
+              "median_ns": 24587,
+              "p10_ns": 24567,
+              "p90_ns": 25518,
+              "samples_ns": [
+                36545,
+                24617,
+                24577,
+                24547,
+                25518,
+                24587,
+                25379,
+                24587,
+                24577,
+                24567,
+                24607
+              ]
+            },
+            "native_natural_forward_ratio": 1.0044940147893942,
+            "native_natural_inverse": {
+              "median_ns": 28353,
+              "p10_ns": 28233,
+              "p90_ns": 28473,
+              "samples_ns": [
+                29645,
+                28252,
+                28223,
+                28442,
+                28353,
+                28473,
+                28262,
+                28373,
+                28263,
+                28233,
+                28393
+              ]
+            },
+            "native_natural_inverse_ratio": 1.104131780832587,
+            "native_over_fused_ratio": 0.8544140299082216,
+            "native_over_old_plan_ratio": 0.40309528856052806,
+            "native_over_upstream_ratio": 0.19720033699647266,
+            "native_pipeline": {
+              "median_ns": 106501,
+              "p10_ns": 105028,
+              "p90_ns": 125219,
+              "samples_ns": [
+                105359,
+                105028,
+                106501,
+                124468,
+                106000,
+                122725,
+                220272,
+                104888,
+                125219,
+                107942,
+                105929
+              ]
+            },
+            "natural_forward_ratio": 1.164480941291825,
+            "natural_inverse_ratio": 1.1848202811635966,
+            "old_natural_forward": {
+              "median_ns": 24477,
+              "p10_ns": 24447,
+              "p90_ns": 24497,
+              "samples_ns": [
+                24497,
+                24477,
+                24446,
+                24457,
+                24487,
+                24557,
+                24447,
+                24467,
+                24477,
+                24457,
+                24477
+              ]
+            },
+            "old_natural_inverse": {
+              "median_ns": 25679,
+              "p10_ns": 25669,
+              "p90_ns": 25729,
+              "samples_ns": [
+                25818,
+                25689,
+                25679,
+                25668,
+                25669,
+                25669,
+                25729,
+                25699,
+                25708,
+                25679,
+                25679
+              ]
+            },
+            "old_plan_pipeline": {
+              "median_ns": 264208,
+              "p10_ns": 251219,
+              "p90_ns": 290368,
+              "samples_ns": [
+                264208,
+                251089,
+                290368,
+                265721,
+                258791,
+                255004,
+                251219,
+                282225,
+                265471,
+                615879,
+                254363
+              ]
+            },
+            "one_pipeline_plan_setup": {
+              "median_ns": 22654,
+              "p10_ns": 22294,
+              "p90_ns": 22804,
+              "samples_ns": [
+                70457,
+                22765,
+                22514,
+                22804,
+                22654,
+                22554,
+                22323,
+                22294,
+                22283,
+                22714,
+                22714
+              ]
+            },
+            "plan_payload_bytes": 45040,
+            "upstream_pipeline": {
+              "median_ns": 540065,
+              "p10_ns": 518983,
+              "p90_ns": 730852,
+              "samples_ns": [
+                518983,
+                730852,
+                519003,
+                519053,
+                587526,
+                540065,
+                519864,
+                518843,
+                2834534,
+                559574,
+                618082
+              ]
+            }
+          },
+          {
+            "batch": 4,
+            "cached_coset_only_pipeline": {
+              "median_ns": 9732756,
+              "p10_ns": 9532414,
+              "p90_ns": 9856182,
+              "samples_ns": [
+                9876753,
+                9532414,
+                9701789,
+                9732756,
+                9545113,
+                9762220,
+                9721569,
+                9856182,
+                9515618,
+                9790253,
+                9826838
+              ]
+            },
+            "cold_pipeline": {
+              "median_ns": 3144621,
+              "p10_ns": 2685199,
+              "p90_ns": 3495541,
+              "samples_ns": [
+                2920093,
+                2679490,
+                3357543,
+                4171320,
+                3495541,
+                3182349,
+                3144621,
+                2977920,
+                2685199,
+                3272795,
+                2713211
+              ]
+            },
+            "exact_codewords": true,
+            "exact_coefficients": true,
+            "exact_natural_ntt": true,
+            "expanded_n": 65536,
+            "fused_natural_forward": {
+              "median_ns": 598121,
+              "p10_ns": 592573,
+              "p90_ns": 908360,
+              "samples_ns": [
+                630871,
+                597240,
+                2524106,
+                595769,
+                908360,
+                598121,
+                595508,
+                598693,
+                590901,
+                608137,
+                592573
+              ]
+            },
+            "fused_natural_inverse": {
+              "median_ns": 613295,
+              "p10_ns": 611272,
+              "p90_ns": 640315,
+              "samples_ns": [
+                611742,
+                651252,
+                613295,
+                611612,
+                613154,
+                610991,
+                614497,
+                614897,
+                621447,
+                611272,
+                640315
+              ]
+            },
+            "fused_over_old_plan_ratio": 0.42051404995950153,
+            "fused_over_upstream_ratio": 0.20185251878146634,
+            "fused_pipeline": {
+              "median_ns": 2627532,
+              "p10_ns": 2572599,
+              "p90_ns": 2875200,
+              "samples_ns": [
+                2853112,
+                2572599,
+                2875200,
+                2679790,
+                2577736,
+                2755445,
+                2560661,
+                2584908,
+                2918751,
+                2591267,
+                2627532
+              ]
+            },
+            "n": 16384,
+            "native_natural_forward": {
+              "median_ns": 515067,
+              "p10_ns": 512533,
+              "p90_ns": 609319,
+              "samples_ns": [
+                516519,
+                512533,
+                515067,
+                516278,
+                513133,
+                691793,
+                527516,
+                512703,
+                511050,
+                513705,
+                609319
+              ]
+            },
+            "native_natural_forward_ratio": 0.9716063751723669,
+            "native_natural_inverse": {
+              "median_ns": 588116,
+              "p10_ns": 581247,
+              "p90_ns": 689169,
+              "samples_ns": [
+                689169,
+                661598,
+                583670,
+                570570,
+                588297,
+                585833,
+                584431,
+                605403,
+                581247,
+                588116,
+                713526
+              ]
+            },
+            "native_natural_inverse_ratio": 1.0634547506075687,
+            "native_over_fused_ratio": 0.8803120190353533,
+            "native_over_old_plan_ratio": 0.3701835723525822,
+            "native_over_upstream_ratio": 0.1776931983558842,
+            "native_pipeline": {
+              "median_ns": 2313048,
+              "p10_ns": 2278676,
+              "p90_ns": 2533841,
+              "samples_ns": [
+                2313048,
+                2453189,
+                2536315,
+                2533841,
+                2414261,
+                2472198,
+                2308190,
+                2274649,
+                2308080,
+                2294170,
+                2278676
+              ]
+            },
+            "natural_forward_ratio": 1.1282768585921275,
+            "natural_inverse_ratio": 1.1089844202059946,
+            "old_natural_forward": {
+              "median_ns": 530119,
+              "p10_ns": 513765,
+              "p90_ns": 553905,
+              "samples_ns": [
+                553905,
+                513765,
+                615008,
+                532943,
+                530119,
+                534486,
+                513535,
+                514947,
+                515027,
+                535788,
+                514366
+              ]
+            },
+            "old_natural_inverse": {
+              "median_ns": 553024,
+              "p10_ns": 538782,
+              "p90_ns": 607666,
+              "samples_ns": [
+                576719,
+                538782,
+                1185127,
+                554587,
+                549439,
+                538802,
+                537009,
+                565102,
+                549849,
+                553024,
+                607666
+              ]
+            },
+            "old_plan_pipeline": {
+              "median_ns": 6248381,
+              "p10_ns": 6110985,
+              "p90_ns": 6537878,
+              "samples_ns": [
+                6227079,
+                6110985,
+                6533501,
+                6577949,
+                6248381,
+                6218066,
+                6264977,
+                6267070,
+                6074920,
+                6159148,
+                6537878
+              ]
+            },
+            "one_pipeline_plan_setup": {
+              "median_ns": 451961,
+              "p10_ns": 439443,
+              "p90_ns": 548196,
+              "samples_ns": [
+                747888,
+                548196,
+                489758,
+                487806,
+                451961,
+                442717,
+                439443,
+                440144,
+                473114,
+                435747,
+                441856
+              ]
+            },
+            "plan_payload_bytes": 720880,
+            "upstream_pipeline": {
+              "median_ns": 13017088,
+              "p10_ns": 12668523,
+              "p90_ns": 13119202,
+              "samples_ns": [
+                13078140,
+                13119202,
+                13094635,
+                14127012,
+                12821223,
+                12948705,
+                12848323,
+                12668523,
+                12489062,
+                13017088,
+                13038600
+              ]
+            }
+          },
+          {
+            "batch": 4,
+            "cached_coset_only_pipeline": {
+              "median_ns": 211679628,
+              "p10_ns": 207459995,
+              "p90_ns": 226003149,
+              "samples_ns": [
+                211266701,
+                211850486,
+                207459995,
+                208082433,
+                214706512,
+                226003149,
+                211679628,
+                236984054,
+                206878359,
+                214409114,
+                208694567
+              ]
+            },
+            "cold_pipeline": {
+              "median_ns": 63747144,
+              "p10_ns": 57842039,
+              "p90_ns": 68275752,
+              "samples_ns": [
+                62118398,
+                56686577,
+                57842039,
+                71719395,
+                62827337,
+                63026306,
+                63747144,
+                66447615,
+                65452615,
+                66432972,
+                68275752
+              ]
+            },
+            "exact_codewords": true,
+            "exact_coefficients": true,
+            "exact_natural_ntt": true,
+            "expanded_n": 1048576,
+            "fused_natural_forward": {
+              "median_ns": 14905525,
+              "p10_ns": 12039263,
+              "p90_ns": 15036374,
+              "samples_ns": [
+                14976573,
+                14560576,
+                12820212,
+                14905525,
+                15016654,
+                16030482,
+                11973966,
+                14950294,
+                15036374,
+                12357794,
+                12039263
+              ]
+            },
+            "fused_natural_inverse": {
+              "median_ns": 13320137,
+              "p10_ns": 12184753,
+              "p90_ns": 16957981,
+              "samples_ns": [
+                13320137,
+                13364223,
+                25803719,
+                14671973,
+                13016767,
+                16957981,
+                12045923,
+                12184753,
+                12765959,
+                13739017,
+                12269271
+              ]
+            },
+            "fused_over_old_plan_ratio": 0.4601508565038328,
+            "fused_over_upstream_ratio": 0.2229102598541046,
+            "fused_pipeline": {
+              "median_ns": 62715568,
+              "p10_ns": 61979468,
+              "p90_ns": 66981489,
+              "samples_ns": [
+                57703570,
+                62536938,
+                62450138,
+                63420400,
+                70846288,
+                66981489,
+                61979468,
+                64548802,
+                66334164,
+                62681797,
+                62715568
+              ]
+            },
+            "n": 262144,
+            "native_natural_forward": {
+              "median_ns": 12944329,
+              "p10_ns": 12667591,
+              "p90_ns": 13634680,
+              "samples_ns": [
+                13026322,
+                10898003,
+                12909497,
+                13634680,
+                13422410,
+                15230797,
+                12667591,
+                12817247,
+                13515289,
+                12766912,
+                12944329
+              ]
+            },
+            "native_natural_forward_ratio": 1.0403483181529978,
+            "native_natural_inverse": {
+              "median_ns": 12965350,
+              "p10_ns": 11670227,
+              "p90_ns": 13639146,
+              "samples_ns": [
+                13143509,
+                11670227,
+                13148326,
+                13639146,
+                11865672,
+                16295412,
+                11598860,
+                13049867,
+                12965350,
+                12204813,
+                12717888
+              ]
+            },
+            "native_natural_inverse_ratio": 1.0069482602555087,
+            "native_over_fused_ratio": 0.8996620902803592,
+            "native_over_old_plan_ratio": 0.4139802814065358,
+            "native_over_upstream_ratio": 0.20054391032528177,
+            "native_pipeline": {
+              "median_ns": 56422819,
+              "p10_ns": 51543321,
+              "p90_ns": 61726906,
+              "samples_ns": [
+                51543321,
+                59450193,
+                51385873,
+                52126770,
+                55672208,
+                56422819,
+                61726906,
+                58442955,
+                62056703,
+                53314551,
+                56782361
+              ]
+            },
+            "natural_forward_ratio": 1.1979715491577403,
+            "natural_inverse_ratio": 1.0345026380710918,
+            "old_natural_forward": {
+              "median_ns": 12442303,
+              "p10_ns": 11085176,
+              "p90_ns": 13806648,
+              "samples_ns": [
+                11023452,
+                14233603,
+                11456034,
+                11988717,
+                13806648,
+                12442303,
+                11085176,
+                13149718,
+                12485397,
+                11723618,
+                12644316
+              ]
+            },
+            "old_natural_inverse": {
+              "median_ns": 12875885,
+              "p10_ns": 11217545,
+              "p90_ns": 14489408,
+              "samples_ns": [
+                11215441,
+                14489408,
+                12430213,
+                12867823,
+                13607588,
+                17592847,
+                13628631,
+                11909618,
+                13071540,
+                12875885,
+                11217545
+              ]
+            },
+            "old_plan_pipeline": {
+              "median_ns": 136293494,
+              "p10_ns": 132131849,
+              "p90_ns": 144265214,
+              "samples_ns": [
+                132131849,
+                135481140,
+                135616865,
+                141429028,
+                144265214,
+                138231217,
+                140287958,
+                153019931,
+                131563462,
+                134056692,
+                136293494
+              ]
+            },
+            "one_pipeline_plan_setup": {
+              "median_ns": 8776053,
+              "p10_ns": 8588160,
+              "p90_ns": 9483951,
+              "samples_ns": [
+                28018828,
+                8372244,
+                9483951,
+                8776053,
+                9313924,
+                8735802,
+                8991308,
+                8635150,
+                8943696,
+                8588160,
+                8632868
+              ]
+            },
+            "plan_payload_bytes": 11534320,
+            "upstream_pipeline": {
+              "median_ns": 281348952,
+              "p10_ns": 275889049,
+              "p90_ns": 290090823,
+              "samples_ns": [
+                279082654,
+                289526968,
+                275889049,
+                276219818,
+                283532514,
+                282304643,
+                294656979,
+                290090823,
+                276584372,
+                281348952,
+                273422179
+              ]
+            }
+          }
+        ],
+        "config": {
+          "batch": 4,
+          "logs": [
+            10,
+            14,
+            18
+          ],
+          "repeats": 11,
+          "seed": 20261203
+        },
+        "contract": "natural trace -> normalized interpolation -> multiply coefficient i by 3^i -> 4x LDE -> natural coefficients and codeword",
+        "memory": "field-buffer payload only; no RSS or allocator overhead; no apply-time allocation",
+        "metadata": {
+          "architecture": "x86_64",
+          "debug_assertions": false,
+          "os": "linux",
+          "risc0_core": "3.0.2",
+          "risc0_zkp": "3.0.6",
+          "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)"
+        },
+        "schema": "finite-fourier-lab/polynomial-pipeline-v2",
+        "scope": "one-thread serial public CPU polynomial arithmetic; excludes Rayon scheduling, Merkle commitment and full proofs",
+        "timing": "ns for complete batch; every pipeline includes input copy and all output preparation/reorders; setup excluded from warm; cold includes one fresh native radix2 plan; outputs poisoned with expected+ONE before every pipeline timer; destruction, poisoning and exact checks excluded equally; rotating variant order; 2 warmups"
+      }
+    },
+    {
+      "run": 3,
+      "report": {
+        "attribution": "conventional radix fusion, native order, cached coset powers; no new finite-Fourier recursion",
+        "cases": [
+          {
+            "batch": 4,
+            "cached_coset_only_pipeline": {
+              "median_ns": 419823,
+              "p10_ns": 399031,
+              "p90_ns": 453574,
+              "samples_ns": [
+                431761,
+                419823,
+                614987,
+                399031,
+                422136,
+                418541,
+                397980,
+                453574,
+                399613,
+                412893,
+                423529
+              ]
+            },
+            "cold_pipeline": {
+              "median_ns": 130177,
+              "p10_ns": 127783,
+              "p90_ns": 141944,
+              "samples_ns": [
+                202306,
+                132400,
+                131268,
+                128674,
+                128644,
+                128053,
+                140832,
+                141944,
+                130177,
+                127662,
+                127783
+              ]
+            },
+            "exact_codewords": true,
+            "exact_coefficients": true,
+            "exact_natural_ntt": true,
+            "expanded_n": 4096,
+            "fused_natural_forward": {
+              "median_ns": 28803,
+              "p10_ns": 28633,
+              "p90_ns": 29164,
+              "samples_ns": [
+                29164,
+                28893,
+                28803,
+                28763,
+                28773,
+                28623,
+                28723,
+                29034,
+                28854,
+                42915,
+                28633
+              ]
+            },
+            "fused_natural_inverse": {
+              "median_ns": 30626,
+              "p10_ns": 30506,
+              "p90_ns": 31237,
+              "samples_ns": [
+                31237,
+                30706,
+                30346,
+                44638,
+                30726,
+                30616,
+                30536,
+                30916,
+                30536,
+                30626,
+                30506
+              ]
+            },
+            "fused_over_old_plan_ratio": 0.476696300544881,
+            "fused_over_upstream_ratio": 0.2317804826807915,
+            "fused_pipeline": {
+              "median_ns": 124668,
+              "p10_ns": 123276,
+              "p90_ns": 149285,
+              "samples_ns": [
+                149285,
+                123276,
+                124668,
+                140021,
+                125159,
+                124528,
+                122825,
+                123716,
+                137237,
+                123466,
+                175995
+              ]
+            },
+            "n": 1024,
+            "native_natural_forward": {
+              "median_ns": 25048,
+              "p10_ns": 24717,
+              "p90_ns": 25378,
+              "samples_ns": [
+                25378,
+                25058,
+                24707,
+                24878,
+                24907,
+                25258,
+                43906,
+                25048,
+                24908,
+                25138,
+                24717
+              ]
+            },
+            "native_natural_forward_ratio": 1.0166822259203636,
+            "native_natural_inverse": {
+              "median_ns": 28804,
+              "p10_ns": 28633,
+              "p90_ns": 29936,
+              "samples_ns": [
+                28974,
+                28673,
+                28673,
+                28883,
+                30356,
+                28824,
+                29936,
+                28804,
+                28633,
+                28342,
+                28783
+              ]
+            },
+            "native_natural_inverse_ratio": 1.1125960832786126,
+            "native_over_fused_ratio": 0.8529053165206789,
+            "native_over_old_plan_ratio": 0.4065768091004684,
+            "native_over_upstream_ratio": 0.1976868059441762,
+            "native_pipeline": {
+              "median_ns": 106330,
+              "p10_ns": 105689,
+              "p90_ns": 140792,
+              "samples_ns": [
+                106330,
+                105339,
+                140792,
+                106181,
+                106931,
+                122224,
+                105689,
+                134914,
+                106210,
+                164017,
+                105909
+              ]
+            },
+            "natural_forward_ratio": 1.169095263221983,
+            "natural_inverse_ratio": 1.1829734636332032,
+            "old_natural_forward": {
+              "median_ns": 24637,
+              "p10_ns": 24507,
+              "p90_ns": 24747,
+              "samples_ns": [
+                24787,
+                24647,
+                24637,
+                24677,
+                24648,
+                24747,
+                24577,
+                24487,
+                24547,
+                24527,
+                24507
+              ]
+            },
+            "old_natural_inverse": {
+              "median_ns": 25889,
+              "p10_ns": 25759,
+              "p90_ns": 26000,
+              "samples_ns": [
+                26259,
+                25949,
+                25849,
+                26000,
+                25889,
+                25949,
+                25879,
+                25759,
+                25779,
+                25899,
+                25698
+              ]
+            },
+            "old_plan_pipeline": {
+              "median_ns": 261525,
+              "p10_ns": 256867,
+              "p90_ns": 333442,
+              "samples_ns": [
+                258610,
+                304800,
+                261525,
+                333442,
+                256957,
+                273352,
+                265330,
+                256867,
+                340974,
+                255596,
+                257248
+              ]
+            },
+            "one_pipeline_plan_setup": {
+              "median_ns": 23034,
+              "p10_ns": 22774,
+              "p90_ns": 25288,
+              "samples_ns": [
+                44987,
+                25288,
+                23225,
+                22814,
+                22815,
+                22705,
+                23034,
+                23415,
+                22975,
+                23275,
+                22774
+              ]
+            },
+            "plan_payload_bytes": 45040,
+            "upstream_pipeline": {
+              "median_ns": 537871,
+              "p10_ns": 520565,
+              "p90_ns": 634607,
+              "samples_ns": [
+                622338,
+                533124,
+                521937,
+                540344,
+                791203,
+                521837,
+                634607,
+                520565,
+                537871,
+                631853,
+                519934
+              ]
+            }
+          },
+          {
+            "batch": 4,
+            "cached_coset_only_pipeline": {
+              "median_ns": 9890583,
+              "p10_ns": 9580496,
+              "p90_ns": 10153019,
+              "samples_ns": [
+                9544042,
+                9931906,
+                10153019,
+                9955201,
+                9663753,
+                10256105,
+                9890583,
+                9663391,
+                9680609,
+                9580496,
+                9992698
+              ]
+            },
+            "cold_pipeline": {
+              "median_ns": 2734313,
+              "p10_ns": 2709195,
+              "p90_ns": 3042938,
+              "samples_ns": [
+                2734313,
+                3202108,
+                3042938,
+                2951691,
+                2917399,
+                2711248,
+                2764999,
+                2701373,
+                2718068,
+                2709195,
+                2711399
+              ]
+            },
+            "exact_codewords": true,
+            "exact_coefficients": true,
+            "exact_natural_ntt": true,
+            "expanded_n": 65536,
+            "fused_natural_forward": {
+              "median_ns": 608538,
+              "p10_ns": 579684,
+              "p90_ns": 756941,
+              "samples_ns": [
+                609769,
+                581327,
+                579684,
+                608538,
+                596339,
+                597991,
+                579634,
+                673025,
+                826967,
+                611502,
+                756941
+              ]
+            },
+            "fused_natural_inverse": {
+              "median_ns": 617471,
+              "p10_ns": 598722,
+              "p90_ns": 847007,
+              "samples_ns": [
+                617451,
+                623029,
+                689160,
+                646414,
+                594186,
+                612704,
+                612223,
+                1113549,
+                847007,
+                617471,
+                598722
+              ]
+            },
+            "fused_over_old_plan_ratio": 0.4208998744121737,
+            "fused_over_upstream_ratio": 0.20860778729414528,
+            "fused_pipeline": {
+              "median_ns": 2656015,
+              "p10_ns": 2580692,
+              "p90_ns": 2810408,
+              "samples_ns": [
+                2582665,
+                2656015,
+                2685099,
+                2810408,
+                2585108,
+                2789086,
+                2572379,
+                3018722,
+                2752881,
+                2580692,
+                2624117
+              ]
+            },
+            "n": 16384,
+            "native_natural_forward": {
+              "median_ns": 526974,
+              "p10_ns": 513344,
+              "p90_ns": 656059,
+              "samples_ns": [
+                512814,
+                531592,
+                529689,
+                513414,
+                526974,
+                535107,
+                513344,
+                830282,
+                514787,
+                513504,
+                656059
+              ]
+            },
+            "native_natural_forward_ratio": 0.8462740425149229,
+            "native_natural_inverse": {
+              "median_ns": 592443,
+              "p10_ns": 568277,
+              "p90_ns": 680156,
+              "samples_ns": [
+                568898,
+                592443,
+                680156,
+                652073,
+                576099,
+                567286,
+                568277,
+                894980,
+                660556,
+                648488,
+                587917
+              ]
+            },
+            "native_natural_inverse_ratio": 1.0715328282325876,
+            "native_over_fused_ratio": 0.866655873554931,
+            "native_over_old_plan_ratio": 0.36477534833784314,
+            "native_over_upstream_ratio": 0.18079116412776872,
+            "native_pipeline": {
+              "median_ns": 2301851,
+              "p10_ns": 2279077,
+              "p90_ns": 2620661,
+              "samples_ns": [
+                2295932,
+                2290394,
+                2273939,
+                2301851,
+                2712420,
+                2342903,
+                2279077,
+                2301831,
+                2620661,
+                2389894,
+                2350885
+              ]
+            },
+            "natural_forward_ratio": 0.9772586755398676,
+            "natural_inverse_ratio": 1.1168001765260187,
+            "old_natural_forward": {
+              "median_ns": 622699,
+              "p10_ns": 547455,
+              "p90_ns": 687857,
+              "samples_ns": [
+                665774,
+                720537,
+                547455,
+                622699,
+                568387,
+                564331,
+                529438,
+                620556,
+                687857,
+                663160,
+                639053
+              ]
+            },
+            "old_natural_inverse": {
+              "median_ns": 552893,
+              "p10_ns": 549669,
+              "p90_ns": 638923,
+              "samples_ns": [
+                535868,
+                707867,
+                553334,
+                550570,
+                549669,
+                554026,
+                592243,
+                550190,
+                552824,
+                552893,
+                638923
+              ]
+            },
+            "old_plan_pipeline": {
+              "median_ns": 6310325,
+              "p10_ns": 6065927,
+              "p90_ns": 6524018,
+              "samples_ns": [
+                6065927,
+                6077574,
+                6778971,
+                6462795,
+                6368233,
+                6232408,
+                6059878,
+                6310325,
+                6524018,
+                6086408,
+                6318107
+              ]
+            },
+            "one_pipeline_plan_setup": {
+              "median_ns": 455698,
+              "p10_ns": 438621,
+              "p90_ns": 607937,
+              "samples_ns": [
+                624611,
+                438621,
+                441115,
+                441205,
+                607937,
+                522718,
+                480414,
+                458401,
+                440254,
+                455698,
+                437570
+              ]
+            },
+            "plan_payload_bytes": 720880,
+            "upstream_pipeline": {
+              "median_ns": 12732099,
+              "p10_ns": 12616834,
+              "p90_ns": 13103589,
+              "samples_ns": [
+                13103589,
+                12674321,
+                12663095,
+                12616834,
+                13000233,
+                12929716,
+                12732099,
+                12726339,
+                13199953,
+                13088726,
+                12541912
+              ]
+            }
+          },
+          {
+            "batch": 4,
+            "cached_coset_only_pipeline": {
+              "median_ns": 220765338,
+              "p10_ns": 211141887,
+              "p90_ns": 227268671,
+              "samples_ns": [
+                210312777,
+                211141887,
+                227268671,
+                231499249,
+                224321481,
+                220765338,
+                220844538,
+                223304687,
+                212645565,
+                216379846,
+                213881218
+              ]
+            },
+            "cold_pipeline": {
+              "median_ns": 68655244,
+              "p10_ns": 67794245,
+              "p90_ns": 70002375,
+              "samples_ns": [
+                70002375,
+                75292182,
+                69471175,
+                67817832,
+                68385367,
+                69849926,
+                67790130,
+                69317653,
+                68655244,
+                68071194,
+                67794245
+              ]
+            },
+            "exact_codewords": true,
+            "exact_coefficients": true,
+            "exact_natural_ntt": true,
+            "expanded_n": 1048576,
+            "fused_natural_forward": {
+              "median_ns": 15748877,
+              "p10_ns": 13590382,
+              "p90_ns": 19253973,
+              "samples_ns": [
+                19253973,
+                13590382,
+                14619725,
+                15748877,
+                14259022,
+                16553831,
+                18238061,
+                16984991,
+                12166586,
+                26000175,
+                14325773
+              ]
+            },
+            "fused_natural_inverse": {
+              "median_ns": 14311540,
+              "p10_ns": 12641552,
+              "p90_ns": 16063131,
+              "samples_ns": [
+                14268865,
+                14879567,
+                12755434,
+                14311540,
+                14338851,
+                15080019,
+                16572139,
+                13659037,
+                12641552,
+                16063131,
+                12406878
+              ]
+            },
+            "fused_over_old_plan_ratio": 0.484193808713029,
+            "fused_over_upstream_ratio": 0.2378077980129412,
+            "fused_pipeline": {
+              "median_ns": 68390445,
+              "p10_ns": 60522782,
+              "p90_ns": 71582107,
+              "samples_ns": [
+                59330644,
+                62029003,
+                65619216,
+                64583855,
+                72480101,
+                69573749,
+                69934083,
+                71582107,
+                68390445,
+                68736296,
+                60522782
+              ]
+            },
+            "n": 262144,
+            "native_natural_forward": {
+              "median_ns": 13220665,
+              "p10_ns": 11768405,
+              "p90_ns": 13532996,
+              "samples_ns": [
+                13236900,
+                13149077,
+                13064820,
+                13532996,
+                13286174,
+                15556719,
+                13220665,
+                13467407,
+                11400160,
+                12098283,
+                11768405
+              ]
+            },
+            "native_natural_forward_ratio": 0.969092773211225,
+            "native_natural_inverse": {
+              "median_ns": 14044208,
+              "p10_ns": 12976276,
+              "p90_ns": 17118583,
+              "samples_ns": [
+                12976276,
+                13298632,
+                14044208,
+                14422467,
+                13185562,
+                15794516,
+                16327580,
+                13085922,
+                18180275,
+                17118583,
+                12503794
+              ]
+            },
+            "native_natural_inverse_ratio": 1.00730977322023,
+            "native_over_fused_ratio": 0.8495058776119968,
+            "native_over_old_plan_ratio": 0.41132548640505695,
+            "native_over_upstream_ratio": 0.20201912215396006,
+            "native_pipeline": {
+              "median_ns": 58098085,
+              "p10_ns": 55099564,
+              "p90_ns": 68011453,
+              "samples_ns": [
+                55099564,
+                60299084,
+                56142306,
+                57564040,
+                60143480,
+                57277748,
+                68484346,
+                59864688,
+                58098085,
+                68011453,
+                54509820
+              ]
+            },
+            "natural_forward_ratio": 1.1544141604747171,
+            "natural_inverse_ratio": 1.0264839506672252,
+            "old_natural_forward": {
+              "median_ns": 13642311,
+              "p10_ns": 12485266,
+              "p90_ns": 14911064,
+              "samples_ns": [
+                15109073,
+                14350368,
+                13968623,
+                13027034,
+                13256749,
+                14911064,
+                13660708,
+                12485266,
+                12765890,
+                13642311,
+                12163280
+              ]
+            },
+            "old_natural_inverse": {
+              "median_ns": 13942293,
+              "p10_ns": 11241010,
+              "p90_ns": 15197225,
+              "samples_ns": [
+                13268659,
+                14071798,
+                13808952,
+                14340243,
+                13942293,
+                14038698,
+                12035960,
+                11241010,
+                11214780,
+                15197225,
+                18474386
+              ]
+            },
+            "old_plan_pipeline": {
+              "median_ns": 141246013,
+              "p10_ns": 140222620,
+              "p90_ns": 144438937,
+              "samples_ns": [
+                140972620,
+                141246013,
+                142509548,
+                140222620,
+                148890810,
+                141070779,
+                143032446,
+                144438937,
+                139869627,
+                140395059,
+                142477009
+              ]
+            },
+            "one_pipeline_plan_setup": {
+              "median_ns": 9189687,
+              "p10_ns": 8850706,
+              "p90_ns": 10514715,
+              "samples_ns": [
+                38494907,
+                10514715,
+                9379603,
+                9189687,
+                9064469,
+                9186682,
+                9227894,
+                8850706,
+                8925849,
+                9480125,
+                8701381
+              ]
+            },
+            "plan_payload_bytes": 11534320,
+            "upstream_pipeline": {
+              "median_ns": 287587058,
+              "p10_ns": 279815263,
+              "p90_ns": 301922945,
+              "samples_ns": [
+                285021283,
+                274774597,
+                279815263,
+                282350762,
+                315152924,
+                301922945,
+                290122691,
+                289360953,
+                295571668,
+                282938649,
+                287587058
+              ]
+            }
+          }
+        ],
+        "config": {
+          "batch": 4,
+          "logs": [
+            10,
+            14,
+            18
+          ],
+          "repeats": 11,
+          "seed": 20261203
+        },
+        "contract": "natural trace -> normalized interpolation -> multiply coefficient i by 3^i -> 4x LDE -> natural coefficients and codeword",
+        "memory": "field-buffer payload only; no RSS or allocator overhead; no apply-time allocation",
+        "metadata": {
+          "architecture": "x86_64",
+          "debug_assertions": false,
+          "os": "linux",
+          "risc0_core": "3.0.2",
+          "risc0_zkp": "3.0.6",
+          "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)"
+        },
+        "schema": "finite-fourier-lab/polynomial-pipeline-v2",
+        "scope": "one-thread serial public CPU polynomial arithmetic; excludes Rayon scheduling, Merkle commitment and full proofs",
+        "timing": "ns for complete batch; every pipeline includes input copy and all output preparation/reorders; setup excluded from warm; cold includes one fresh native radix2 plan; outputs poisoned with expected+ONE before every pipeline timer; destruction, poisoning and exact checks excluded equally; rotating variant order; 2 warmups"
+      }
+    }
+  ],
+  "summary": [
+    {
+      "n": 1024,
+      "expanded_n": 4096,
+      "batch": 4,
+      "exact_in_all_runs": true,
+      "plan_payload_bytes": 45040,
+      "native_speedup": {
+        "median": 5.070985248964798,
+        "min": 5.058506536255055,
+        "max": 5.230619082028134,
+        "paired_run_ratios": [
+          5.230619082028134,
+          5.070985248964798,
+          5.058506536255055
+        ]
+      },
+      "fused_speedup": {
+        "median": 4.33272094217316,
+        "min": 4.314427118426541,
+        "max": 4.4605030449987595,
+        "paired_run_ratios": [
+          4.4605030449987595,
+          4.33272094217316,
+          4.314427118426541
+        ]
+      },
+      "coset_only_speedup": {
+        "median": 1.2811851661295355,
+        "min": 1.2750373021569146,
+        "max": 1.3269909745186688,
+        "paired_run_ratios": [
+          1.3269909745186688,
+          1.2750373021569146,
+          1.2811851661295355
+        ]
+      },
+      "native_vs_coset_only_speedup": {
+        "median": 3.948302454622402,
+        "min": 3.9417141355655447,
+        "max": 3.9771269753335647,
+        "paired_run_ratios": [
+          3.9417141355655447,
+          3.9771269753335647,
+          3.948302454622402
+        ]
+      },
+      "native_vs_old_speedup": {
+        "median": 2.480802997154956,
+        "min": 2.4595598608106837,
+        "max": 2.6598661799344976,
+        "paired_run_ratios": [
+          2.6598661799344976,
+          2.480802997154956,
+          2.4595598608106837
+        ]
+      },
+      "native_vs_fused_speedup": {
+        "median": 1.1724630866171353,
+        "min": 1.1703927662651055,
+        "max": 1.1726522836685092,
+        "paired_run_ratios": [
+          1.1726522836685092,
+          1.1703927662651055,
+          1.1724630866171353
+        ]
+      },
+      "native_cold_speedup": {
+        "median": 4.216523660438934,
+        "min": 4.131843566835923,
+        "max": 4.326342425136222,
+        "paired_run_ratios": [
+          4.326342425136222,
+          4.216523660438934,
+          4.131843566835923
+        ]
+      },
+      "median_run_times_ns": {
+        "upstream_pipeline": 540065,
+        "old_plan_pipeline": 264208,
+        "cached_coset_only_pipeline": 420033,
+        "native_pipeline": 106501,
+        "fused_pipeline": 124668,
+        "one_pipeline_plan_setup": 22935,
+        "cold_pipeline": 128834
+      }
+    },
+    {
+      "n": 16384,
+      "expanded_n": 65536,
+      "batch": 4,
+      "exact_in_all_runs": true,
+      "plan_payload_bytes": 720880,
+      "native_speedup": {
+        "median": 5.531243768601877,
+        "min": 5.445264612070284,
+        "max": 5.627677419577977,
+        "paired_run_ratios": [
+          5.445264612070284,
+          5.627677419577977,
+          5.531243768601877
+        ]
+      },
+      "fused_speedup": {
+        "median": 4.793684900122929,
+        "min": 4.740356086725399,
+        "max": 4.954112071708356,
+        "paired_run_ratios": [
+          4.740356086725399,
+          4.954112071708356,
+          4.793684900122929
+        ]
+      },
+      "coset_only_speedup": {
+        "median": 1.3374513858150765,
+        "min": 1.2872950967602212,
+        "max": 1.341114806755263,
+        "paired_run_ratios": [
+          1.341114806755263,
+          1.3374513858150765,
+          1.2872950967602212
+        ]
+      },
+      "native_vs_coset_only_speedup": {
+        "median": 4.207762225427229,
+        "min": 4.060252399453209,
+        "max": 4.296795491975805,
+        "paired_run_ratios": [
+          4.060252399453209,
+          4.207762225427229,
+          4.296795491975805
+        ]
+      },
+      "native_vs_old_speedup": {
+        "median": 2.701362444704995,
+        "min": 2.669479244991378,
+        "max": 2.741413323451431,
+        "paired_run_ratios": [
+          2.669479244991378,
+          2.701362444704995,
+          2.741413323451431
+        ]
+      },
+      "native_vs_fused_speedup": {
+        "median": 1.1487037075798732,
+        "min": 1.1359608620313975,
+        "max": 1.153860523552567,
+        "paired_run_ratios": [
+          1.1487037075798732,
+          1.1359608620313975,
+          1.153860523552567
+        ]
+      },
+      "native_cold_speedup": {
+        "median": 4.6564160723370005,
+        "min": 4.139477539582671,
+        "max": 4.7400737163326285,
+        "paired_run_ratios": [
+          4.7400737163326285,
+          4.139477539582671,
+          4.6564160723370005
+        ]
+      },
+      "median_run_times_ns": {
+        "upstream_pipeline": 13017088,
+        "old_plan_pipeline": 6310325,
+        "cached_coset_only_pipeline": 9890583,
+        "native_pipeline": 2313048,
+        "fused_pipeline": 2656015,
+        "one_pipeline_plan_setup": 455698,
+        "cold_pipeline": 2853913
+      }
+    },
+    {
+      "n": 262144,
+      "expanded_n": 1048576,
+      "batch": 4,
+      "exact_in_all_runs": true,
+      "plan_payload_bytes": 11534320,
+      "native_speedup": {
+        "median": 4.98643912137747,
+        "min": 4.950026459564029,
+        "max": 5.2064294434949785,
+        "paired_run_ratios": [
+          5.2064294434949785,
+          4.98643912137747,
+          4.950026459564029
+        ]
+      },
+      "fused_speedup": {
+        "median": 4.3751636146653885,
+        "min": 4.205076571734546,
+        "max": 4.4861102429942115,
+        "paired_run_ratios": [
+          4.3751636146653885,
+          4.4861102429942115,
+          4.205076571734546
+        ]
+      },
+      "coset_only_speedup": {
+        "median": 1.3113389444660448,
+        "min": 1.3026821176067052,
+        "max": 1.3291262586685952,
+        "paired_run_ratios": [
+          1.3113389444660448,
+          1.3291262586685952,
+          1.3026821176067052
+        ]
+      },
+      "native_vs_coset_only_speedup": {
+        "median": 3.7998728873765804,
+        "min": 3.7516669984177855,
+        "max": 3.9703155812359014,
+        "paired_run_ratios": [
+          3.9703155812359014,
+          3.7516669984177855,
+          3.7998728873765804
+        ]
+      },
+      "native_vs_old_speedup": {
+        "median": 2.431164693294108,
+        "min": 2.4155739896654222,
+        "max": 2.5730543250173104,
+        "paired_run_ratios": [
+          2.5730543250173104,
+          2.4155739896654222,
+          2.431164693294108
+        ]
+      },
+      "native_vs_fused_speedup": {
+        "median": 1.1771548924547168,
+        "min": 1.1115284402929249,
+        "max": 1.18999651259743,
+        "paired_run_ratios": [
+          1.18999651259743,
+          1.1115284402929249,
+          1.1771548924547168
+        ]
+      },
+      "native_cold_speedup": {
+        "median": 4.407314859903851,
+        "min": 4.188857853305422,
+        "max": 4.413514619572604,
+        "paired_run_ratios": [
+          4.407314859903851,
+          4.413514619572604,
+          4.188857853305422
+        ]
+      },
+      "median_run_times_ns": {
+        "upstream_pipeline": 281348952,
+        "old_plan_pipeline": 136293494,
+        "cached_coset_only_pipeline": 211679628,
+        "native_pipeline": 56422819,
+        "fused_pipeline": 63031483,
+        "one_pipeline_plan_setup": 8776053,
+        "cold_pipeline": 63747144
+      }
+    }
+  ]
+}

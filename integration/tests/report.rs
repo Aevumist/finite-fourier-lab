@@ -1,6 +1,7 @@
 use serde_json::Value;
 use std::{
     fs,
+    path::Path,
     process::Command,
     time::{SystemTime, UNIX_EPOCH},
 };
@@ -11,27 +12,8 @@ fn command() -> Command {
     command
 }
 
-#[test]
-fn verified_report_has_consistent_samples_and_only_public_metadata() {
-    let nonce = SystemTime::now()
-        .duration_since(UNIX_EPOCH)
-        .unwrap()
-        .as_nanos();
-    let directory = std::env::temp_dir().join(format!(
-        "finite-fourier-synthetic-stark-{}-{nonce}",
-        std::process::id()
-    ));
-    fs::create_dir(&directory).unwrap();
-    let path = directory.join("report.json");
-    let output = command().arg("--output").arg(&path).output().unwrap();
-    assert!(
-        output.status.success(),
-        "{}",
-        String::from_utf8_lossy(&output.stderr)
-    );
-    assert!(output.stdout.is_empty());
-    let original = fs::read(&path).unwrap();
-    let report: Value = serde_json::from_slice(&original).unwrap();
+fn check_report(original: &[u8], path: &Path, schedule: &str, candidate_label: &str) -> Value {
+    let report: Value = serde_json::from_slice(original).unwrap();
     let mut keys: Vec<_> = report
         .as_object()
         .unwrap()
@@ -45,6 +27,7 @@ fn verified_report_has_consistent_samples_and_only_public_metadata() {
         "baseline",
         "candidate",
         "timing",
+        "statistics",
         "memory",
         "os",
         "architecture",
@@ -69,22 +52,35 @@ fn verified_report_has_consistent_samples_and_only_public_metadata() {
     keys.sort_unstable();
     allowed.sort_unstable();
     assert_eq!(keys, allowed);
-    assert_eq!(report["schema"], "finite-fourier-lab/synthetic-stark-v1");
+    assert_eq!(report["schema"], "finite-fourier-lab/synthetic-stark-v2");
+    assert!(report["candidate"]
+        .as_str()
+        .unwrap()
+        .contains(candidate_label));
+    assert!(report["statement"]
+        .as_str()
+        .unwrap()
+        .starts_with("The committed product column"));
+    assert!(report["statistics"]
+        .as_str()
+        .unwrap()
+        .contains("with three samples p90 equals the median"));
     assert_eq!(report["exact_seal_match"], true);
     assert_eq!(report["verified_all_samples"], true);
     assert!(report["proof_bytes"].as_u64().unwrap() > 0);
     assert_eq!(report["proof_bytes"].as_u64().unwrap() % 4, 0);
     assert!(report["candidate_cache_payload_bytes"].as_u64().unwrap() > 0);
     let config = report["config"].as_object().unwrap();
-    assert_eq!(config.len(), 4);
+    assert_eq!(config.len(), 5);
     for key in ["log_n", "repeats", "threads", "seed"] {
         assert!(config[key].is_u64());
     }
+    assert_eq!(config["schedule"], schedule);
     assert_eq!(
         report["rustc"],
         Value::from(option_env!("FINITE_FOURIER_RUSTC_VERSION").filter(|s| !s.is_empty()))
     );
-    assert!(!std::str::from_utf8(&original)
+    assert!(!std::str::from_utf8(original)
         .unwrap()
         .contains(path.to_str().unwrap()));
     for key in [
@@ -130,6 +126,49 @@ fn verified_report_has_consistent_samples_and_only_public_metadata() {
             / report[candidate]["median_ns"].as_f64().unwrap();
         assert!((report[speedup].as_f64().unwrap() - expected).abs() <= expected.abs() * 1e-12);
     }
+    report
+}
+
+#[test]
+fn verified_reports_cover_all_schedules_and_only_public_metadata() {
+    let nonce = SystemTime::now()
+        .duration_since(UNIX_EPOCH)
+        .unwrap()
+        .as_nanos();
+    let directory = std::env::temp_dir().join(format!(
+        "finite-fourier-synthetic-stark-{}-{nonce}",
+        std::process::id()
+    ));
+    fs::create_dir(&directory).unwrap();
+    let mut proof_bytes = None;
+    for (schedule, label) in [
+        ("native", "NativeNtt radix-2"),
+        ("fused", "Radix4Ntt fused"),
+        ("coset-only", "cached bit-reversed powers of three only"),
+    ] {
+        let path = directory.join(format!("{schedule}.json"));
+        let mut process = command();
+        // Omitting the flag also checks that native is the default schedule.
+        if schedule != "native" {
+            process.args(["--schedule", schedule]);
+        }
+        let output = process.arg("--output").arg(&path).output().unwrap();
+        assert!(
+            output.status.success(),
+            "schedule {schedule}: {}",
+            String::from_utf8_lossy(&output.stderr)
+        );
+        assert!(output.stdout.is_empty());
+        let original = fs::read(&path).unwrap();
+        let report = check_report(&original, &path, schedule, label);
+        let size = report["proof_bytes"].as_u64().unwrap();
+        assert_eq!(*proof_bytes.get_or_insert(size), size);
+        if schedule == "coset-only" {
+            assert_eq!(report["candidate_cache_payload_bytes"], 4 * (1 << 10));
+        }
+    }
+    let path = directory.join("native.json");
+    let original = fs::read(&path).unwrap();
     let second = command().arg("--output").arg(&path).output().unwrap();
     assert!(!second.status.success());
     assert!(String::from_utf8_lossy(&second.stderr).contains("output already exists"));
@@ -142,6 +181,29 @@ fn verified_report_has_consistent_samples_and_only_public_metadata() {
     assert!(!missing.status.success());
     assert!(String::from_utf8_lossy(&missing.stderr)
         .contains("output parent must be an existing directory"));
-    fs::remove_file(path).unwrap();
+    for schedule in ["native", "fused", "coset-only"] {
+        fs::remove_file(directory.join(format!("{schedule}.json"))).unwrap();
+    }
     fs::remove_dir(directory).unwrap();
+}
+
+#[test]
+fn invalid_cli_arguments_are_rejected() {
+    for (args, message) in [
+        (
+            vec!["--schedule", "unknown"],
+            "schedule must be native, fused, or coset-only",
+        ),
+        (vec!["--schedule"], "missing value for --schedule"),
+        (vec!["--log", "9"], "log must be in 10..=16"),
+        (vec!["--log", "17"], "log must be in 10..=16"),
+        (vec!["--repeats", "4"], "repeats must be odd and in 3..=11"),
+        (vec!["--threads", "0"], "threads must be in 1..=8"),
+        (vec!["--threads", "9"], "threads must be in 1..=8"),
+    ] {
+        let output = command().args(args).output().unwrap();
+        assert!(!output.status.success());
+        assert!(output.stdout.is_empty());
+        assert!(String::from_utf8_lossy(&output.stderr).contains(message));
+    }
 }

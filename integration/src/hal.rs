@@ -1,5 +1,5 @@
 //! A CPU HAL that changes only native NTT calls and public coset-factor reuse.
-use finite_fourier_lab::Radix4Ntt;
+use finite_fourier_lab::{NativeNtt, Radix4Ntt, TransformError};
 use rayon::prelude::*;
 use risc0_zkp::{
     core::{digest::Digest, hash::HashSuite, ntt::bit_reverse},
@@ -12,33 +12,110 @@ use risc0_zkp::{
         Buffer, Hal,
     },
 };
+use serde::Serialize;
 use std::{
     collections::BTreeMap,
     fmt::Debug,
+    str::FromStr,
     sync::{Arc, Mutex},
 };
 
+#[derive(Clone, Copy, Debug, Eq, PartialEq, Serialize)]
+#[serde(rename_all = "kebab-case")]
+pub enum CandidateSchedule {
+    Native,
+    Fused,
+    CosetOnly,
+}
+
+impl CandidateSchedule {
+    pub fn description(self) -> &'static str {
+        match self {
+            Self::Native => "Delegating CpuHal with cached NativeNtt radix-2 native transforms and cached bit-reversed powers of three; all other HAL operations unchanged",
+            Self::Fused => "Delegating CpuHal with cached Radix4Ntt fused native transforms and cached bit-reversed powers of three; all other HAL operations unchanged",
+            Self::CosetOnly => "Delegating CpuHal with cached bit-reversed powers of three only; native transforms and every other HAL operation use the unmodified CpuHal implementation",
+        }
+    }
+}
+
+impl FromStr for CandidateSchedule {
+    type Err = &'static str;
+
+    fn from_str(value: &str) -> Result<Self, Self::Err> {
+        match value {
+            "native" => Ok(Self::Native),
+            "fused" => Ok(Self::Fused),
+            "coset-only" => Ok(Self::CosetOnly),
+            _ => Err("schedule must be native, fused, or coset-only"),
+        }
+    }
+}
+
+enum NttPlan {
+    Native(NativeNtt),
+    Fused(Radix4Ntt),
+}
+
+impl NttPlan {
+    fn new(schedule: CandidateSchedule, n: usize) -> Result<Self, TransformError> {
+        match schedule {
+            CandidateSchedule::Native => NativeNtt::new(n).map(Self::Native),
+            CandidateSchedule::Fused => Radix4Ntt::new(n).map(Self::Fused),
+            CandidateSchedule::CosetOnly => unreachable!("coset-only delegates all transforms"),
+        }
+    }
+
+    fn plan_payload_bytes(&self) -> usize {
+        match self {
+            Self::Native(plan) => plan.plan_payload_bytes(),
+            Self::Fused(plan) => plan.plan_payload_bytes(),
+        }
+    }
+
+    fn inverse_to_bit_reversed(&self, values: &mut [Fp]) -> Result<(), TransformError> {
+        match self {
+            Self::Native(plan) => plan.inverse_to_bit_reversed(values),
+            Self::Fused(plan) => plan.inverse_to_bit_reversed(values),
+        }
+    }
+
+    fn forward_from_bit_reversed(
+        &self,
+        values: &mut [Fp],
+        expand_bits: usize,
+    ) -> Result<(), TransformError> {
+        match self {
+            Self::Native(plan) => plan.forward_from_bit_reversed(values, expand_bits),
+            Self::Fused(plan) => plan.forward_from_bit_reversed(values, expand_bits),
+        }
+    }
+}
+
 pub struct PlannedCpuHal {
     base: CpuHal<BabyBear>,
-    plans: Mutex<BTreeMap<usize, Arc<Radix4Ntt>>>,
+    schedule: CandidateSchedule,
+    plans: Mutex<BTreeMap<usize, Arc<NttPlan>>>,
     cosets: Mutex<BTreeMap<usize, Arc<Vec<Fp>>>>,
 }
 
 impl PlannedCpuHal {
-    pub fn new(suite: HashSuite<BabyBear>) -> Self {
+    pub fn new(suite: HashSuite<BabyBear>, schedule: CandidateSchedule) -> Self {
         Self {
             base: CpuHal::new(suite),
+            schedule,
             plans: Mutex::new(BTreeMap::new()),
             cosets: Mutex::new(BTreeMap::new()),
         }
     }
 
-    fn plan(&self, n: usize) -> Arc<Radix4Ntt> {
+    fn plan(&self, n: usize) -> Arc<NttPlan> {
         self.plans
             .lock()
             .unwrap()
             .entry(n)
-            .or_insert_with(|| Arc::new(Radix4Ntt::new(n).expect("validated transform length")))
+            .or_insert_with(|| {
+                Arc::new(NttPlan::new(self.schedule, n).expect("validated transform length"))
+            })
             .clone()
     }
 
@@ -97,6 +174,10 @@ impl Hal for PlannedCpuHal {
     type Buffer<T: Clone + Debug + PartialEq> = CpuBuffer<T>;
 
     fn batch_interpolate_ntt(&self, io: &CpuBuffer<Fp>, count: usize) {
+        if self.schedule == CandidateSchedule::CosetOnly {
+            self.base.batch_interpolate_ntt(io, count);
+            return;
+        }
         assert!(count > 0 && io.size().is_multiple_of(count));
         let n = io.size() / count;
         let plan = self.plan(n);
@@ -113,6 +194,11 @@ impl Hal for PlannedCpuHal {
         count: usize,
         expand_bits: usize,
     ) {
+        if self.schedule == CandidateSchedule::CosetOnly {
+            self.base
+                .batch_expand_into_evaluate_ntt(output, input, count, expand_bits);
+            return;
+        }
         assert!(
             count > 0 && input.size().is_multiple_of(count) && output.size().is_multiple_of(count)
         );

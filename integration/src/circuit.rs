@@ -264,8 +264,14 @@ pub fn verify_seal(
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::hal::PlannedCpuHal;
+    use crate::hal::{CandidateSchedule, PlannedCpuHal};
     use risc0_zkp::core::hash::sha::Sha256HashSuite;
+
+    const SCHEDULES: [CandidateSchedule; 3] = [
+        CandidateSchedule::Native,
+        CandidateSchedule::Fused,
+        CandidateSchedule::CosetOnly,
+    ];
 
     #[test]
     fn complete_stark_verifies_and_hal_seals_match() {
@@ -274,17 +280,25 @@ mod tests {
         let expected = expected_code_root(&suite, &witness);
         let baseline = prove(&CpuHal::new(suite.clone()), &witness);
         verify_seal(&suite, &baseline, 10, &expected).unwrap();
-        let candidate = prove(&PlannedCpuHal::new(suite.clone()), &witness);
-        verify_seal(&suite, &candidate, 10, &expected).unwrap();
-        assert_eq!(baseline, candidate);
-        assert!(verify_seal(&suite, &candidate, 11, &expected).is_err());
         let other = Witness::new(10, 20261204);
         let wrong_root = expected_code_root(&suite, &other);
-        assert!(verify_seal(&suite, &candidate, 10, &wrong_root).is_err());
-        let mut corrupt = candidate;
-        let last = corrupt.len() - 1;
-        corrupt[last] ^= 1;
-        assert!(verify_seal(&suite, &corrupt, 10, &expected).is_err());
+        for schedule in SCHEDULES {
+            let hal = PlannedCpuHal::new(suite.clone(), schedule);
+            let candidate = prove(&hal, &witness);
+            verify_seal(&suite, &candidate, 10, &expected).unwrap();
+            assert_eq!(baseline, candidate, "schedule: {schedule:?}");
+            assert!(verify_seal(&suite, &candidate, 11, &expected).is_err());
+            assert!(verify_seal(&suite, &candidate, 10, &wrong_root).is_err());
+            let mut corrupt = candidate;
+            let last = corrupt.len() - 1;
+            corrupt[last] ^= 1;
+            assert!(verify_seal(&suite, &corrupt, 10, &expected).is_err());
+            // The ablation must retain only the n powers used by zk_shift,
+            // with no hidden NTT-plan allocation.
+            if schedule == CandidateSchedule::CosetOnly {
+                assert_eq!(hal.cache_payload_bytes(), (1 << witness.log_n) * 4);
+            }
+        }
     }
 
     #[test]
@@ -295,5 +309,10 @@ mod tests {
         witness.products[19] += Fp::ONE;
         let seal = prove(&CpuHal::new(suite.clone()), &witness);
         assert!(verify_seal(&suite, &seal, 10, &expected).is_err());
+        for schedule in SCHEDULES {
+            let candidate = prove(&PlannedCpuHal::new(suite.clone(), schedule), &witness);
+            assert_eq!(seal, candidate, "invalid witness, schedule: {schedule:?}");
+            assert!(verify_seal(&suite, &candidate, 10, &expected).is_err());
+        }
     }
 }

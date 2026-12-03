@@ -9,11 +9,12 @@ Both experiments use the same pinned BabyBear arithmetic and exact comparisons.
 
 This is an independent project, unaffiliated with OpenAI, RISC Zero, or Succinct.
 
-**Continuation checkpoint:** native-order kernels, a full polynomial-path
-comparison and a [real synthetic STARK integration](integration/README.md) are
-implemented and tested. Their final performance measurements are pending; see
-[the current checkpoint](CHECKPOINT.md). The confirmed numbers below describe
-the earlier cached-plan series.
+**Confirmed pipeline result:** the [native-order polynomial pipeline](results/pipeline.md)
+is 4.95x–5.63x faster than the pinned upstream arithmetic in three serial
+confirmation processes. Native beats fused radix-4 at every measured size.
+The [real synthetic STARK integration](integration/README.md) now compares
+Native, Fused and coset-only HALs; complete-proof performance confirmation is
+pending. See [the current checkpoint](CHECKPOINT.md).
 
 The [reusable-plan comparison](results/planned.md) found a **3.27x–3.44x warm
 forward speedup** at length 1,048,576 across three serial Linux x86_64 runs.
@@ -30,15 +31,20 @@ for the missing steps and a reproducible, bounded parameter screen.
 - Exact natural-order forward and normalized inverse BabyBear NTT adapters.
 - A reusable direct NTT plan with both direction tables and no application-time
   workspace allocation.
+- Native-order radix-2 and fused radix-4 plans with skipped expansion levels,
+  plus a five-variant complete polynomial-pipeline comparator.
+- Genuine synthetic STARK generation and verification through the pinned CPU
+  HAL, with Native, Fused and coset-only candidates in fixed Rayon pools.
 - A reusable, forward-only Newton–Toeplitz research control.
 - Dense-DFT, basis-vector, larger differential, convolution, and input-validation tests.
 - A serial-batch benchmark with raw samples, setup cost, warm/cold application
   timings, logical buffer sizes, and a radix-2 operation-count model.
 
 The upstream baseline pins `risc0-zkp = 3.0.6` and `risc0-core = 3.0.2`, matching
-the core packages selected by RISC Zero SDK tag `v3.1.0`. The core functions are
-serial; the production HAL's Rayon scheduling, GPU kernels, and full proofs are
-outside this experiment.
+the core packages selected by RISC Zero SDK tag `v3.1.0`. Core and polynomial
+benchmarks are serial. The separate integration package exercises the production
+CPU HAL's Rayon scheduling and complete synthetic core STARKs. Actual zkVM
+receipts, GPU kernels and SP1 remain outside these measured workloads.
 
 ## Run
 
@@ -119,17 +125,17 @@ control does not establish a performance bound for other constructions from the 
 
 ## Research direction
 
-1. Validate the planned kernel against the intended production CPU backend,
-   including its native ordering, expansion and extension-field contracts.
-2. Measure a complete prover before making a proof-time claim. A core-operator
-   speedup does not directly give the same whole-prover speedup.
+1. Confirm complete synthetic STARK performance across fixed CPU thread counts,
+   including fresh-HAL setup and coset-only/fused controls.
+2. Locate remaining proof costs before choosing further optimizations. A
+   core-operator speedup does not directly give the same whole-prover speedup.
 3. Screen additional paper-derived components using exact operation and memory
    costs, including the finite template's saving inequality.
 
 KoalaBear/SP1, GPU kernels, actual zkVM integration and the new saving recursion
 remain future work. The experimental CPU HAL wrapper and synthetic core STARK
-are implemented; confirmed whole-proof profiling remains pending. There is no claim of smaller
-proofs or measured proof-generation acceleration from these kernel experiments.
+are implemented; complete-proof performance confirmation remains pending. No
+proof-size reduction follows from replacing an NTT with an equivalent kernel.
 
 ## Public data only
 
