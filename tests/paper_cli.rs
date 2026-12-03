@@ -40,14 +40,14 @@ fn template_reports_verify_all_predictors_and_reject_saving() {
             !routed
         );
         assert_eq!(report["scope"]["common_partial_basis_executed"], partial);
-        assert_eq!(report["counts"]["ordinary_copied_elements"], 460_800);
+        assert_eq!(report["counts"]["ordinary_copied_elements"], 428_032);
         assert_eq!(
             report["counts"]["check_kernels"]["axis_calls"],
-            if partial { 32 } else { 96 }
+            if partial { 16 } else { 48 }
         );
         assert_eq!(
             report["counts"]["correction"]["axis_calls"],
-            if partial { 16 } else { 152 }
+            if partial { 24 } else { 160 }
         );
         assert_eq!(report["counts"]["correction"]["workspace_elements"], 8_192);
         assert_eq!(
@@ -65,11 +65,11 @@ fn template_reports_verify_all_predictors_and_reject_saving() {
             .as_u64()
             .unwrap();
         let expected_calls = if routed {
-            2_936
+            2_896
         } else if partial {
-            816
+            808
         } else {
-            1_528
+            1_488
         };
         assert_eq!(axis_calls, expected_calls);
         assert_eq!(literal_axis_calls, expected_calls);
@@ -82,11 +82,11 @@ fn template_reports_verify_all_predictors_and_reject_saving() {
         assert_eq!(
             report["budget"]["field_operations_total"],
             if routed {
-                41_068_784
+                40_769_776
             } else if partial {
-                9_132_032
+                9_046_016
             } else {
-                15_181_824
+                14_882_816
             }
         );
         assert_eq!(report["budget"]["strict_saving_before_padding"], false);

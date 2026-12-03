@@ -30,7 +30,7 @@ fn reference_walsh(values: &mut [Fp]) {
 }
 
 #[test]
-fn first_order_repair_and_multilinear_lift_hold_for_every_query_sign() {
+fn one_check_repair_and_multilinear_predictor_hold_for_every_query_sign() {
     let inv_six = Fp::from_u64(6).inv();
     let inv_sixteen = Fp::from_u64(16).inv();
     for signs in 0u32..32 {
@@ -84,6 +84,9 @@ fn first_order_repair_and_multilinear_lift_hold_for_every_query_sign() {
         assert_eq!(fa, target * a);
         for (&x, p) in inputs.iter().zip(predicted) {
             assert_eq!(p * x - p * a + fa, target * x);
+            let correction = (Fp::ONE - target * p) * fa;
+            assert_eq!(correction, fa - p * a);
+            assert_eq!(p * x + correction, target * x);
         }
     }
 }
@@ -135,13 +138,13 @@ fn complete_predictors_match_walsh_on_independent_rows() {
         assert_eq!(report.routing.derived_axis_calls, 0);
         assert_eq!(
             report.check_kernels.axis_calls,
-            if partial { 32 } else { 96 }
+            if partial { 16 } else { 48 }
         );
         assert_eq!(
             report.check_kernels.derived_axis_calls,
             report.check_kernels.axis_calls
         );
-        assert_eq!(report.correction.axis_calls, if partial { 16 } else { 152 });
+        assert_eq!(report.correction.axis_calls, if partial { 24 } else { 160 });
         assert_eq!(
             report.correction.derived_axis_calls,
             report.correction.axis_calls
@@ -163,9 +166,9 @@ fn complete_predictors_match_walsh_on_independent_rows() {
         assert_eq!(
             report.axis_calls_total(),
             match strategy {
-                PredictionStrategy::Routed => 2_936,
-                PredictionStrategy::Symmetric => 1_528,
-                PredictionStrategy::Partial => 816,
+                PredictionStrategy::Routed => 2_896,
+                PredictionStrategy::Symmetric => 1_488,
+                PredictionStrategy::Partial => 808,
             }
         );
         assert_eq!(report.direct_axis_calls, 768);
@@ -184,7 +187,7 @@ fn complete_predictors_match_walsh_on_independent_rows() {
                     (0, 0, 0)
                 },
             ),
-            ("repair", &report.repair_arithmetic, (786_432, 32_768, 0)),
+            ("repair", &report.repair_arithmetic, (770_048, 16_384, 0)),
             (
                 "monomial",
                 &report.monomial_arithmetic,
@@ -217,21 +220,21 @@ fn complete_predictors_match_walsh_on_independent_rows() {
         );
         assert_eq!(
             report.check_kernels.field_operations(),
-            if partial { 212_992 } else { 638_976 }
+            if partial { 106_496 } else { 319_488 }
         );
         assert_eq!(
             report.correction.field_operations(),
-            if partial { 1_155_072 } else { 2_060_288 }
+            if partial { 1_208_320 } else { 2_113_536 }
         );
         assert_eq!(
             report.field_operations_total(),
             match strategy {
-                PredictionStrategy::Routed => 41_068_784,
-                PredictionStrategy::Symmetric => 15_181_824,
-                PredictionStrategy::Partial => 9_132_032,
+                PredictionStrategy::Routed => 40_769_776,
+                PredictionStrategy::Symmetric => 14_882_816,
+                PredictionStrategy::Partial => 9_046_016,
             }
         );
-        assert_eq!(report.ordinary_copied_elements, 460_800);
+        assert_eq!(report.ordinary_copied_elements, 428_032);
         assert_eq!(report.wrapper_index_permutations, 262_144);
         if partial {
             let stages = [
@@ -244,24 +247,24 @@ fn complete_predictors_match_walsh_on_independent_rows() {
             assert_eq!(
                 report.ordinary_copied_elements
                     + stages.iter().map(|s| s.copied_elements).sum::<u64>(),
-                4_016_128
+                3_942_400
             );
             assert_eq!(
                 report.wrapper_index_permutations
                     + stages.iter().map(|s| s.index_permutations).sum::<u64>(),
-                3_358_720
+                3_260_416
             );
         }
 
         // Three predictor scratch rows dominate the two correction rows.
         assert_eq!(
             plan.workspace_len(),
-            if routed { 1_146_960 } else { 307_200 }
+            if routed { 1_130_576 } else { 290_816 }
         );
         assert_eq!(report.workspace_field_entries, plan.workspace_len());
         assert_eq!(
             report.total_live_field_entries,
-            if routed { 1_671_349 } else { 831_493 }
+            if routed { 1_654_965 } else { 815_109 }
         );
         assert_eq!(plan.plan_payload_bytes(), if routed { 404 } else { 20 });
         let setup = plan.setup_counts();

@@ -1,4 +1,4 @@
-//! Exact five-query predictors with fused field-specific correction.
+//! Exact five-query predictors with one-check field-specific correction.
 //!
 //! The routed comparator includes shared endpoints. The symmetric controls
 //! use ordinary commuting kernels, with a common partial basis by default.
@@ -220,7 +220,7 @@ impl FiveQueryTemplate {
         self.strategy
     }
 
-    /// One phased batch, two check rows per label, and shared predictor/correction space.
+    /// One phased batch, one check row per label, and shared predictor/correction space.
     /// No field-array allocation occurs in apply.
     pub fn workspace_len(&self) -> usize {
         let predictor_space = match self.strategy {
@@ -230,7 +230,7 @@ impl FiveQueryTemplate {
             }
         };
         self.input_len()
-            + 2 * LABELS * self.row_len()
+            + LABELS * self.row_len()
             + predictor_space.max(self.pencil.correction_workspace_len())
     }
 
@@ -306,7 +306,7 @@ impl FiveQueryTemplate {
 
     /// Apply the unnormalized Walsh transform independently to all 64 rows.
     /// The direct transform is used only by external verification, never here.
-    /// Product kernels on the eight check rows and both common basis boundaries
+    /// Product kernels on the four check rows and both common basis boundaries
     /// are charged separately. The correction shares derived rows per label;
     /// all original input rows remain independent.
     pub fn apply(
@@ -331,7 +331,7 @@ impl FiveQueryTemplate {
         let batch = self.input_len();
         let n = self.row_len();
         let (phased, rest) = workspace.split_at_mut(batch);
-        let (checks, shared_workspace) = rest.split_at_mut(2 * LABELS * n);
+        let (checks, shared_workspace) = rest.split_at_mut(LABELS * n);
         let mut report = TemplateReport {
             predictor_strategy: self.strategy,
             direct_axis_calls: (LABELS * ROWS * AXES) as u64,
@@ -383,10 +383,11 @@ impl FiveQueryTemplate {
             }
         }
 
-        // H_check=(1,...,1), so each label has two check rows.
+        // The whole correction needs only fa=(F hx-hp)/16. Accumulate hp
+        // in shared scratch and retain one fa row per label.
         for label in 0..LABELS {
-            let check_offset = 2 * label * n;
-            let (hx, hp) = checks[check_offset..check_offset + 2 * n].split_at_mut(n);
+            let hx = &mut checks[label * n..(label + 1) * n];
+            let hp = &mut shared_workspace[..n];
             let begin = label * ROWS * n;
             hx.copy_from_slice(&phased[begin..begin + n]);
             hp.copy_from_slice(&output[begin..begin + n]);
@@ -398,29 +399,19 @@ impl FiveQueryTemplate {
                 }
             }
             report.repair_arithmetic.additions_or_subtractions += (2 * (ROWS - 1) * n) as u64;
-            // At each frequency p=z except once, where p=-15z. Thus
-            // a=(hx-F hp)/16 is the exceptional input, and fa=F a.
-            // Compute F only on these two check rows. This replaces the
-            // forward-table-inverse spectral circuit with ordinary kernels.
-            let (fhx, fhp) = shared_workspace[..2 * n].split_at_mut(n);
-            fhx.copy_from_slice(hx);
-            fhp.copy_from_slice(hp);
-            report.ordinary_copied_elements += (2 * n) as u64;
+            // At each frequency p=z except once, where p=-15z. The
+            // exceptional input a obeys fa=F a=(F hx-hp)/16. Since F^2=I,
+            // fa-P_beta a=(I-F P_beta)fa; no separate a or F hp is needed.
             self.pencil
-                .apply_product_kernel(fhx, basis, &mut report.check_kernels);
-            self.pencil
-                .apply_product_kernel(fhp, basis, &mut report.check_kernels);
+                .apply_product_kernel(hx, basis, &mut report.check_kernels);
             for i in 0..n {
-                let a = (hx[i] - fhp[i]) * self.inverse_sixteen;
-                let fa = (fhx[i] - hp[i]) * self.inverse_sixteen;
-                hx[i] = fa;
-                hp[i] = a;
+                hx[i] = (hx[i] - hp[i]) * self.inverse_sixteen;
             }
-            report.repair_arithmetic.additions_or_subtractions += (2 * n) as u64;
-            report.repair_arithmetic.constant_multiplications += (2 * n) as u64;
+            report.repair_arithmetic.additions_or_subtractions += n as u64;
+            report.repair_arithmetic.constant_multiplications += n as u64;
         }
 
-        // Synthesize Fa-P_beta a together across the sixteen derived rows.
+        // Synthesize (I-F P_beta)fa across the sixteen derived rows.
         report.correction = self.pencil.apply_five_query_correction(
             checks,
             phased,

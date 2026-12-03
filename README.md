@@ -10,10 +10,10 @@ Both experiments use the same pinned BabyBear arithmetic and exact comparisons.
 This is an independent project, unaffiliated with OpenAI, RISC Zero, or Succinct.
 
 **Current finite-template result:** three [exact five-query implementations](docs/routed-template.md)
-use first-order repair and fused whole correction. The default common-partial-basis
-control needs **816 shorter-axis calls and 9,132,032 field operations**, including
-both basis boundaries. The ordinary symmetric comparator needs 1,528 calls and
-15,181,824 operations; the paired route needs 2,936 calls and 41,068,784 operations.
+use one-check first-order repair and fused whole correction. The default
+common-partial-basis control needs **808 shorter-axis calls and 9,046,016 field operations**, including
+both basis boundaries. The ordinary symmetric comparator needs 1,488 calls and
+14,882,816 operations; the paired route needs 2,896 calls and 40,769,776 operations.
 All independent outputs match Walsh exactly. Direct still needs only 768 calls,
 so none passes the saving gate. The two recurrence variants are ordinary-kernel
 controls, and these are operation counts, not runtime speedups. See the

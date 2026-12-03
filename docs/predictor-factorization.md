@@ -158,29 +158,42 @@ why growing the manuscript's parameters is not a small next implementation.
 The small paired binary route costs A+2 calls/input/pencil, so it has no
 per-pencil saving to pay for prediction and repair in the first place.
 
-## Fused whole correction
+## One-check repair and fused whole correction
 
-For the singleton/triple subsets T of five queries, the fifteen masks
-`v(T)=15 xor (T & 15)` are exactly 1 through 15. Since beta has four bits,
-`t_beta sigma_T=(-1)^(beta dot v(T))`. The complete correction is therefore
+Let `hx=sum_beta X_beta` and `hp=sum_beta P_beta X_beta`. Retain only
+`fa=(F hx-hp)/16`. The implicit exceptional-input row is
+`a=F fa=(hx-F hp)/16`, because `F^2=I`. Since F commutes with the predictor,
 
 ```text
-coefficient[0] = fa
-coefficient[v(T)] = U K_T a
-correction_beta = H16(coefficient)_beta = fa - P_beta a.
+fa-P_beta a = (I-F P_beta)fa.
+```
+
+Thus neither a separate a row nor the second full check F hp is needed.
+Multiplication by F complements the predictor's singleton/triple query subsets
+and cancels its auxiliary kernel U. The fifteen resulting monomials are the
+nonempty even subsets of the five queries. For every four-bit coefficient
+index v, the fifth membership bit is determined by even parity:
+
+```text
+S(v) = v | (parity(v) << 4)
+coefficient[v] = K_S(v) fa
+correction_beta = H16(coefficient)_beta = (I-F P_beta)fa.
 ```
 
 This H16 is four fixed stages across derived rows at each address. Every
-addition is charged as pointwise work. It reduces synthesis additions from
-14Wn to 4Wn, eliminates signed coefficient initialization, and leaves one
-final addition per output entry. It does not transform a width-f address
-axis or identify independent original inputs.
+addition is charged as pointwise work. It uses 4Wn synthesis additions and
+leaves one final addition per output entry. It does not transform a width-f
+address axis or identify independent original inputs.
 
-The ordinary schedule uses the existing nineteen-pair monomial tree per
-label. Direct coefficient writes need two scratch rows and avoid copying
-each completed monomial into a second buffer. With four labels, its copy
-count is `20*4*n + 19*4*(n-n/2^f)`, or 483,328 at f=1. The correction's
-executed field-operation count is 2,060,288, including 152 axis calls.
+The ordinary schedule connects the sixteen even coefficient subsets through
+five odd intermediate masks, `1,2,4,25,31`, using twenty pair calls per label.
+The [explicit tree](routed-template.md#fusing-the-whole-correction-across-sixteen-derived-rows)
+writes completed coefficients directly into their output rows and reuses one
+scratch row for the odd intermediate. The common helper retains a two-row
+scratch contract for the partial strategy. With four labels, the ordinary
+correction copy count is `21*4*n + 20*4*(n-n/2^f)`, or 507,904 at f=1.
+Its executed field-operation count is 2,113,536, including 160 axis calls.
+No complete-repair optimality claim follows from this schedule.
 
 ## Partial-basis comparison: one executed control
 
@@ -192,21 +205,21 @@ cost is paid once for the complete computation.
 The recurrence uses query kernels 1,2,3,2,1 times. Transform the most frequently
 used query pairs first, and also transform the auxiliary pair. Let k be the
 number of transformed query pairs and r=5-k. All remaining ordinary query
-kernels are still charged normally. Each of eight check rows costs 2r calls.
+kernels are still charged normally. Each of four check rows costs 2r calls.
 
-For r<=4, correction can cache active-subset monomials rooted at a and the full
-active-subset row obtained from Fa by the already monomial kernels. A spanning
-forest produces the other 2^r-2 subsets with one ordinary pair call each.
-For r=5, retain the fifteen-term monomial construction with U replaced by a
-permutation.
+For r<=4, correction can cache all 2^r active-subset monomials rooted at fa.
+A spanning tree produces the other 2^r-1 subsets with one ordinary pair call
+each; converted kernels then supply the remaining permutation factors.
+For r=5, the twenty-pair even-subset tree applies, while U is a permutation
+in the check and predictor.
 
 | k | Predictor plus original-row boundaries | Checks | Correction monomials | Total calls | Status |
 | --- | ---: | ---: | ---: | ---: | --- |
-| 0 | 1,280 | 80 | 144 | 1,504 | Derived |
-| 1 | 1,024 | 64 | 112 | 1,200 | Derived |
-| 2 | 896 | 48 | 48 | 992 | Derived |
-| 3 | 768 | 32 | 16 | 816 | Executed with fused correction |
-| 4 | 768 | 16 | 0 | 784 | Derived |
+| 0 | 1,280 | 40 | 160 | 1,480 | Derived |
+| 1 | 1,024 | 32 | 120 | 1,176 | Derived |
+| 2 | 896 | 24 | 56 | 976 | Derived |
+| 3 | 768 | 16 | 24 | 808 | Executed with one-check repair |
+| 4 | 768 | 8 | 8 | 784 | Derived |
 | 5 | 768 | 0 | 0 | 768 | Derived |
 
 Only k=3 is implemented. The other rows remain derived axis-call budgets,
@@ -221,36 +234,39 @@ Entry and exit cost 512 calls in total. Its unnormalized B satisfies
 `B^2=2^(4f) I`; using B at exit requires changing the final wrapper scale
 from `2^(6f)` to `2^(2f)`. No extra normalization pass is needed.
 
-For correction set S={1,2,3}, and let M denote a converted pair permutation.
-Only K_0 and K_4 remain ordinary. Cache K_0 a and K_4 a. Because
-`fa=M_U M_S K_0 K_4 a`, each singleton/triple coefficient can be gathered as:
+For correction only K_0 and K_4 remain ordinary. Cache K_0 fa and K_4 fa in
+two scratch rows. Coefficient row one has `S(1)={0,4}`; compute K_0 K_4 fa
+directly there and retain it as a third source. For the other fourteen
+nonconstant coefficient rows, use the even subset T=S(v):
 
 | T intersect {0,4} | Source | Composed permutation |
 | --- | --- | --- |
-| Empty | a | U xor (T intersect S) |
-| {0} | K_0 a | U xor (T intersect S) |
-| {4} | K_4 a | U xor (T intersect S) |
-| {0,4} | fa | S xor (T intersect S) |
+| Empty | fa | T intersect {1,2,3} |
+| {0} | K_0 fa | T intersect {1,2,3} |
+| {4} | K_4 fa | T intersect {1,2,3} |
+| {0,4} | K_0 K_4 fa | T intersect {1,2,3} |
 
-Here a set in the last column denotes the product of those commuting
-permutations. Each coefficient uses one composed gather, not a succession
-of materialized intermediate rows. Coefficient zero is copied from fa.
-The same four H16 stages then synthesize the corrections.
+A set in the last column denotes the product of those commuting converted
+pair permutations. Each of these fourteen coefficients uses one composed
+gather. Coefficient zero is copied from fa, and row one is already complete;
+subsequent writes touch only disjoint later rows. Three ordinary pair calls
+per label supply the cached sources. The same four H16 stages synthesize the
+corrections.
 
 | Executed stage | Axis calls | Field operations |
 | --- | ---: | ---: |
 | Basis entry and exit | 512 | 2,097,152 |
 | Symmetric predictor | 256 | 4,456,448 |
-| Check kernels | 32 | 212,992 |
-| Fused correction | 16 | 1,155,072 |
-| Remaining repair arithmetic | 0 | 819,200 |
+| Check kernels | 16 | 106,496 |
+| Fused correction | 24 | 1,208,320 |
+| Remaining repair arithmetic | 0 | 786,432 |
 | Chirp and final wrapper | 0 | 391,168 |
-| **Complete control** | **816** | **9,132,032** |
+| **Complete control** | **808** | **9,046,016** |
 
-The correction copies 311,296 entries, evaluates 278,528 permutations and
-uses 8,192 scratch fields. The complete control copies 4,016,128 entries,
-evaluates 3,358,720 permutations and uses 307,200 workspace fields. Its
-3,325,972-byte logical field payload excludes verification arrays, integer
+The correction copies 319,488 entries, evaluates 278,528 permutations and
+uses 8,192 scratch fields. The complete control copies 3,942,400 entries,
+evaluates 3,260,416 permutations and uses 290,816 workspace fields. Its
+3,260,436-byte logical field payload excludes verification arrays, integer
 metadata, allocator overhead and RSS. All counts come from the executed
 [report](../results/paper-template.json). Independent character sums test
 the changed basis, and complete outputs are checked in the original basis.

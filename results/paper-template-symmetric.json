@@ -1,21 +1,21 @@
 {
   "budget": {
-    "axis_calls": 1528,
+    "axis_calls": 1488,
     "axis_calls_per_input": {
       "denominator": 64,
-      "numerator": 1528
+      "numerator": 1488
     },
     "cached_endpoint_axis_calls_saved": 0,
     "call_ratio_to_direct": {
       "denominator": 768,
-      "numerator": 1528
+      "numerator": 1488
     },
     "convention": "axis calls/fibers are hierarchical; their arithmetic is already included, not added twice; arithmetic classes are not an equal-cost CPU model",
     "direct_axis_calls": 768,
     "endpoint_comparison": "not applicable: the ordinary recurrence executes no rectangle endpoints",
-    "field_operations_total": 15181824,
+    "field_operations_total": 14882816,
     "independent_rows": 64,
-    "literal_unmerged_axis_calls": 1528,
+    "literal_unmerged_axis_calls": 1488,
     "query_endpoint_axis_calls_saved": 0,
     "recursion_gate": "rejected: sigma/W >= A, so sigma/W < A^theta fails for every theta<1",
     "strict_saving_before_padding": false
@@ -39,35 +39,35 @@
       "zeroed_elements": 0
     },
     "check_kernels": {
-      "axis_calls": 96,
-      "axis_fibers": 196608,
-      "axis_field_additions": 393216,
+      "axis_calls": 48,
+      "axis_fibers": 98304,
+      "axis_field_additions": 196608,
       "charged_axis_calls": 0,
-      "copied_elements": 98304,
-      "derived_axis_calls": 96,
+      "copied_elements": 49152,
+      "derived_axis_calls": 48,
       "field_inversions": 0,
-      "field_multiplications": 196608,
-      "field_negations": 49152,
+      "field_multiplications": 98304,
+      "field_negations": 24576,
       "free_destination_axis_calls": 0,
       "free_source_axis_calls": 0,
-      "index_permutations": 196608,
+      "index_permutations": 98304,
       "pointwise_field_additions": 0,
       "workspace_elements": 0,
       "zeroed_elements": 0
     },
     "correction": {
-      "axis_calls": 152,
-      "axis_fibers": 311296,
-      "axis_field_additions": 622592,
+      "axis_calls": 160,
+      "axis_fibers": 327680,
+      "axis_field_additions": 655360,
       "charged_axis_calls": 0,
-      "copied_elements": 483328,
-      "derived_axis_calls": 152,
+      "copied_elements": 507904,
+      "derived_axis_calls": 160,
       "field_inversions": 0,
-      "field_multiplications": 311296,
-      "field_negations": 77824,
+      "field_multiplications": 327680,
+      "field_negations": 81920,
       "free_destination_axis_calls": 0,
       "free_source_axis_calls": 0,
-      "index_permutations": 311296,
+      "index_permutations": 327680,
       "pointwise_field_additions": 1048576,
       "workspace_elements": 8192,
       "zeroed_elements": 0
@@ -79,7 +79,7 @@
       "constant_multiplications": 262144,
       "negations": 129024
     },
-    "ordinary_copied_elements": 460800,
+    "ordinary_copied_elements": 428032,
     "pencil_applications": 0,
     "predictor_arithmetic": {
       "additions_or_subtractions": 0,
@@ -88,8 +88,8 @@
     },
     "predictor_strategy": "symmetric",
     "repair_arithmetic": {
-      "additions_or_subtractions": 786432,
-      "constant_multiplications": 32768,
+      "additions_or_subtractions": 770048,
+      "constant_multiplications": 16384,
       "negations": 0
     },
     "routing": {
@@ -126,8 +126,8 @@
       "workspace_elements": 12288,
       "zeroed_elements": 0
     },
-    "total_live_field_entries": 831493,
-    "workspace_field_entries": 307200,
+    "total_live_field_entries": 815109,
+    "workspace_field_entries": 290816,
     "wrapper_index_permutations": 262144
   },
   "parameters": {
@@ -152,7 +152,7 @@
     "common_partial_basis_executed": false,
     "cyclic_ntt_executed": false,
     "full_saving_recursion_executed": false,
-    "mechanism": "five-query elementary-symmetric recurrence, first-order field repair and fused whole correction",
+    "mechanism": "five-query elementary-symmetric recurrence, one-check field repair and fused whole correction",
     "operator": "64 independent unnormalized 4096-point Walsh transforms over BabyBear",
     "ordinary_commuting_kernel_control": true,
     "predictor": "symmetric",
@@ -188,10 +188,10 @@
       "repair.tex: count predictor and full-rate Hermite repair",
       "kernel.tex: shared rectangles and endpoint Fourier transforms"
     ],
-    "specialization": "the first-order repair, paired route, symmetric recurrence and fused correction are exact specializations; the recurrence controls, including the common partial basis, do not execute the manuscript's shared-rectangle program"
+    "specialization": "the one-check first-order repair, paired route, symmetric recurrence and fused correction are exact specializations; the recurrence controls, including the common partial basis, do not execute the manuscript's shared-rectangle program"
   },
   "source_provenance": {
-    "binary_sha256": "655c34ec1f839ad30dcb5b0b0135c3d977e462dadd3f32c3935198dff698052f",
+    "binary_sha256": "d2fae623a8c2c5f3afb9767f5b77f7c8f5c65c9a76d57e2d91dbd539bd5a9352",
     "build_command": "cargo build --release --locked --offline --bin paper-template",
     "command": "paper-template --predictor symmetric --seed 20261203",
     "files": {
@@ -202,16 +202,16 @@
       "src/bin/ntt-compare.rs": "ae5cde16cd63a1fc04ec9f7de045d9772829d3035de1dcf28c56e69b79b65b74",
       "src/bin/ntt-costs.rs": "1882e46fadc3607843751d8fd683ad043a46a326b546e6352163f0692a4a0fef",
       "src/bin/ntt-pipeline.rs": "a533ab6e2125008170804f0f1bb0e7e6a3c3640e9d6cbbc6bef1d9cecaef8813",
-      "src/bin/paper-template.rs": "122d16ea89bdcc2e7381ee3f8bc7018209f8e9299947f70c1e2620b0a7e52ade",
+      "src/bin/paper-template.rs": "edc71174b4c10b368cef6a64e80ea850f75e2c5201d5079ab4abb4b28b19637a",
       "src/lib.rs": "46c7697582bc3961a87641aeaf749b7736b3d50e5826c0dbed431a3d8d8f422c",
       "src/main.rs": "0de99fd6701a1d4083b00f0065aa3db48713b252d068659780ddbc1d724f4339",
-      "src/paper.rs": "b08768fa4d3ff6391b1a533a8d77b24fff2c5da6920380981cff49b11937a533",
-      "src/paper_routing.rs": "b470e19a39f266e1b862fd8272aa4998cd37cc8dfd78d41cfebe5aaaf1fa4a68",
+      "src/paper.rs": "2a2d487818d226f6196ea2b83eb80f4566ee6ea4c5ed709d59eb1f9d6fcffce8",
+      "src/paper_routing.rs": "464f3b93f8f14d7998bee5b3d2bb209acdcb1067d4eb0c1bc2a4f0bf4e43617e",
       "src/pipeline.rs": "c4a22a5b70b3d761005c6045adc601bdb57a5937e72d3d03c924418685b7cdb2",
       "src/planned.rs": "c23a20d1ac48bee0d509eb699736aa50f4b9404403e066a3e75e0bae82c06595",
       "src/radix4.rs": "0d56d302a1ef28204b458333df5f2eda1a6e1d797157c49e1b16befe084dfbe1",
-      "tests/paper.rs": "72efe8663244871180ef34b4587e8454bc2dca0181bc2e38e5f501401d210d62",
-      "tests/paper_cli.rs": "d2870feda7ea56ce24556e259850334e3a1eb58ff05d7a74c284b373177cc431"
+      "tests/paper.rs": "b2f9681d0d45b51f49a13cb9814c83d1da6177b3e9408131d839d4ff737990b9",
+      "tests/paper_cli.rs": "fb82b2b6b8e3963220d7024c6343bc53cc6d1eef6e0dbf3698bfe8cd328aa7dc"
     },
     "hash_algorithm": "sha256",
     "note": "Content fingerprints identify the executable sources and verification tests published with this report; no host paths are recorded."
@@ -222,8 +222,8 @@
     "input_payload_bytes": 1048576,
     "output_payload_bytes": 1048576,
     "plan_field_payload_bytes": 20,
-    "total_live_field_payload_bytes": 3325972,
-    "workspace_payload_bytes": 1228800
+    "total_live_field_payload_bytes": 3260436,
+    "workspace_payload_bytes": 1163264
   },
   "verification": {
     "compared_entries": 262144,

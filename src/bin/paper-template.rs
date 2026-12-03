@@ -74,9 +74,9 @@ fn run() -> Result<(), Box<dyn Error>> {
     }
     let axis_calls = counts.axis_calls_total();
     let (expected_pencils, expected_calls) = match strategy {
-        PredictionStrategy::Routed => (3, 2_936),
-        PredictionStrategy::Symmetric => (0, 1_528),
-        PredictionStrategy::Partial => (0, 816),
+        PredictionStrategy::Routed => (3, 2_896),
+        PredictionStrategy::Symmetric => (0, 1_488),
+        PredictionStrategy::Partial => (0, 808),
     };
     if counts.pencil_applications != expected_pencils || axis_calls != expected_calls {
         return Err("observed axis-call budget differs from the independent finite count".into());
@@ -90,9 +90,9 @@ fn run() -> Result<(), Box<dyn Error>> {
             "operator":"64 independent unnormalized 4096-point Walsh transforms over BabyBear",
             "predictor":strategy,
             "mechanism": match strategy {
-                PredictionStrategy::Routed => "five-query cubic prediction through paired rectangles, first-order field repair and fused whole correction",
-                PredictionStrategy::Partial => "five-query elementary-symmetric recurrence in a common partial basis, first-order field repair and fused whole correction; both basis boundaries are charged",
-                PredictionStrategy::Symmetric => "five-query elementary-symmetric recurrence, first-order field repair and fused whole correction"
+                PredictionStrategy::Routed => "five-query cubic prediction through paired rectangles, one-check field repair and fused whole correction",
+                PredictionStrategy::Partial => "five-query elementary-symmetric recurrence in a common partial basis, one-check field repair and fused whole correction; both basis boundaries are charged",
+                PredictionStrategy::Symmetric => "five-query elementary-symmetric recurrence, one-check field repair and fused whole correction"
             },
             "shared_rectangle_routing_executed":routed,
             "ordinary_commuting_kernel_control":!routed,
@@ -107,7 +107,7 @@ fn run() -> Result<(), Box<dyn Error>> {
             "revision":"3344da59991ed94f9ba711217b29c1d760badfa6",
             "manuscript":"The logarithmic exponent of finite Fourier transforms",
             "sections":["repair.tex: count predictor and full-rate Hermite repair","kernel.tex: shared rectangles and endpoint Fourier transforms"],
-            "specialization":"the first-order repair, paired route, symmetric recurrence and fused correction are exact specializations; the recurrence controls, including the common partial basis, do not execute the manuscript's shared-rectangle program"
+            "specialization":"the one-check first-order repair, paired route, symmetric recurrence and fused correction are exact specializations; the recurrence controls, including the common partial basis, do not execute the manuscript's shared-rectangle program"
         },
         "parameters":{
             "modulus":P,"seed":seed,"m":plan.query_count(),"label_length":2,"label_alphabet":2,

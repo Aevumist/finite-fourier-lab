@@ -1,7 +1,7 @@
 # Joint routing costs and the limits of auxiliary preprocessing
 
 The [executed partial-basis control](routed-template.md) reduces repeated
-kernel work, but its 816 child-axis calls still exceed the direct count of
+kernel work, but its 808 child-axis calls still exceed the direct count of
 768. A strict saving needs a structural change. This note examines two
 specific alternatives before committing to larger Fourier-array experiments:
 a smaller low-rank routing geometry, and cached auxiliary convolutions.
@@ -12,7 +12,11 @@ checked with exact finite arithmetic; no transform arrays or timings were
 executed for these candidates. The definitions of common kernels and paired
 partial-transform endpoints come from the pinned [routing construction][kernel].
 The finite constructions and deductions below are separate from the paper's
-general saving theorem.
+general saving theorem. The numerical routing rejection below assumes the
+earlier two-check repair schedule. The current one-check implementation
+changes that check budget; the stated `12+r` bound must not be carried over
+unchanged. The rank certificate and auxiliary-preprocessing obstruction do
+not depend on how many checks are retained.
 
 ## A charged rank must pay for its active endpoints
 
@@ -271,7 +275,8 @@ nontrivial address transforms can be shared.
 
 A useful next candidate must account for charged work, active endpoints,
 repair and basis boundaries together. For the 32-label geometry, lowering
-charged rank alone cannot succeed in the literal endpoint model. For a
+charged rank alone cannot rescue the stated literal-endpoint, two-check
+schedule. A one-check schedule requires a fresh complete cost comparison. For a
 free-edge triangle, one cached auxiliary bilinear convolution per label
 cannot eliminate the middle transforms. Joint label mixing, a different
 repair circuit, or preprocessing outside this convolution family would

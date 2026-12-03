@@ -17,7 +17,6 @@ pub(crate) const FIVE_QUERY_ROWS: usize = 1 << (FIVE_QUERY_COUNT - 1);
 const MAX_ARRAY_BITS: usize = 24;
 const PARTIAL_PAIR_MASK: usize = 0b10_1110;
 const QUERY_SUBSET_MASK: usize = (1 << FIVE_QUERY_COUNT) - 1;
-const AUXILIARY_PAIR_BIT: usize = 1 << FIVE_QUERY_COUNT;
 const PARTIAL_QUERY_MASK: usize = PARTIAL_PAIR_MASK & QUERY_SUBSET_MASK;
 
 /// The fixed partial basis transforms X_1, X_2, X_3 and X_5.
@@ -516,15 +515,16 @@ impl RoutedPencil {
         }
     }
 
-    /// Compute `Fa-P_beta a` for every representative from checks `[Fa, a]`.
-    /// The caller supplies Fa=F(a) in the chosen basis. Original independent
-    /// input rows are never identified with these derived correction rows.
+    /// Compute `(I-F P_beta)fa` from one derived row fa per label.
+    /// Since F^2=I, this equals Fa-P_beta a for the implicit a=F(fa).
+    /// Original independent inputs are not reused as these derived rows.
     ///
-    /// For every singleton or triple T, v(T)=15 xor (T & 15) enumerates 1..15.
-    /// P_beta a=-sum_v (-1)^(beta dot v) U K_T a, so placing Fa in row zero
-    /// and positive monomials in rows v(T), followed by a fixed 16-row Walsh
-    /// synthesis, produces the whole correction. Its four stages mix rows at
-    /// each fixed address: every addition is charged as pointwise arithmetic.
+    /// Multiplication by F complements the predictor's singleton/triple
+    /// subsets and cancels U. Every even subset S of the five queries has a
+    /// distinct four-bit index v=S&15. Place K_S fa in coefficient row v,
+    /// including fa in row zero, then apply a fixed 16-row Walsh synthesis.
+    /// Its four stages mix rows at each fixed address, with every addition
+    /// charged as pointwise arithmetic.
     pub(crate) fn apply_five_query_correction(
         &self,
         checks: &[Fp],
@@ -539,7 +539,7 @@ impl RoutedPencil {
             });
         }
         for (buffer, actual, expected) in [
-            ("correction checks", checks.len(), 2 * LABELS * self.row_len),
+            ("correction checks", checks.len(), LABELS * self.row_len),
             ("correction output", output.len(), self.input_len),
             (
                 "correction workspace",
@@ -560,33 +560,18 @@ impl RoutedPencil {
             ..RoutingCounters::default()
         };
         let (base, cache) = workspace.split_at_mut(self.row_len);
-        for (check_pair, coefficients) in checks
-            .chunks_exact(2 * self.row_len)
+        for (fa, coefficients) in checks
+            .chunks_exact(self.row_len)
             .zip(output.chunks_exact_mut(self.label_len))
         {
-            let (fa, a) = check_pair.split_at(self.row_len);
             coefficients[..self.row_len].copy_from_slice(fa);
             counts.copied_elements += self.row_len as u64;
             match basis {
                 KernelBasis::Ordinary => {
-                    self.ordinary_correction_coefficients(
-                        a,
-                        fa,
-                        coefficients,
-                        base,
-                        cache,
-                        &mut counts,
-                    );
+                    self.ordinary_correction_coefficients(coefficients, base, &mut counts);
                 }
                 KernelBasis::Partial => {
-                    self.partial_correction_coefficients(
-                        a,
-                        fa,
-                        coefficients,
-                        base,
-                        cache,
-                        &mut counts,
-                    );
+                    self.partial_correction_coefficients(coefficients, base, cache, &mut counts);
                 }
             }
             for row_bit in 0..FIVE_QUERY_COUNT - 1 {
@@ -597,65 +582,61 @@ impl RoutedPencil {
         Ok(counts)
     }
 
-    /// The supplied full monomial Fa supplies seven triples via two quartets.
-    /// Together with Ua, five singletons, a cached pair, and its three triples,
-    /// this uses nineteen pair kernels per label.
+    /// Five odd intermediate subsets connect all sixteen even coefficient
+    /// subsets in twenty pair calls. Each source coefficient is already live;
+    /// one work row holds the odd intermediate until its children are written.
     fn ordinary_correction_coefficients(
         &self,
-        a: &[Fp],
-        fa: &[Fp],
         output: &mut [Fp],
-        base: &mut [Fp],
-        cache: &mut [Fp],
+        work: &mut [Fp],
         counts: &mut RoutingCounters,
     ) {
-        self.derived_pair_from(a, base, self.m, KernelBasis::Ordinary, counts);
-        for query in 0..FIVE_QUERY_COUNT {
-            let row = self.coefficient_row(output, 1 << query);
-            self.derived_pair_from(base, row, query, KernelBasis::Ordinary, counts);
-            if query == 0 {
-                self.derived_pair_from(row, cache, 1, KernelBasis::Ordinary, counts);
-            }
-        }
-        for query in 2..FIVE_QUERY_COUNT {
-            let row = self.coefficient_row(output, 3 | (1 << query));
-            self.derived_pair_from(cache, row, query, KernelBasis::Ordinary, counts);
-        }
-        for omitted in 0..2 {
-            self.derived_pair_from(fa, cache, omitted, KernelBasis::Ordinary, counts);
-            for removed in omitted + 1..FIVE_QUERY_COUNT {
-                let subset = QUERY_SUBSET_MASK ^ (1 << omitted) ^ (1 << removed);
-                let row = self.coefficient_row(output, subset);
-                self.derived_pair_from(cache, row, removed, KernelBasis::Ordinary, counts);
+        // (existing even subset, query producing the odd intermediate,
+        // queries producing its new even children). Odd masks: 1,2,4,25,31.
+        const BRANCHES: [(usize, usize, &[usize]); 5] = [
+            (0, 0, &[1, 2, 3, 4]),
+            (0, 1, &[2, 3, 4]),
+            (0, 2, &[3, 4]),
+            (9, 4, &[0, 1, 2]),
+            (27, 2, &[0, 3, 4]),
+        ];
+        for (source_subset, first_query, queries) in BRANCHES {
+            let source = self.coefficient_row(output, source_subset);
+            self.derived_pair_from(source, work, first_query, KernelBasis::Ordinary, counts);
+            let odd_subset = source_subset ^ (1 << first_query);
+            for &query in queries {
+                let row = self.coefficient_row(output, odd_subset ^ (1 << query));
+                self.derived_pair_from(work, row, query, KernelBasis::Ordinary, counts);
             }
         }
     }
 
     fn partial_correction_coefficients(
         &self,
-        a: &[Fp],
-        fa: &[Fp],
         output: &mut [Fp],
-        k0a: &mut [Fp],
-        k4a: &mut [Fp],
+        k0fa: &mut [Fp],
+        k4fa: &mut [Fp],
         counts: &mut RoutingCounters,
     ) {
-        self.derived_pair_from(a, k0a, 0, KernelBasis::Partial, counts);
-        self.derived_pair_from(a, k4a, 4, KernelBasis::Partial, counts);
-        for subset in 1..=QUERY_SUBSET_MASK {
-            if !matches!(subset.count_ones(), 1 | 3) {
-                continue;
-            }
+        let (fa, output) = output.split_at_mut(self.row_len);
+        self.derived_pair_from(fa, k0fa, 0, KernelBasis::Partial, counts);
+        self.derived_pair_from(fa, k4fa, 4, KernelBasis::Partial, counts);
+        // Row one is the even subset {0,4}. Retain its completed coefficient
+        // as the third source while writing only later, disjoint rows.
+        let (k0k4fa, remaining) = output.split_at_mut(self.row_len);
+        self.derived_pair_from(k0fa, k0k4fa, 4, KernelBasis::Partial, counts);
+        for (index, row) in remaining.chunks_exact_mut(self.row_len).enumerate() {
+            let v = index + 2;
+            let subset = v | ((label_parity(v) as usize) << (FIVE_QUERY_COUNT - 1));
             let converted_queries = subset & PARTIAL_QUERY_MASK;
-            let (source, permutation) = match subset & 0b1_0001 {
-                0 => (a, AUXILIARY_PAIR_BIT | converted_queries),
-                1 => (&*k0a, AUXILIARY_PAIR_BIT | converted_queries),
-                16 => (&*k4a, AUXILIARY_PAIR_BIT | converted_queries),
-                17 => (fa, PARTIAL_QUERY_MASK ^ converted_queries),
+            let source: &[Fp] = match subset & 0b1_0001 {
+                0 => fa,
+                1 => k0fa,
+                16 => k4fa,
+                17 => k0k4fa,
                 _ => unreachable!(),
             };
-            let row = self.coefficient_row(output, subset);
-            let x_lanes = self.converted_x_lanes(permutation);
+            let x_lanes = self.converted_x_lanes(converted_queries);
             for (address, value) in row.iter_mut().enumerate() {
                 *value = source[self.converted_pair_address(address, x_lanes)];
             }
@@ -666,7 +647,7 @@ impl RoutedPencil {
 
     fn coefficient_row<'a>(&self, output: &'a mut [Fp], subset: usize) -> &'a mut [Fp] {
         let row_mask = FIVE_QUERY_ROWS - 1;
-        let row = row_mask ^ (subset & row_mask);
+        let row = subset & row_mask;
         &mut output[row * self.row_len..(row + 1) * self.row_len]
     }
 
@@ -1347,17 +1328,18 @@ mod tests {
     fn five_query_correction_matches_cubic_oracle_and_complete_ledger() {
         let plan = RoutedPencil::new(5, 1, 16).unwrap();
         let n = plan.row_len();
-        let mut ordinary_checks = vec![Fp::ZERO; 2 * LABELS * n];
+        let mut ordinary_checks = vec![Fp::ZERO; LABELS * n];
         let mut repeated_inputs = vec![Fp::ZERO; plan.input_len()];
         for label in 0..LABELS {
-            let a = if label == 2 {
+            let fa = if label == 2 {
                 vec![Fp::ZERO; n]
             } else {
                 synthetic(n, 73 + label as u64)
             };
-            let fa = product_spectral_reference(&plan, &a);
-            ordinary_checks[2 * label * n..(2 * label + 1) * n].copy_from_slice(&fa);
-            ordinary_checks[(2 * label + 1) * n..(2 * label + 2) * n].copy_from_slice(&a);
+            // Define a=F(fa) through the independent spectral oracle. The
+            // routine receives only fa and must recover fa-P_beta a.
+            let a = product_spectral_reference(&plan, &fa);
+            ordinary_checks[label * n..(label + 1) * n].copy_from_slice(&fa);
             for row in repeated_inputs[label * plan.label_len..(label + 1) * plan.label_len]
                 .chunks_exact_mut(n)
             {
@@ -1367,7 +1349,7 @@ mod tests {
         let mut ordinary_expected = predictor_spectral_reference(&plan, &repeated_inputs);
         for (row_index, row) in ordinary_expected.chunks_exact_mut(n).enumerate() {
             let label = row_index / 16;
-            let fa = &ordinary_checks[2 * label * n..(2 * label + 1) * n];
+            let fa = &ordinary_checks[label * n..(label + 1) * n];
             for (value, &image) in row.iter_mut().zip(fa) {
                 *value = image - *value;
             }
@@ -1388,28 +1370,28 @@ mod tests {
                 .unwrap();
             assert_eq!(checks, original_checks);
             assert_eq!(output, expected, "basis={basis:?}");
-            // Ordinary: 19 pair kernels/label, direct coefficient writes.
-            // Partial: two ordinary kernels/label plus 15 composed gathers.
+            // Ordinary: 20 pair kernels/label, direct coefficient writes.
+            // Partial: three ordinary kernels/label plus 14 composed gathers.
             // Both synthesize all 16 corrections in four row-Walsh stages.
             assert_eq!(
                 counts,
                 RoutingCounters {
-                    derived_axis_calls: if partial { 16 } else { 152 },
-                    axis_calls: if partial { 16 } else { 152 },
-                    axis_fibers: if partial { 32_768 } else { 311_296 },
-                    axis_field_additions: if partial { 65_536 } else { 622_592 },
+                    derived_axis_calls: if partial { 24 } else { 160 },
+                    axis_calls: if partial { 24 } else { 160 },
+                    axis_fibers: if partial { 49_152 } else { 327_680 },
+                    axis_field_additions: if partial { 98_304 } else { 655_360 },
                     pointwise_field_additions: 1_048_576,
-                    field_multiplications: if partial { 32_768 } else { 311_296 },
-                    field_negations: if partial { 8_192 } else { 77_824 },
-                    index_permutations: if partial { 278_528 } else { 311_296 },
-                    copied_elements: if partial { 311_296 } else { 483_328 },
+                    field_multiplications: if partial { 49_152 } else { 327_680 },
+                    field_negations: if partial { 12_288 } else { 81_920 },
+                    index_permutations: if partial { 278_528 } else { 327_680 },
+                    copied_elements: if partial { 319_488 } else { 507_904 },
                     workspace_elements: 8_192,
                     ..RoutingCounters::default()
                 }
             );
             assert_eq!(
                 counts.field_operations(),
-                if partial { 1_155_072 } else { 2_060_288 }
+                if partial { 1_208_320 } else { 2_113_536 }
             );
         }
     }
@@ -1429,7 +1411,7 @@ mod tests {
                 assert!(workspace.iter().all(|value| *value == -Fp::ONE));
             }
             let plan = RoutedPencil::new(5, 1, 16).unwrap();
-            let checks = synthetic(2 * LABELS * plan.row_len(), 97);
+            let checks = synthetic(LABELS * plan.row_len(), 97);
             let mut output = vec![Fp::ONE; plan.input_len()];
             let mut workspace = vec![-Fp::ONE; plan.correction_workspace_len()];
             for invalid in 0..3 {

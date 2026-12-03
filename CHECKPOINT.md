@@ -1,10 +1,11 @@
 # Experiment status: finite template reduced; saving gate not met
 
 The finite-template track compares paired routing, ordinary symmetric recurrence,
-and a common-partial-basis recurrence, with the same first-order repair and fused
-whole correction. All three match all 262,144 Walsh output entries exactly.
-The default partial-basis control uses 816 axis calls, including 512 basis-boundary
-calls; the ordinary recurrence uses 1,528 and paired routing uses 2,936.
+and a common-partial-basis recurrence, with the same one-check first-order
+repair and fused whole correction. All three match all 262,144 Walsh output
+entries exactly.
+The default partial-basis control uses 808 axis calls, including 512 basis-boundary
+calls; the ordinary recurrence uses 1,488 and paired routing uses 2,896.
 Direct transforms need 768. All fail the saving gate. The recurrence controls
 do not execute the rectangle program. Saving recursion and the cyclic-NTT
 bridge are unfinished. See the [construction and results](docs/routed-template.md),
@@ -24,7 +25,7 @@ preserved; no new complete-proof performance claim follows from the paper work.
 
 | Scope | Result | Evidence |
 | --- | --- | --- |
-| Five-query finite template | Exact outputs for all three strategies; default partial basis: 816 calls, 9,132,032 field operations, 3,325,972 logical payload bytes; strict gate fails | [Report](docs/routed-template.md), [partial ledger](results/paper-template.json), [ordinary ledger](results/paper-template-symmetric.json), [paired ledger](results/paper-template-routed.json) |
+| Five-query finite template | Exact outputs for all three strategies; default partial basis: 808 calls, 9,046,016 field operations, 3,260,436 logical payload bytes; strict gate fails | [Report](docs/routed-template.md), [partial ledger](results/paper-template.json), [ordinary ledger](results/paper-template-symmetric.json), [paired ledger](results/paper-template-routed.json) |
 | Finite parameter checks | 156 small and 11,685 expanded schedules fail; a separate astronomical conditional call bound passes theta=3/4 without array execution | [Budget](results/paper-template-budget.json) |
 | Serial polynomial pipeline | Native median speedups 5.071x, 5.531x and 4.986x at input logs 10/14/18; faster than Fused in every size/process pair | [Report](results/pipeline.md), [raw series](results/pipeline-linux-x86_64.json) |
 | Complete synthetic STARK, Native | Six configuration medians: 1.502x–1.775x warm, 1.469x–1.746x fresh-HAL speedup | [Report](results/stark.md), [raw series](results/synthetic-stark-linux-x86_64.json) |
@@ -76,9 +77,11 @@ paper implementation is a separate executable; it is not in the measured HAL.
 Two additional structural checks now constrain the next candidate. On the
 32 odd directions in six dimensions, a charged rank r leaves at least N-r
 active source and destination labels. Under separately executed literal
-endpoints and two ordinary check transforms per label, total calls per input
-are at least 12+r; an eleven-label certificate forces r>=5, above the direct
-16-call threshold before correction. Separately, a free-edge triangle
+endpoints and the earlier schedule with two ordinary check transforms per
+label, total calls per input are at least 12+r; an eleven-label certificate
+forces r>=5, above the direct 16-call threshold before correction. That
+numerical rejection does not apply unchanged to the current one-check repair.
+The rank certificate remains valid. Separately, a free-edge triangle
 prevents one cached auxiliary bilinear convolution per source/destination
 from making every middle transfer monomial. These are restricted-model
 proofs, not executed Fourier templates or general impossibility results.
