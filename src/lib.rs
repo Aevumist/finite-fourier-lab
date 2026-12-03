@@ -1,6 +1,10 @@
 //! Exact BabyBear transforms and a bounded Newton–Toeplitz research control.
 mod planned;
 pub use planned::PlannedNtt;
+mod radix4;
+pub use radix4::{NativeNtt, Radix4Ntt};
+mod pipeline;
+pub use pipeline::{PolynomialPlan, PolynomialSchedule};
 
 pub use risc0_zkp::field::{baby_bear::Elem as Fp, Elem as FieldElem, RootsOfUnity};
 
@@ -11,7 +15,18 @@ use std::{error::Error, fmt, mem::size_of};
 pub enum TransformError {
     UnsupportedLength(usize),
     ControlLengthTooLarge(usize),
-    BufferLength { expected: usize, actual: usize },
+    BufferLength {
+        expected: usize,
+        actual: usize,
+    },
+    UnsupportedExpansion {
+        log_n: usize,
+        expand_bits: usize,
+    },
+    ExpandedLengthTooLarge {
+        input_length: usize,
+        expand_bits: usize,
+    },
 }
 
 impl fmt::Display for TransformError {
@@ -26,6 +41,21 @@ impl fmt::Display for TransformError {
             ),
             Self::BufferLength { expected, actual } => {
                 write!(f, "buffer length {actual}, expected {expected}")
+            }
+            Self::UnsupportedExpansion { log_n, expand_bits } => {
+                write!(
+                    f,
+                    "expansion {expand_bits} exceeds transform log length {log_n}"
+                )
+            }
+            Self::ExpandedLengthTooLarge {
+                input_length,
+                expand_bits,
+            } => {
+                write!(
+                    f,
+                    "expanded length {input_length} * 2^{expand_bits} exceeds 2^27"
+                )
             }
         }
     }

@@ -9,6 +9,12 @@ Both experiments use the same pinned BabyBear arithmetic and exact comparisons.
 
 This is an independent project, unaffiliated with OpenAI, RISC Zero, or Succinct.
 
+**Continuation checkpoint:** native-order kernels, a full polynomial-path
+comparison and a [real synthetic STARK integration](integration/README.md) are
+implemented and tested. Their final performance measurements are pending; see
+[the current checkpoint](CHECKPOINT.md). The confirmed numbers below describe
+the earlier cached-plan series.
+
 The [reusable-plan comparison](results/planned.md) found a **3.27x–3.44x warm
 forward speedup** at length 1,048,576 across three serial Linux x86_64 runs.
 Inverse speedup was 2.67x–2.73x. This is conventional cached-twiddle NTT
@@ -120,8 +126,9 @@ control does not establish a performance bound for other constructions from the 
 3. Screen additional paper-derived components using exact operation and memory
    costs, including the finite template's saving inequality.
 
-KoalaBear/SP1, GPU kernels, production HAL integration, full-proof profiling,
-and the new saving recursion remain future work. There is no claim of smaller
+KoalaBear/SP1, GPU kernels, actual zkVM integration and the new saving recursion
+remain future work. The experimental CPU HAL wrapper and synthetic core STARK
+are implemented; confirmed whole-proof profiling remains pending. There is no claim of smaller
 proofs or measured proof-generation acceleration from these kernel experiments.
 
 ## Public data only

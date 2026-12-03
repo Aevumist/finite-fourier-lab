@@ -130,6 +130,10 @@ They are unrelated definitions. In particular, the arity formula uses D_Gram,
 not D_predictor. This note also distinguishes r_count from the recursion's
 r_pad, and the matrix-root exponent from the recurrence coefficient b_rec.
 
+The paper also gives a different small m=3 window. The separate
+[small-template experiment](small-templates.md) implements that predictor and
+exact repairs; the generic screen below does not rule it out.
+
 ### The degree-reduction milestone
 
 The binary kernel chooses odd m, with m >= 3. The prescribed [count window][window]

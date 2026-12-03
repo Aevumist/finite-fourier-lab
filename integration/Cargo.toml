@@ -1,0 +1,19 @@
+[package]
+name = "finite-fourier-stark"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.100"
+license = "MIT OR Apache-2.0"
+description = "Synthetic STARK integration of exact BabyBear NTT plans"
+publish = false
+
+[dependencies]
+finite-fourier-lab = { path = ".." }
+risc0-zkp = { version = "=3.0.6", default-features = false, features = ["prove"] }
+rayon = "=1.11.0"
+serde = { version = "=1.0.228", features = ["derive"] }
+serde_json = "=1.0.145"
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
