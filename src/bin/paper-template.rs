@@ -40,11 +40,12 @@ fn run() -> Result<(), Box<dyn Error>> {
                 strategy = Some(match args.next().as_deref() {
                     Some("routed") => PredictionStrategy::Routed,
                     Some("symmetric") => PredictionStrategy::Symmetric,
-                    _ => return Err("--predictor requires routed or symmetric".into()),
+                    Some("partial") => PredictionStrategy::Partial,
+                    _ => return Err("--predictor requires routed, symmetric or partial".into()),
                 });
             }
             _ => return Err(
-                "usage: paper-template [--seed UNSIGNED_INTEGER] [--predictor routed|symmetric]"
+                "usage: paper-template [--seed UNSIGNED_INTEGER] [--predictor routed|symmetric|partial]"
                     .into(),
             ),
         }
@@ -75,6 +76,7 @@ fn run() -> Result<(), Box<dyn Error>> {
     let (expected_pencils, expected_calls) = match strategy {
         PredictionStrategy::Routed => (3, 2_936),
         PredictionStrategy::Symmetric => (0, 1_528),
+        PredictionStrategy::Partial => (0, 816),
     };
     if counts.pencil_applications != expected_pencils || axis_calls != expected_calls {
         return Err("observed axis-call budget differs from the independent finite count".into());
@@ -83,17 +85,18 @@ fn run() -> Result<(), Box<dyn Error>> {
     let strict_saving = counts.has_strict_call_saving();
     let routed = strategy == PredictionStrategy::Routed;
     let result = json!({
-        "schema":"finite-fourier-lab/five-query-template-v2",
+        "schema":"finite-fourier-lab/five-query-template-v3",
         "scope":{
             "operator":"64 independent unnormalized 4096-point Walsh transforms over BabyBear",
             "predictor":strategy,
-            "mechanism": if routed {
-                "five-query cubic prediction through paired rectangles, first-order field repair, ordinary check kernels and shared derived lift"
-            } else {
-                "five-query elementary-symmetric recurrence, first-order field repair, ordinary check kernels and shared derived lift"
+            "mechanism": match strategy {
+                PredictionStrategy::Routed => "five-query cubic prediction through paired rectangles, first-order field repair and fused whole correction",
+                PredictionStrategy::Partial => "five-query elementary-symmetric recurrence in a common partial basis, first-order field repair and fused whole correction; both basis boundaries are charged",
+                PredictionStrategy::Symmetric => "five-query elementary-symmetric recurrence, first-order field repair and fused whole correction"
             },
             "shared_rectangle_routing_executed":routed,
             "ordinary_commuting_kernel_control":!routed,
+            "common_partial_basis_executed":strategy == PredictionStrategy::Partial,
             "full_saving_recursion_executed":false,
             "cyclic_ntt_executed":false,
             "stark_proof_executed":false,
@@ -104,7 +107,7 @@ fn run() -> Result<(), Box<dyn Error>> {
             "revision":"3344da59991ed94f9ba711217b29c1d760badfa6",
             "manuscript":"The logarithmic exponent of finite Fourier transforms",
             "sections":["repair.tex: count predictor and full-rate Hermite repair","kernel.tex: shared rectangles and endpoint Fourier transforms"],
-            "specialization":"the first-order repair, paired route, symmetric recurrence and derived lift are exact specializations; the recurrence is an ordinary-kernel control, not the manuscript's shared-rectangle program"
+            "specialization":"the first-order repair, paired route, symmetric recurrence and fused correction are exact specializations; the recurrence controls, including the common partial basis, do not execute the manuscript's shared-rectangle program"
         },
         "parameters":{
             "modulus":P,"seed":seed,"m":plan.query_count(),"label_length":2,"label_alphabet":2,

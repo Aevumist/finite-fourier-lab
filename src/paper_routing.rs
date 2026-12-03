@@ -15,6 +15,30 @@ pub(crate) const LABELS: usize = 4;
 pub(crate) const FIVE_QUERY_COUNT: usize = 5;
 pub(crate) const FIVE_QUERY_ROWS: usize = 1 << (FIVE_QUERY_COUNT - 1);
 const MAX_ARRAY_BITS: usize = 24;
+const PARTIAL_PAIR_MASK: usize = 0b10_1110;
+const QUERY_SUBSET_MASK: usize = (1 << FIVE_QUERY_COUNT) - 1;
+const AUXILIARY_PAIR_BIT: usize = 1 << FIVE_QUERY_COUNT;
+const PARTIAL_QUERY_MASK: usize = PARTIAL_PAIR_MASK & QUERY_SUBSET_MASK;
+
+/// The fixed partial basis transforms X_1, X_2, X_3 and X_5.
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+pub(crate) enum KernelBasis {
+    Ordinary,
+    Partial,
+}
+
+impl KernelBasis {
+    pub(crate) fn transformed_axis_count(self) -> usize {
+        match self {
+            Self::Ordinary => 0,
+            Self::Partial => PARTIAL_PAIR_MASK.count_ones() as usize,
+        }
+    }
+
+    fn converts(self, pair: usize) -> bool {
+        self == Self::Partial && PARTIAL_PAIR_MASK & (1 << pair) != 0
+    }
+}
 
 /// Errors are checked before any output or workspace entry is changed.
 #[derive(Clone, Debug, Eq, PartialEq)]
@@ -57,7 +81,7 @@ impl fmt::Display for RoutingError {
             ),
             Self::InvalidLiftParameters { queries, rows } => write!(
                 formatter,
-                "five-query lift requires m=5 and 16 rows; got m={queries}, rows={rows}"
+                "five-query correction requires m=5 and 16 rows; got m={queries}, rows={rows}"
             ),
             Self::InvalidPredictorParameters { queries, rows } => write!(
                 formatter,
@@ -101,7 +125,7 @@ pub struct RoutingCounters {
     pub charged_axis_calls: u64,
     pub free_source_axis_calls: u64,
     pub free_destination_axis_calls: u64,
-    /// Axis calls on derived rows, outside charged/free rectangles.
+    /// Axis calls outside charged/free rectangles, including common basis changes.
     pub derived_axis_calls: u64,
     pub axis_calls: u64,
     pub axis_fibers: u64,
@@ -339,13 +363,14 @@ impl RoutedPencil {
     /// `C=sigma_0(e_1+e_3)X` avoid applying signs to copied rows. States that
     /// can no longer reach C are discarded. The five distinguished kernels
     /// occur 1, 2, 3, 2, and 1 times, followed by one auxiliary kernel.
-    /// This schedule is uniform in the child width; every pair kernel still
-    /// pays its two declared shorter-axis calls.
+    /// The schedule is uniform in the child width. In the ordinary basis each
+    /// pair pays two width-f axis calls; a conjugated pair is a permutation.
     pub(crate) fn apply_five_query_predictor(
         &self,
         input: &[Fp],
         output: &mut [Fp],
         workspace: &mut [Fp],
+        basis: KernelBasis,
     ) -> Result<RoutingCounters, RoutingError> {
         if self.m != FIVE_QUERY_COUNT || self.rows != FIVE_QUERY_ROWS {
             return Err(RoutingError::InvalidPredictorParameters {
@@ -387,9 +412,9 @@ impl RoutedPencil {
                 |left: usize, right: usize| ((beta >> left) ^ (beta >> right)) & 1 != 0;
             let gamma_negative = sign_product_is_negative(0, 1);
 
-            self.derived_pair_from(source, first, 0, &mut counts);
-            self.derived_pair_from(first, second, 1, &mut counts);
-            self.derived_pair_from(source, work, 1, &mut counts);
+            self.derived_pair_from(source, first, 0, basis, &mut counts);
+            self.derived_pair_from(first, second, 1, basis, &mut counts);
+            self.derived_pair_from(source, work, 1, basis, &mut counts);
             self.add_signed_row(first, work, gamma_negative, &mut counts);
             accumulated.copy_from_slice(first);
             counts.copied_elements += self.row_len as u64;
@@ -400,7 +425,7 @@ impl RoutedPencil {
                     *destination = if gamma_negative { x - b } else { x + b };
                 }
                 counts.pointwise_field_additions += self.row_len as u64;
-                self.pair_kernel(work, query, Endpoint::Derived, &mut counts);
+                self.basis_pair_kernel(work, query, basis, &mut counts);
                 self.add_signed_row(
                     accumulated,
                     work,
@@ -408,7 +433,7 @@ impl RoutedPencil {
                     &mut counts,
                 );
                 if query + 1 < FIVE_QUERY_COUNT {
-                    self.derived_pair_from(first, work, query, &mut counts);
+                    self.derived_pair_from(first, work, query, basis, &mut counts);
                     self.add_signed_row(
                         second,
                         work,
@@ -417,7 +442,7 @@ impl RoutedPencil {
                     );
                 }
                 if query + 2 < FIVE_QUERY_COUNT {
-                    self.derived_pair_from(source, work, query, &mut counts);
+                    self.derived_pair_from(source, work, query, basis, &mut counts);
                     self.add_signed_row(
                         first,
                         work,
@@ -427,7 +452,7 @@ impl RoutedPencil {
                 }
             }
 
-            self.pair_kernel(accumulated, self.m, Endpoint::Derived, &mut counts);
+            self.basis_pair_kernel(accumulated, self.m, basis, &mut counts);
             // -t_beta*sigma_0 depends only on the remaining four signs.
             if (beta >> 1).count_ones().is_multiple_of(2) {
                 for value in accumulated {
@@ -458,39 +483,54 @@ impl RoutedPencil {
         counts.pointwise_field_additions += self.row_len as u64;
     }
 
-    /// Three reusable rows for the specialized five-query lift. No input row
-    /// is used as workspace, and no allocation occurs in the application.
-    pub(crate) fn lift_workspace_len(&self) -> usize {
-        3 * self.row_len
+    /// Two reusable rows for correction monomials. Coefficients are written
+    /// directly into output rows; no input row is used as scratch.
+    pub(crate) fn correction_workspace_len(&self) -> usize {
+        2 * self.row_len
     }
 
     /// Apply `F=product_j Q_j=K_0 ... K_m` to one derived check row.
     /// The odd query count makes the common auxiliary kernel occur once.
-    pub(crate) fn apply_product_kernel(&self, values: &mut [Fp], counts: &mut RoutingCounters) {
+    pub(crate) fn apply_product_kernel(
+        &self,
+        values: &mut [Fp],
+        basis: KernelBasis,
+        counts: &mut RoutingCounters,
+    ) {
         assert_eq!(values.len(), self.row_len);
         for pair in 0..=self.m {
-            self.pair_kernel(values, pair, Endpoint::Derived, counts);
+            self.basis_pair_kernel(values, pair, basis, counts);
         }
     }
 
-    /// Compute every `P_beta a` from one derived row `a` per label and its
-    /// already available image `Fa`. Checks are label-major pairs `[Fa, a]`.
-    /// The caller must supply `Fa=F(a)`; verifying that relation is not part of
-    /// this internal routine. Original independent inputs are never reused.
+    /// Unnormalized change of basis B on the fixed four X axes. Entry and
+    /// exit are both charged; the caller absorbs B^-1 = 2^(-4f) B into its
+    /// final scale. Only the five-query template uses this wrapper.
+    pub(crate) fn apply_basis_change(&self, values: &mut [Fp], counts: &mut RoutingCounters) {
+        assert_eq!(self.m, FIVE_QUERY_COUNT);
+        assert_eq!(values.len(), self.row_len);
+        for pair in 0..=self.m {
+            if KernelBasis::Partial.converts(pair) {
+                self.axis_transform(values, pair, Endpoint::Derived, counts);
+            }
+        }
+    }
+
+    /// Compute `Fa-P_beta a` for every representative from checks `[Fa, a]`.
+    /// The caller supplies Fa=F(a) in the chosen basis. Original independent
+    /// input rows are never identified with these derived correction rows.
     ///
-    /// With commuting involutions `Q_j=U K_j`, the five-query cubic reduces to
-    /// `-t_beta (sum_j sigma_j Q_j + sum_{|T|=3} sigma_T Q_T)`.
-    /// Setting `b=Ua` gives five singleton and ten triple monomials. The full
-    /// monomial `Fa=K_0 ... K_4 b` is already supplied by the repair. Reusing it
-    /// needs 19 pair kernels per label: one auxiliary, five singletons, one
-    /// pair, three triples, two quartets, and seven remaining triples.
-    /// This field-specific implementation is an optimization of the bounded
-    /// instance, not the manuscript's generic Hermite schedule.
-    pub(crate) fn apply_five_query_lift(
+    /// For every singleton or triple T, v(T)=15 xor (T & 15) enumerates 1..15.
+    /// P_beta a=-sum_v (-1)^(beta dot v) U K_T a, so placing Fa in row zero
+    /// and positive monomials in rows v(T), followed by a fixed 16-row Walsh
+    /// synthesis, produces the whole correction. Its four stages mix rows at
+    /// each fixed address: every addition is charged as pointwise arithmetic.
+    pub(crate) fn apply_five_query_correction(
         &self,
         checks: &[Fp],
         output: &mut [Fp],
         workspace: &mut [Fp],
+        basis: KernelBasis,
     ) -> Result<RoutingCounters, RoutingError> {
         if self.m != FIVE_QUERY_COUNT || self.rows != FIVE_QUERY_ROWS {
             return Err(RoutingError::InvalidLiftParameters {
@@ -499,9 +539,13 @@ impl RoutedPencil {
             });
         }
         for (buffer, actual, expected) in [
-            ("lift checks", checks.len(), 2 * LABELS * self.row_len),
-            ("lift output", output.len(), self.input_len),
-            ("lift workspace", workspace.len(), self.lift_workspace_len()),
+            ("correction checks", checks.len(), 2 * LABELS * self.row_len),
+            ("correction output", output.len(), self.input_len),
+            (
+                "correction workspace",
+                workspace.len(),
+                self.correction_workspace_len(),
+            ),
         ] {
             if actual != expected {
                 return Err(RoutingError::BufferLength {
@@ -512,54 +556,118 @@ impl RoutedPencil {
             }
         }
         let mut counts = RoutingCounters {
-            workspace_elements: self.lift_workspace_len(),
+            workspace_elements: self.correction_workspace_len(),
             ..RoutingCounters::default()
         };
-        let (base, rest) = workspace.split_at_mut(self.row_len);
-        let (cache, work) = rest.split_at_mut(self.row_len);
-        for (check_pair, label_output) in checks
+        let (base, cache) = workspace.split_at_mut(self.row_len);
+        for (check_pair, coefficients) in checks
             .chunks_exact(2 * self.row_len)
             .zip(output.chunks_exact_mut(self.label_len))
         {
             let (fa, a) = check_pair.split_at(self.row_len);
-            self.derived_pair_from(a, base, self.m, &mut counts);
-
-            for query in 0..FIVE_QUERY_COUNT {
-                self.derived_pair_from(base, work, query, &mut counts);
-                self.accumulate_lift_monomial(
-                    work,
-                    1 << query,
-                    query == 0,
-                    label_output,
-                    &mut counts,
-                );
-                if query == 0 {
-                    self.derived_pair_from(work, cache, 1, &mut counts);
+            coefficients[..self.row_len].copy_from_slice(fa);
+            counts.copied_elements += self.row_len as u64;
+            match basis {
+                KernelBasis::Ordinary => {
+                    self.ordinary_correction_coefficients(
+                        a,
+                        fa,
+                        coefficients,
+                        base,
+                        cache,
+                        &mut counts,
+                    );
+                }
+                KernelBasis::Partial => {
+                    self.partial_correction_coefficients(
+                        a,
+                        fa,
+                        coefficients,
+                        base,
+                        cache,
+                        &mut counts,
+                    );
                 }
             }
-            // The cached pair {0,1} supplies its three supersets of size three.
-            for query in 2..FIVE_QUERY_COUNT {
-                self.derived_pair_from(cache, work, query, &mut counts);
-                self.accumulate_lift_monomial(
-                    work,
-                    3 | (1 << query),
-                    false,
-                    label_output,
-                    &mut counts,
-                );
-            }
-            // K_omitted Fa is a quartet. Removing one more index gives every
-            // triple not containing {0,1}. The range avoids duplicating {2,3,4}.
-            for omitted in 0..2 {
-                self.derived_pair_from(fa, cache, omitted, &mut counts);
-                for removed in omitted + 1..FIVE_QUERY_COUNT {
-                    self.derived_pair_from(cache, work, removed, &mut counts);
-                    let subset = ((1 << FIVE_QUERY_COUNT) - 1) ^ (1 << omitted) ^ (1 << removed);
-                    self.accumulate_lift_monomial(work, subset, false, label_output, &mut counts);
-                }
+            for row_bit in 0..FIVE_QUERY_COUNT - 1 {
+                walsh_stage(coefficients, self.row_len << row_bit);
+                counts.pointwise_field_additions += self.label_len as u64;
             }
         }
         Ok(counts)
+    }
+
+    /// The supplied full monomial Fa supplies seven triples via two quartets.
+    /// Together with Ua, five singletons, a cached pair, and its three triples,
+    /// this uses nineteen pair kernels per label.
+    fn ordinary_correction_coefficients(
+        &self,
+        a: &[Fp],
+        fa: &[Fp],
+        output: &mut [Fp],
+        base: &mut [Fp],
+        cache: &mut [Fp],
+        counts: &mut RoutingCounters,
+    ) {
+        self.derived_pair_from(a, base, self.m, KernelBasis::Ordinary, counts);
+        for query in 0..FIVE_QUERY_COUNT {
+            let row = self.coefficient_row(output, 1 << query);
+            self.derived_pair_from(base, row, query, KernelBasis::Ordinary, counts);
+            if query == 0 {
+                self.derived_pair_from(row, cache, 1, KernelBasis::Ordinary, counts);
+            }
+        }
+        for query in 2..FIVE_QUERY_COUNT {
+            let row = self.coefficient_row(output, 3 | (1 << query));
+            self.derived_pair_from(cache, row, query, KernelBasis::Ordinary, counts);
+        }
+        for omitted in 0..2 {
+            self.derived_pair_from(fa, cache, omitted, KernelBasis::Ordinary, counts);
+            for removed in omitted + 1..FIVE_QUERY_COUNT {
+                let subset = QUERY_SUBSET_MASK ^ (1 << omitted) ^ (1 << removed);
+                let row = self.coefficient_row(output, subset);
+                self.derived_pair_from(cache, row, removed, KernelBasis::Ordinary, counts);
+            }
+        }
+    }
+
+    fn partial_correction_coefficients(
+        &self,
+        a: &[Fp],
+        fa: &[Fp],
+        output: &mut [Fp],
+        k0a: &mut [Fp],
+        k4a: &mut [Fp],
+        counts: &mut RoutingCounters,
+    ) {
+        self.derived_pair_from(a, k0a, 0, KernelBasis::Partial, counts);
+        self.derived_pair_from(a, k4a, 4, KernelBasis::Partial, counts);
+        for subset in 1..=QUERY_SUBSET_MASK {
+            if !matches!(subset.count_ones(), 1 | 3) {
+                continue;
+            }
+            let converted_queries = subset & PARTIAL_QUERY_MASK;
+            let (source, permutation) = match subset & 0b1_0001 {
+                0 => (a, AUXILIARY_PAIR_BIT | converted_queries),
+                1 => (&*k0a, AUXILIARY_PAIR_BIT | converted_queries),
+                16 => (&*k4a, AUXILIARY_PAIR_BIT | converted_queries),
+                17 => (fa, PARTIAL_QUERY_MASK ^ converted_queries),
+                _ => unreachable!(),
+            };
+            let row = self.coefficient_row(output, subset);
+            let x_lanes = self.converted_x_lanes(permutation);
+            for (address, value) in row.iter_mut().enumerate() {
+                *value = source[self.converted_pair_address(address, x_lanes)];
+            }
+            counts.index_permutations += self.row_len as u64;
+            counts.copied_elements += self.row_len as u64;
+        }
+    }
+
+    fn coefficient_row<'a>(&self, output: &'a mut [Fp], subset: usize) -> &'a mut [Fp] {
+        let row_mask = FIVE_QUERY_ROWS - 1;
+        let row = row_mask ^ (subset & row_mask);
+        &mut output[row * self.row_len..(row + 1) * self.row_len]
     }
 
     fn derived_pair_from(
@@ -567,39 +675,48 @@ impl RoutedPencil {
         input: &[Fp],
         output: &mut [Fp],
         pair: usize,
+        basis: KernelBasis,
         counts: &mut RoutingCounters,
     ) {
         output.copy_from_slice(input);
         counts.copied_elements += self.row_len as u64;
-        self.pair_kernel(output, pair, Endpoint::Derived, counts);
+        self.basis_pair_kernel(output, pair, basis, counts);
     }
 
-    fn accumulate_lift_monomial(
+    fn basis_pair_kernel(
         &self,
-        monomial: &[Fp],
-        subset: usize,
-        initialize: bool,
-        output: &mut [Fp],
+        values: &mut [Fp],
+        pair: usize,
+        basis: KernelBasis,
         counts: &mut RoutingCounters,
     ) {
-        for (beta, row) in output.chunks_exact_mut(self.row_len).enumerate() {
-            // beta has four bits; the fifth query sign is fixed to +1.
-            let negative =
-                !(1 + beta.count_ones() + (beta & subset).count_ones()).is_multiple_of(2);
-            if initialize {
-                if negative {
-                    for (destination, &value) in row.iter_mut().zip(monomial) {
-                        *destination = -value;
-                    }
-                    counts.field_negations += self.row_len as u64;
-                } else {
-                    row.copy_from_slice(monomial);
-                    counts.copied_elements += self.row_len as u64;
+        if basis.converts(pair) {
+            let x_lanes = self.axis_mask << (pair * self.f);
+            for address in 0..self.row_len {
+                let partner = self.converted_pair_address(address, x_lanes);
+                if address < partner {
+                    values.swap(address, partner);
+                    counts.copied_elements += 2;
                 }
-            } else {
-                self.add_signed_row(row, monomial, negative, counts);
+            }
+            counts.index_permutations += self.row_len as u64;
+        } else {
+            self.pair_kernel(values, pair, Endpoint::Derived, counts);
+        }
+    }
+
+    fn converted_x_lanes(&self, pairs: usize) -> usize {
+        let mut lanes = 0;
+        for pair in 0..=self.m {
+            if pairs & (1 << pair) != 0 {
+                lanes |= self.axis_mask << (pair * self.f);
             }
         }
+        lanes
+    }
+
+    fn converted_pair_address(&self, address: usize, x_lanes: usize) -> usize {
+        address ^ ((address & x_lanes) << ((self.m + 1) * self.f))
     }
 
     /// Overwrites the output with the pencil result, preserving input and
@@ -1011,19 +1128,46 @@ mod tests {
         result
     }
 
+    // Direct finite character sum, independent of the production butterfly
+    // stages and conjugated address permutations.
+    fn oracle_axis(plan: &RoutedPencil, values: &mut [Fp], axis: usize) {
+        let original = values.to_vec();
+        let shift = axis * plan.f;
+        let width = 1usize << plan.f;
+        for (address, value) in values.iter_mut().enumerate() {
+            let output_axis = (address >> shift) & (width - 1);
+            *value = Fp::ZERO;
+            for input_axis in 0..width {
+                let source = (address & !((width - 1) << shift)) | (input_axis << shift);
+                if (input_axis & output_axis).count_ones().is_multiple_of(2) {
+                    *value += original[source];
+                } else {
+                    *value -= original[source];
+                }
+            }
+        }
+    }
+
+    fn oracle_basis(plan: &RoutedPencil, values: &mut [Fp]) {
+        assert_eq!(plan.m, 5);
+        for row in values.chunks_exact_mut(plan.row_len) {
+            for axis in [1, 2, 3, 5] {
+                oracle_axis(plan, row, axis);
+            }
+        }
+    }
+
     #[test]
     fn five_query_symmetric_predictor_matches_cubic_oracle_and_ledger() {
         let plan = RoutedPencil::new(5, 1, 16).unwrap();
         let n = plan.row_len();
         let mut workspace = vec![-Fp::ONE; plan.symmetric_predictor_workspace_len()];
         for dense in [true, false] {
-            let input = if dense {
+            let original_input = if dense {
                 synthetic(plan.input_len(), 83)
             } else {
                 let mut input = vec![Fp::ZERO; plan.input_len()];
                 for (row_index, row) in input.chunks_exact_mut(n).enumerate() {
-                    // Include zero rows and signed basis rows at different
-                    // addresses, exercising every representative and label.
                     if row_index % 3 != 0 {
                         row[(row_index * 67 + 5) % n] = if row_index % 2 == 0 {
                             Fp::ONE
@@ -1034,38 +1178,48 @@ mod tests {
                 }
                 input
             };
-            let original = input.clone();
-            let expected = predictor_spectral_reference(&plan, &input);
-            let mut output: Vec<_> = expected.iter().map(|value| *value + Fp::ONE).collect();
-            let counts = plan
-                .apply_five_query_predictor(&input, &mut output, &mut workspace)
-                .unwrap();
-            assert_eq!(input, original);
-            assert_eq!(output, expected, "dense={dense}");
-            // Each of 64 rows pays ten pair kernels, ten scalar row sums,
-            // and seven explicit row copies. Pair swaps move another five
-            // row lengths at f=1. Exactly half the final rows are negated.
-            assert_eq!(
-                counts,
-                RoutingCounters {
-                    charged_axis_calls: 0,
-                    free_source_axis_calls: 0,
-                    free_destination_axis_calls: 0,
-                    derived_axis_calls: 1_280,
-                    axis_calls: 1_280,
-                    axis_fibers: 2_621_440,
-                    axis_field_additions: 5_242_880,
-                    pointwise_field_additions: 2_621_440,
-                    field_multiplications: 2_621_440,
-                    field_negations: 786_432,
-                    field_inversions: 0,
-                    index_permutations: 2_621_440,
-                    copied_elements: 3_145_728,
-                    zeroed_elements: 0,
-                    workspace_elements: 12_288,
+            let ordinary_expected = predictor_spectral_reference(&plan, &original_input);
+            for basis in [KernelBasis::Ordinary, KernelBasis::Partial] {
+                let partial = basis == KernelBasis::Partial;
+                let mut input = original_input.clone();
+                let mut expected = ordinary_expected.clone();
+                if partial {
+                    // P' B x = B P x; B is invertible, so this checks every
+                    // changed-basis input without a production inverse helper.
+                    oracle_basis(&plan, &mut input);
+                    oracle_basis(&plan, &mut expected);
                 }
-            );
-            assert_eq!(counts.field_operations(), 11_272_192);
+                let original = input.clone();
+                let mut output: Vec<_> = expected.iter().map(|value| *value + Fp::ONE).collect();
+                let counts = plan
+                    .apply_five_query_predictor(&input, &mut output, &mut workspace, basis)
+                    .unwrap();
+                assert_eq!(input, original);
+                assert_eq!(output, expected, "dense={dense}, basis={basis:?}");
+                // Sixty-four independent rows each pay ten pair operations,
+                // ten scalar sums and seven explicit copies. Eight pairs
+                // become permutations in the partial basis; swap counts stay.
+                assert_eq!(
+                    counts,
+                    RoutingCounters {
+                        derived_axis_calls: if partial { 256 } else { 1_280 },
+                        axis_calls: if partial { 256 } else { 1_280 },
+                        axis_fibers: if partial { 524_288 } else { 2_621_440 },
+                        axis_field_additions: if partial { 1_048_576 } else { 5_242_880 },
+                        pointwise_field_additions: 2_621_440,
+                        field_multiplications: if partial { 524_288 } else { 2_621_440 },
+                        field_negations: if partial { 262_144 } else { 786_432 },
+                        index_permutations: 2_621_440,
+                        copied_elements: 3_145_728,
+                        workspace_elements: 12_288,
+                        ..RoutingCounters::default()
+                    }
+                );
+                assert_eq!(
+                    counts.field_operations(),
+                    if partial { 4_456_448 } else { 11_272_192 }
+                );
+            }
         }
     }
 
@@ -1076,7 +1230,12 @@ mod tests {
             let mut output = vec![Fp::ONE; plan.input_len()];
             let mut workspace = vec![-Fp::ONE; plan.symmetric_predictor_workspace_len()];
             assert!(matches!(
-                plan.apply_five_query_predictor(&[], &mut output, &mut workspace),
+                plan.apply_five_query_predictor(
+                    &[],
+                    &mut output,
+                    &mut workspace,
+                    KernelBasis::Partial
+                ),
                 Err(RoutingError::InvalidPredictorParameters { .. })
             ));
             assert!(output.iter().all(|value| *value == Fp::ONE));
@@ -1101,6 +1260,7 @@ mod tests {
                     &input[..input_len],
                     &mut output[..output_len],
                     &mut workspace[..workspace_len],
+                    KernelBasis::Partial,
                 ),
                 Err(RoutingError::BufferLength { .. })
             ));
@@ -1117,7 +1277,7 @@ mod tests {
             let expected = product_spectral_reference(&plan, &input);
             let mut actual = input;
             let mut counts = RoutingCounters::default();
-            plan.apply_product_kernel(&mut actual, &mut counts);
+            plan.apply_product_kernel(&mut actual, KernelBasis::Ordinary, &mut counts);
             assert_eq!(actual, expected, "m={m}, f={f}");
             let kernels = (m + 1) as u64;
             let n = plan.row_len() as u64;
@@ -1141,13 +1301,54 @@ mod tests {
     }
 
     #[test]
-    fn five_query_lift_matches_cubic_oracle_and_complete_ledger() {
+    fn changed_basis_pair_matches_independent_conjugation_for_multiple_widths() {
+        for f in [1, 2] {
+            let plan = RoutedPencil::new(1, f, 1).unwrap();
+            let pair = 1;
+            let input = synthetic(plan.row_len(), 113 + f as u64);
+            // Independent spectral definition of one ordinary pair kernel.
+            let mut expected = input.clone();
+            oracle_walsh(&mut expected);
+            for (frequency, value) in expected.iter_mut().enumerate() {
+                let mut exponent = 0;
+                for column in 0..f {
+                    let x = (frequency >> (pair * f + column)) & 1;
+                    let z = (frequency >> ((plan.m + 1 + pair) * f + column)) & 1;
+                    exponent ^= x & z;
+                }
+                if exponent != 0 {
+                    *value = -*value;
+                }
+            }
+            oracle_walsh(&mut expected);
+            let inverse_n = Fp::from_u64(plan.row_len() as u64).inv();
+            for value in &mut expected {
+                *value *= inverse_n;
+            }
+            oracle_axis(&plan, &mut expected, pair);
+            let mut actual = input;
+            oracle_axis(&plan, &mut actual, pair);
+            let mut counts = RoutingCounters::default();
+            plan.basis_pair_kernel(&mut actual, pair, KernelBasis::Partial, &mut counts);
+            assert_eq!(actual, expected, "f={f}");
+            let n = plan.row_len() as u64;
+            assert_eq!(
+                counts,
+                RoutingCounters {
+                    index_permutations: n,
+                    copied_elements: n - n / (1u64 << f),
+                    ..RoutingCounters::default()
+                }
+            );
+        }
+    }
+
+    #[test]
+    fn five_query_correction_matches_cubic_oracle_and_complete_ledger() {
         let plan = RoutedPencil::new(5, 1, 16).unwrap();
         let n = plan.row_len();
-        let mut checks = vec![Fp::ZERO; 2 * LABELS * n];
-        let mut expected = vec![Fp::ZERO; plan.input_len()];
-        let inverse_n = Fp::from_u64(n as u64).inv();
-        let inverse_six = Fp::new(6).inv();
+        let mut ordinary_checks = vec![Fp::ZERO; 2 * LABELS * n];
+        let mut repeated_inputs = vec![Fp::ZERO; plan.input_len()];
         for label in 0..LABELS {
             let a = if label == 2 {
                 vec![Fp::ZERO; n]
@@ -1155,104 +1356,97 @@ mod tests {
                 synthetic(n, 73 + label as u64)
             };
             let fa = product_spectral_reference(&plan, &a);
-            checks[2 * label * n..(2 * label + 1) * n].copy_from_slice(&fa);
-            checks[(2 * label + 1) * n..(2 * label + 2) * n].copy_from_slice(&a);
-            let mut spectrum = a;
-            oracle_walsh(&mut spectrum);
-            for beta in 0usize..16 {
-                let mut transformed = spectrum.clone();
-                for (frequency, value) in transformed.iter_mut().enumerate() {
-                    let mut sum = Fp::ZERO;
-                    for query in 0..5 {
-                        let mut exponent = 0;
-                        for pair in [query, 5] {
-                            let x = (frequency >> pair) & 1;
-                            let z = (frequency >> (6 + pair)) & 1;
-                            exponent ^= x & z;
-                        }
-                        let sigma = if beta >> query & 1 == 0 {
-                            Fp::ONE
-                        } else {
-                            -Fp::ONE
-                        };
-                        sum += if exponent == 0 { sigma } else { -sigma };
-                    }
-                    let mut multiplier = (Fp::new(7) * sum - sum * sum * sum) * inverse_six;
-                    if !beta.count_ones().is_multiple_of(2) {
-                        multiplier = -multiplier;
-                    }
-                    *value *= multiplier;
-                }
-                oracle_walsh(&mut transformed);
-                let start = (label * 16 + beta) * n;
-                for (destination, value) in expected[start..start + n].iter_mut().zip(transformed) {
-                    *destination = value * inverse_n;
-                }
+            ordinary_checks[2 * label * n..(2 * label + 1) * n].copy_from_slice(&fa);
+            ordinary_checks[(2 * label + 1) * n..(2 * label + 2) * n].copy_from_slice(&a);
+            for row in repeated_inputs[label * plan.label_len..(label + 1) * plan.label_len]
+                .chunks_exact_mut(n)
+            {
+                row.copy_from_slice(&a);
             }
         }
-        let original_checks = checks.clone();
-        let mut output: Vec<_> = expected.iter().map(|value| *value + Fp::ONE).collect();
-        let mut workspace = vec![-Fp::ONE; plan.lift_workspace_len()];
-        let counts = plan
-            .apply_five_query_lift(&checks, &mut output, &mut workspace)
-            .unwrap();
-        assert_eq!(checks, original_checks);
-        assert_eq!(output, expected);
-        assert_eq!(counts.axis_calls, 152);
-        assert_eq!(counts.derived_axis_calls, 152);
-        assert_eq!(counts.charged_axis_calls, 0);
-        assert_eq!(counts.free_source_axis_calls, 0);
-        assert_eq!(counts.free_destination_axis_calls, 0);
-        // Four labels, nineteen two-axis pair kernels per label. Every output
-        // row is initialized by one signed term, followed by fourteen sums.
-        assert_eq!(counts.axis_fibers, 311_296);
-        assert_eq!(counts.axis_field_additions, 622_592);
-        assert_eq!(counts.pointwise_field_additions, 3_670_016);
-        assert_eq!(counts.field_multiplications, 311_296);
-        assert_eq!(counts.field_negations, 208_896);
-        assert_eq!(counts.field_inversions, 0);
-        assert_eq!(counts.index_permutations, 311_296);
-        assert_eq!(counts.copied_elements, 598_016);
-        assert_eq!(counts.zeroed_elements, 0);
-        assert_eq!(counts.workspace_elements, 12_288);
-        assert_eq!(counts.field_operations(), 4_812_800);
-        let mut twice = counts;
-        twice.accumulate(&counts);
-        assert_eq!(twice.derived_axis_calls, 304);
-        assert_eq!(twice.field_operations(), 9_625_600);
-        assert_eq!(twice.workspace_elements, 12_288);
+        let mut ordinary_expected = predictor_spectral_reference(&plan, &repeated_inputs);
+        for (row_index, row) in ordinary_expected.chunks_exact_mut(n).enumerate() {
+            let label = row_index / 16;
+            let fa = &ordinary_checks[2 * label * n..(2 * label + 1) * n];
+            for (value, &image) in row.iter_mut().zip(fa) {
+                *value = image - *value;
+            }
+        }
+        let mut workspace = vec![-Fp::ONE; plan.correction_workspace_len()];
+        for basis in [KernelBasis::Ordinary, KernelBasis::Partial] {
+            let partial = basis == KernelBasis::Partial;
+            let mut checks = ordinary_checks.clone();
+            let mut expected = ordinary_expected.clone();
+            if partial {
+                oracle_basis(&plan, &mut checks);
+                oracle_basis(&plan, &mut expected);
+            }
+            let original_checks = checks.clone();
+            let mut output: Vec<_> = expected.iter().map(|value| *value + Fp::ONE).collect();
+            let counts = plan
+                .apply_five_query_correction(&checks, &mut output, &mut workspace, basis)
+                .unwrap();
+            assert_eq!(checks, original_checks);
+            assert_eq!(output, expected, "basis={basis:?}");
+            // Ordinary: 19 pair kernels/label, direct coefficient writes.
+            // Partial: two ordinary kernels/label plus 15 composed gathers.
+            // Both synthesize all 16 corrections in four row-Walsh stages.
+            assert_eq!(
+                counts,
+                RoutingCounters {
+                    derived_axis_calls: if partial { 16 } else { 152 },
+                    axis_calls: if partial { 16 } else { 152 },
+                    axis_fibers: if partial { 32_768 } else { 311_296 },
+                    axis_field_additions: if partial { 65_536 } else { 622_592 },
+                    pointwise_field_additions: 1_048_576,
+                    field_multiplications: if partial { 32_768 } else { 311_296 },
+                    field_negations: if partial { 8_192 } else { 77_824 },
+                    index_permutations: if partial { 278_528 } else { 311_296 },
+                    copied_elements: if partial { 311_296 } else { 483_328 },
+                    workspace_elements: 8_192,
+                    ..RoutingCounters::default()
+                }
+            );
+            assert_eq!(
+                counts.field_operations(),
+                if partial { 1_155_072 } else { 2_060_288 }
+            );
+        }
     }
 
     #[test]
-    fn invalid_five_query_lift_arguments_are_rejected_before_mutation() {
-        for (m, rows) in [(3, 16), (5, 15)] {
-            let plan = RoutedPencil::new(m, 1, rows).unwrap();
+    fn invalid_five_query_correction_arguments_are_rejected_before_mutation() {
+        for basis in [KernelBasis::Ordinary, KernelBasis::Partial] {
+            for (m, rows) in [(3, 16), (5, 15)] {
+                let plan = RoutedPencil::new(m, 1, rows).unwrap();
+                let mut output = vec![Fp::ONE; plan.input_len()];
+                let mut workspace = vec![-Fp::ONE; plan.correction_workspace_len()];
+                assert!(matches!(
+                    plan.apply_five_query_correction(&[], &mut output, &mut workspace, basis),
+                    Err(RoutingError::InvalidLiftParameters { .. })
+                ));
+                assert!(output.iter().all(|value| *value == Fp::ONE));
+                assert!(workspace.iter().all(|value| *value == -Fp::ONE));
+            }
+            let plan = RoutedPencil::new(5, 1, 16).unwrap();
+            let checks = synthetic(2 * LABELS * plan.row_len(), 97);
             let mut output = vec![Fp::ONE; plan.input_len()];
-            let mut workspace = vec![-Fp::ONE; plan.lift_workspace_len()];
-            assert!(matches!(
-                plan.apply_five_query_lift(&[], &mut output, &mut workspace),
-                Err(RoutingError::InvalidLiftParameters { .. })
-            ));
-            assert!(output.iter().all(|value| *value == Fp::ONE));
-            assert!(workspace.iter().all(|value| *value == -Fp::ONE));
-        }
-        let plan = RoutedPencil::new(5, 1, 16).unwrap();
-        let checks = synthetic(2 * LABELS * plan.row_len(), 97);
-        let mut output = vec![Fp::ONE; plan.input_len()];
-        let mut workspace = vec![-Fp::ONE; plan.lift_workspace_len()];
-        for invalid in 0..3 {
-            let checks_len = checks.len() - usize::from(invalid == 0);
-            let output_len = output.len() - usize::from(invalid == 1);
-            let workspace_len = workspace.len() - usize::from(invalid == 2);
-            assert!(plan
-                .apply_five_query_lift(
-                    &checks[..checks_len],
-                    &mut output[..output_len],
-                    &mut workspace[..workspace_len],
-                )
-                .is_err());
-            assert!(output.iter().all(|value| *value == Fp::ONE));
-            assert!(workspace.iter().all(|value| *value == -Fp::ONE));
+            let mut workspace = vec![-Fp::ONE; plan.correction_workspace_len()];
+            for invalid in 0..3 {
+                let checks_len = checks.len() - usize::from(invalid == 0);
+                let output_len = output.len() - usize::from(invalid == 1);
+                let workspace_len = workspace.len() - usize::from(invalid == 2);
+                assert!(plan
+                    .apply_five_query_correction(
+                        &checks[..checks_len],
+                        &mut output[..output_len],
+                        &mut workspace[..workspace_len],
+                        basis,
+                    )
+                    .is_err());
+                assert!(output.iter().all(|value| *value == Fp::ONE));
+                assert!(workspace.iter().all(|value| *value == -Fp::ONE));
+            }
         }
     }
 

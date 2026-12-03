@@ -13,7 +13,7 @@
     "convention": "axis calls/fibers are hierarchical; their arithmetic is already included, not added twice; arithmetic classes are not an equal-cost CPU model",
     "direct_axis_calls": 768,
     "endpoint_comparison": "one paired free rectangle touches each endpoint, so only sharing across queries saves endpoint calls",
-    "field_operations_total": 44083440,
+    "field_operations_total": 41068784,
     "independent_rows": 64,
     "literal_unmerged_axis_calls": 2936,
     "query_endpoint_axis_calls_saved": 3072,
@@ -21,6 +21,23 @@
     "strict_saving_before_padding": false
   },
   "counts": {
+    "basis_changes": {
+      "axis_calls": 0,
+      "axis_fibers": 0,
+      "axis_field_additions": 0,
+      "charged_axis_calls": 0,
+      "copied_elements": 0,
+      "derived_axis_calls": 0,
+      "field_inversions": 0,
+      "field_multiplications": 0,
+      "field_negations": 0,
+      "free_destination_axis_calls": 0,
+      "free_source_axis_calls": 0,
+      "index_permutations": 0,
+      "pointwise_field_additions": 0,
+      "workspace_elements": 0,
+      "zeroed_elements": 0
+    },
     "check_kernels": {
       "axis_calls": 96,
       "axis_fibers": 196608,
@@ -38,25 +55,25 @@
       "workspace_elements": 0,
       "zeroed_elements": 0
     },
-    "direct_axis_calls": 768,
-    "direct_field_additions": 3145728,
-    "lift": {
+    "correction": {
       "axis_calls": 152,
       "axis_fibers": 311296,
       "axis_field_additions": 622592,
       "charged_axis_calls": 0,
-      "copied_elements": 598016,
+      "copied_elements": 483328,
       "derived_axis_calls": 152,
       "field_inversions": 0,
       "field_multiplications": 311296,
-      "field_negations": 208896,
+      "field_negations": 77824,
       "free_destination_axis_calls": 0,
       "free_source_axis_calls": 0,
       "index_permutations": 311296,
-      "pointwise_field_additions": 3670016,
-      "workspace_elements": 12288,
+      "pointwise_field_additions": 1048576,
+      "workspace_elements": 8192,
       "zeroed_elements": 0
     },
+    "direct_axis_calls": 768,
+    "direct_field_additions": 3145728,
     "monomial_arithmetic": {
       "additions_or_subtractions": 0,
       "constant_multiplications": 262144,
@@ -71,7 +88,7 @@
     },
     "predictor_strategy": "routed",
     "repair_arithmetic": {
-      "additions_or_subtractions": 1048576,
+      "additions_or_subtractions": 786432,
       "constant_multiplications": 32768,
       "negations": 0
     },
@@ -130,11 +147,12 @@
     "seed": 20261203,
     "total_input_entries": 262144
   },
-  "schema": "finite-fourier-lab/five-query-template-v2",
+  "schema": "finite-fourier-lab/five-query-template-v3",
   "scope": {
+    "common_partial_basis_executed": false,
     "cyclic_ntt_executed": false,
     "full_saving_recursion_executed": false,
-    "mechanism": "five-query cubic prediction through paired rectangles, first-order field repair, ordinary check kernels and shared derived lift",
+    "mechanism": "five-query cubic prediction through paired rectangles, first-order field repair and fused whole correction",
     "operator": "64 independent unnormalized 4096-point Walsh transforms over BabyBear",
     "ordinary_commuting_kernel_control": false,
     "predictor": "routed",
@@ -170,7 +188,33 @@
       "repair.tex: count predictor and full-rate Hermite repair",
       "kernel.tex: shared rectangles and endpoint Fourier transforms"
     ],
-    "specialization": "the first-order repair, paired route, symmetric recurrence and derived lift are exact specializations; the recurrence is an ordinary-kernel control, not the manuscript's shared-rectangle program"
+    "specialization": "the first-order repair, paired route, symmetric recurrence and fused correction are exact specializations; the recurrence controls, including the common partial basis, do not execute the manuscript's shared-rectangle program"
+  },
+  "source_provenance": {
+    "binary_sha256": "655c34ec1f839ad30dcb5b0b0135c3d977e462dadd3f32c3935198dff698052f",
+    "build_command": "cargo build --release --locked --offline --bin paper-template",
+    "command": "paper-template --predictor routed --seed 20261203",
+    "files": {
+      "Cargo.lock": "bf0f1f64db5d9bf1fa41b020d5f0ca4b24f33bd4a6a44b02e6046732ba8791f9",
+      "Cargo.toml": "e22d15ca0e7b19f76290b90492c292f086b17ab6023d2131fec401b7c5bdb7f1",
+      "build.rs": "552aecdfd3f0abc6e6fd7ebef01d53c55dc186f8d9fcebb3f8d286298b3a4b67",
+      "build_support/rustc_version.rs": "b98c6b5531e179a107e302d5f682ff692f699e767fd6ca76affbb9e3bf520d95",
+      "src/bin/ntt-compare.rs": "ae5cde16cd63a1fc04ec9f7de045d9772829d3035de1dcf28c56e69b79b65b74",
+      "src/bin/ntt-costs.rs": "1882e46fadc3607843751d8fd683ad043a46a326b546e6352163f0692a4a0fef",
+      "src/bin/ntt-pipeline.rs": "a533ab6e2125008170804f0f1bb0e7e6a3c3640e9d6cbbc6bef1d9cecaef8813",
+      "src/bin/paper-template.rs": "122d16ea89bdcc2e7381ee3f8bc7018209f8e9299947f70c1e2620b0a7e52ade",
+      "src/lib.rs": "46c7697582bc3961a87641aeaf749b7736b3d50e5826c0dbed431a3d8d8f422c",
+      "src/main.rs": "0de99fd6701a1d4083b00f0065aa3db48713b252d068659780ddbc1d724f4339",
+      "src/paper.rs": "b08768fa4d3ff6391b1a533a8d77b24fff2c5da6920380981cff49b11937a533",
+      "src/paper_routing.rs": "b470e19a39f266e1b862fd8272aa4998cd37cc8dfd78d41cfebe5aaaf1fa4a68",
+      "src/pipeline.rs": "c4a22a5b70b3d761005c6045adc601bdb57a5937e72d3d03c924418685b7cdb2",
+      "src/planned.rs": "c23a20d1ac48bee0d509eb699736aa50f4b9404403e066a3e75e0bae82c06595",
+      "src/radix4.rs": "0d56d302a1ef28204b458333df5f2eda1a6e1d797157c49e1b16befe084dfbe1",
+      "tests/paper.rs": "72efe8663244871180ef34b4587e8454bc2dca0181bc2e38e5f501401d210d62",
+      "tests/paper_cli.rs": "d2870feda7ea56ce24556e259850334e3a1eb58ff05d7a74c284b373177cc431"
+    },
+    "hash_algorithm": "sha256",
+    "note": "Content fingerprints identify the executable sources and verification tests published with this report; no host paths are recorded."
   },
   "storage": {
     "convention": "logical field payload for one application; excludes independent verification arrays, integer metadata, stack scalars, allocator overhead and process RSS",
@@ -188,31 +232,5 @@
     "initial_workspace": "minus one at every entry",
     "reference": "independent conventional Walsh butterflies on each original input row",
     "reference_work_excluded_from_counts": true
-  },
-  "source_provenance": {
-    "hash_algorithm": "sha256",
-    "files": {
-      "Cargo.toml": "e22d15ca0e7b19f76290b90492c292f086b17ab6023d2131fec401b7c5bdb7f1",
-      "Cargo.lock": "bf0f1f64db5d9bf1fa41b020d5f0ca4b24f33bd4a6a44b02e6046732ba8791f9",
-      "build.rs": "552aecdfd3f0abc6e6fd7ebef01d53c55dc186f8d9fcebb3f8d286298b3a4b67",
-      "build_support/rustc_version.rs": "b98c6b5531e179a107e302d5f682ff692f699e767fd6ca76affbb9e3bf520d95",
-      "src/bin/ntt-compare.rs": "ae5cde16cd63a1fc04ec9f7de045d9772829d3035de1dcf28c56e69b79b65b74",
-      "src/bin/ntt-costs.rs": "1882e46fadc3607843751d8fd683ad043a46a326b546e6352163f0692a4a0fef",
-      "src/bin/ntt-pipeline.rs": "a533ab6e2125008170804f0f1bb0e7e6a3c3640e9d6cbbc6bef1d9cecaef8813",
-      "src/bin/paper-template.rs": "de6c13121438822161dac009252e0a3f77aaa899a86c6419cc112fbc82fa828f",
-      "src/lib.rs": "46c7697582bc3961a87641aeaf749b7736b3d50e5826c0dbed431a3d8d8f422c",
-      "src/main.rs": "0de99fd6701a1d4083b00f0065aa3db48713b252d068659780ddbc1d724f4339",
-      "src/paper.rs": "ed89955c190022322104643c260c2cadfeb5c06b59e9c9b4e98cdab9ce0201ca",
-      "src/paper_routing.rs": "947ee41fa7925c7ad15b6c14c3901618b0508d21988012966c707b816638e30b",
-      "src/pipeline.rs": "c4a22a5b70b3d761005c6045adc601bdb57a5937e72d3d03c924418685b7cdb2",
-      "src/planned.rs": "c23a20d1ac48bee0d509eb699736aa50f4b9404403e066a3e75e0bae82c06595",
-      "src/radix4.rs": "0d56d302a1ef28204b458333df5f2eda1a6e1d797157c49e1b16befe084dfbe1",
-      "tests/paper.rs": "3c852f0eec80155bd7f398eacd1a27f100e14baf5ef44e301b0b1cadc35e178c",
-      "tests/paper_cli.rs": "fa94768805f7960fd4602d7f6184d89a3a69636b596df671cf81b99f3bd535a9"
-    },
-    "binary_sha256": "8e1c168f1a9b989f0cd54e953accc9de4d1412618ea23db645b8ab62cc9987bb",
-    "build_command": "cargo build --release --locked --bin paper-template",
-    "note": "Content fingerprints identify the executable sources and verification tests published with this report; no host paths are recorded.",
-    "command": "paper-template --predictor routed --seed 20261203"
   }
 }

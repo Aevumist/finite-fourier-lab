@@ -1,15 +1,17 @@
 # Experiment status: finite template reduced; saving gate not met
 
-The finite-template track now compares a paired-rectangle predictor and a
-cheaper elementary-symmetric recurrence, with the same first-order repair and
-shared derived lift. Both match all 262,144 Walsh output entries exactly.
-The paired version uses 2,936 axis calls; the default recurrence uses 1,528,
-versus the historical Hermite baseline's 18,624 and direct transforms' 768.
-Both fail the saving gate. The recurrence is an ordinary-kernel control and
-does not execute the rectangle program. Saving recursion and the cyclic-NTT
+The finite-template track compares paired routing, ordinary symmetric recurrence,
+and a common-partial-basis recurrence, with the same first-order repair and fused
+whole correction. All three match all 262,144 Walsh output entries exactly.
+The default partial-basis control uses 816 axis calls, including 512 basis-boundary
+calls; the ordinary recurrence uses 1,528 and paired routing uses 2,936.
+Direct transforms need 768. All fail the saving gate. The recurrence controls
+do not execute the rectangle program. Saving recursion and the cyclic-NTT
 bridge are unfinished. See the [construction and results](docs/routed-template.md),
 [factorization and restricted-model bound](docs/predictor-factorization.md),
-[recurrence ledger](results/paper-template.json),
+[joint routing-cost and preprocessing limits](docs/endpoint-sharing.md),
+[partial-basis ledger](results/paper-template.json),
+[ordinary recurrence ledger](results/paper-template-symmetric.json),
 [paired-route ledger](results/paper-template-routed.json),
 [historical Hermite ledger](results/paper-template-hermite.json), and
 [unchanged symbolic parameter budget](results/paper-template-budget.json).
@@ -22,7 +24,7 @@ preserved; no new complete-proof performance claim follows from the paper work.
 
 | Scope | Result | Evidence |
 | --- | --- | --- |
-| Five-query finite template | Exact outputs for both predictors; default recurrence: 1,528 calls, 18,196,480 field operations, 3,325,972 logical payload bytes; strict gate fails | [Report](docs/routed-template.md), [recurrence ledger](results/paper-template.json), [paired ledger](results/paper-template-routed.json) |
+| Five-query finite template | Exact outputs for all three strategies; default partial basis: 816 calls, 9,132,032 field operations, 3,325,972 logical payload bytes; strict gate fails | [Report](docs/routed-template.md), [partial ledger](results/paper-template.json), [ordinary ledger](results/paper-template-symmetric.json), [paired ledger](results/paper-template-routed.json) |
 | Finite parameter checks | 156 small and 11,685 expanded schedules fail; a separate astronomical conditional call bound passes theta=3/4 without array execution | [Budget](results/paper-template-budget.json) |
 | Serial polynomial pipeline | Native median speedups 5.071x, 5.531x and 4.986x at input logs 10/14/18; faster than Fused in every size/process pair | [Report](results/pipeline.md), [raw series](results/pipeline-linux-x86_64.json) |
 | Complete synthetic STARK, Native | Six configuration medians: 1.502x–1.775x warm, 1.469x–1.746x fresh-HAL speedup | [Report](results/stark.md), [raw series](results/synthetic-stark-linux-x86_64.json) |
@@ -36,12 +38,12 @@ Both series retain all raw samples and exact source/build fingerprints.
 
 ## Selected implementation and validation
 
-The current finite-template change passed 55 root Rust tests, formatting, and
-strict Clippy. The release CLI executed and verified both predictors with the
+The current finite-template change passed 56 root Rust tests, formatting, and
+strict Clippy. The release CLI executed and verified all three strategies with the
 same seed and source fingerprints. Tests also cover the default CLI strategy,
-a second seed, full spectral predictor/lift oracles, all query-sign patterns,
+a second seed, independent predictor/correction and changed-basis oracles, all query-sign patterns,
 exact arithmetic/movement/storage ledgers, multi-column endpoint/product
-mappings, exhaustive smallest-basis cancellation, and invalid buffer/argument
+mappings, width-one/width-two conjugation, exhaustive smallest-basis cancellation, and invalid buffer/argument
 rejection. The unchanged Python budget and its earlier search/certificate
 evidence remain applicable only to their declared symbolic schedule. No integration source
 or dependency was changed for this research step.
@@ -70,6 +72,16 @@ Later reporting commits do not change the measured executable source. The new
 paper implementation is a separate executable; it is not in the measured HAL.
 
 ## Remaining research
+
+Two additional structural checks now constrain the next candidate. On the
+32 odd directions in six dimensions, a charged rank r leaves at least N-r
+active source and destination labels. Under separately executed literal
+endpoints and two ordinary check transforms per label, total calls per input
+are at least 12+r; an eleven-label certificate forces r>=5, above the direct
+16-call threshold before correction. Separately, a free-edge triangle
+prevents one cached auxiliary bilinear convolution per source/destination
+from making every middle transfer monomial. These are restricted-model
+proofs, not executed Fourier templates or general impossibility results.
 
 1. Find and execute a finite paper template with an actual strict saving. The
    implemented q=2 route's charged-common-transform budget has a specific

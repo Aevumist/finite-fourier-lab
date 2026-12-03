@@ -1,31 +1,34 @@
 # Five-query repair and predictor comparisons
 
-Two complete one-level BabyBear Walsh implementations now evaluate the same
-five-query predictor and first-order repair. The paired-rectangle version uses
-2,936 shorter-axis calls. An elementary-symmetric recurrence evaluates the
-predictor more economically and uses **1,528 calls** for the complete template.
-Both return all 64 independent unnormalized 4,096-point transforms exactly.
+Three complete one-level BabyBear Walsh strategies evaluate the same five-query
+predictor and first-order repair, with fused whole correction. Paired rectangles
+use 2,936 shorter-axis calls; ordinary symmetric recurrence uses 1,528. The
+default common-partial-basis recurrence uses **816 calls**, including both basis
+boundaries. All return 64 independent unnormalized 4,096-point transforms exactly.
 
-**Neither implementation passes the saving gate.** Direct tensor transforms
-of the same batch need 768 calls. The recurrence's ratio is 191/96, about
-1.990 times direct, versus 24.25 for the historical 18,624-call Hermite baseline.
-These are exact operation counts, not elapsed-time measurements. The recurrence
-is an ordinary commuting-kernel control; it does not execute the rectangle
+**None passes the saving gate.** Direct tensor transforms of the same batch
+need 768 calls. The partial-basis ratio is 17/16, or 1.0625 times direct; the
+ordinary recurrence ratio is 191/96. These are exact operation counts, not
+elapsed-time measurements. Both recurrences are ordinary-kernel controls,
+with or without a common basis change; they do not execute the rectangle
 routing program. Saving recursion and the cyclic-NTT bridge remain unfinished.
 
 ## Reproduce
 
 ```sh
 cargo test --locked
+cargo run --release --locked --bin paper-template -- --predictor partial --seed 20261203
 cargo run --release --locked --bin paper-template -- --predictor symmetric --seed 20261203
 cargo run --release --locked --bin paper-template -- --predictor routed --seed 20261203
 python3 scripts/paper_template_budget.py --include-paper-bound
 ```
 
-The default predictor is `symmetric`. The programs use public formulas and
-synthetic data. The [recurrence report](../results/paper-template.json) and
+The default predictor is `partial`. The programs use public formulas and
+synthetic data. The [partial-basis report](../results/paper-template.json),
+[ordinary recurrence report](../results/paper-template-symmetric.json) and
 [paired-route report](../results/paper-template-routed.json) contain fingerprints
-of the same executable and source snapshot. Their scope flags distinguish
+of the same executable and source snapshot. Schema v3 reports the whole
+`correction` and the separate `basis_changes`. Their scope flags distinguish
 the ordinary-kernel control from the shared-rectangle program. The [historical Hermite report](../results/paper-template-hermite.json)
 retains the prior execution and explicitly pins its original source commit.
 That baseline was not rerun for this change. The unchanged
@@ -38,8 +41,8 @@ collected. The template CLI does not start a timer.
 The public source is the November 24, 2026 manuscript at revision
 `3344da59991ed94f9ba711217b29c1d760badfa6`. Its [repair construction][repair]
 and [shared routing construction][kernel] supply the predictor and operator
-identities. The first-order repair, paired decomposition, shared monomial lift and
-symmetric recurrence below are exact specializations of this bounded instance. They do not
+identities. The first-order repair, paired decomposition, symmetric recurrence,
+fused correction and common partial basis below specialize this bounded instance. They do not
 implement the manuscript's literal general-ring Hermite schedule.
 
 | Parameter | Value | Meaning |
@@ -102,7 +105,7 @@ each with its own `2^(-f)` normalization. The eight check rows cost 96 axis
 calls. This replaces sixteen forward/inverse spectral conversions costing
 192 calls, without directly transforming any of the 64 original input rows.
 
-### The derived lift shares fifteen monomials
+### Fusing the whole correction across sixteen derived rows
 
 Write `Q_j=U K_j`, with U the auxiliary pair kernel. The kernels commute and
 square to identity. The five-query expansion gives
@@ -128,11 +131,28 @@ The already computed `fa=Fa` supplies the full five-element monomial.
 | **One label** | **38** |
 | **Four labels** | **152** |
 
-Each monomial contributes with the sign
-`(-1)^(1+popcount(beta)+popcount(beta & T))`. The first term initializes each
-output row; the other fourteen use additions or subtractions. Three temporary
-rows suffice. The internal API requires `fa=F(a)`; it does not treat a and fa
-as unrelated independent inputs. No optimality claim is made for this schedule.
+The fifth query sign is fixed positive. For each singleton or triple T, let
+`v(T)=15 xor (T & 15)`. These fifteen indices are exactly 1 through 15, and
+
+```text
+P_beta a = -sum_(v!=0) (-1)^(beta dot v) U K_T(v) a
+coefficient[0] = fa
+coefficient[v(T)] = U K_T a
+correction_beta = H16(coefficient)_beta = fa - P_beta a.
+```
+
+The unnormalized H16 acts across the fixed representative-row dimension at
+each address. Its four stages cost **4Wn pointwise additions**, rather than
+the previous lift's 14Wn. No width-f address transform is hidden in those
+stages. All monomials are initialized positively, and final repair is one
+`output += correction` operation per entry.
+
+Monomials are written directly into their coefficient rows. Two temporary
+rows hold the base and pair/quartet cache; the pair cache is dead before the
+quartets need it. The ordinary correction moves 483,328 entries and uses
+2,060,288 field operations at f=1. The internal API still requires `fa=F(a)`;
+the supplied rows are related derived information, not independent inputs.
+No optimality claim is made for the monomial tree.
 
 ### Two paired rectangles replace four half-weight rectangles
 
@@ -159,7 +179,7 @@ now has only one incident free rectangle, so sharing across rectangles saves
 zero extra calls; sharing across queries still saves 3,072 calls for the
 three-pencil predictor. The CLI keeps these comparisons separate.
 
-Production routing has no full-row spectral oracle. Derived check/lift calls
+Production routing has no full-row spectral oracle. Derived check/correction calls
 are recorded separately from charged and free rectangle calls.
 
 ### Evaluating the initial predictor without cubic powers
@@ -184,48 +204,78 @@ or dense-transform substitution for a child call.
 
 The [factorization and model limits](predictor-factorization.md) give the exact
 ordered recurrence, its general-width ledger, and a restricted-model rank
-argument. The current CLI preserves both evaluations as selectable comparators.
+argument. The CLI preserves these ordinary-basis evaluations as comparators.
+
+### A common partial basis turns frequent kernels into permutations
+
+Let B apply unnormalized width-f Walsh transforms on X axes 1, 2, 3 and 5.
+For each selected pair j, exact conjugation gives
+
+```text
+B K_j B^-1 : z_j <- z_j xor x_j.
+```
+
+The recurrence uses these four pair kernels eight times per original row.
+They become permutations; K_0 and K_4 still use ordinary pair kernels.
+The changed basis is common to prediction, checks and correction, so entry
+occurs once after the chirp and exit once after the complete correction.
+Both boundaries are charged: eight calls per original row, or **512 calls**.
+Since `B^2=2^(4f) I`, the exit normalization is absorbed into the final
+wrapper: its ordinary scale `2^(6f)` becomes `2^(2f)`.
+
+For correction, cache K_0 a and K_4 a once per label. Every singleton/triple
+coefficient is then gathered through one composed permutation from a, K_0 a,
+K_4 a or fa. The [factorization note](predictor-factorization.md) gives the
+exact selection rule. The four fixed row-Walsh stages are unchanged.
+This executes a common-basis control, not shared rectangle routing.
 
 ## Executed cost comparison
 
-| Component | Historical Hermite | Paired route | Symmetric recurrence |
-| --- | ---: | ---: | ---: |
-| Initial predictor calls | 4,608 | 2,688 | 1,280 |
-| Extra Hermite predictor calls | 9,216 | 0 | 0 |
-| Check-row calls | 192 | 96 | 96 |
-| Lift calls | 4,608 | 152 | 152 |
-| **Whole template** | **18,624** | **2,936** | **1,528** |
-| **Application field operations** | **273,596,032** | **44,083,440** | **18,196,480** |
-| **Direct independent transform calls** | **768** | **768** | **768** |
+| Component | Historical Hermite | Paired route | Ordinary symmetric | Partial basis |
+| --- | ---: | ---: | ---: | ---: |
+| Initial predictor calls | 4,608 | 2,688 | 1,280 | 256 |
+| Extra Hermite predictor calls | 9,216 | 0 | 0 | 0 |
+| Check-row calls | 192 | 96 | 96 | 32 |
+| Historical lift / current correction calls | 4,608 | 152 | 152 | 16 |
+| Basis entry and exit calls | 0 | 0 | 0 | 512 |
+| **Whole template** | **18,624** | **2,936** | **1,528** | **816** |
+| **Application field operations** | **273,596,032** | **41,068,784** | **15,181,824** | **9,132,032** |
+| **Direct independent transform calls** | **768** | **768** | **768** | **768** |
 
 The historical column is retained executed evidence from its pinned source.
-The other two columns are executed on the same current source and synthetic
-input. Partial combinations such as first-order repair alone are not separately
-executed benchmark variants.
+The other three columns execute on the same current source and synthetic input.
+The previous ordinary recurrence used 18,196,480 field operations and paired
+routing used 44,083,440; that unfused evidence remains in
+[the prior source snapshot][previous]. Fusing correction removes 3,014,656
+operations from each ordinary strategy without changing its axis-call count.
 
 Axis calls and fibers describe arithmetic already included in the field
 ledger; they are not added twice. Additions/subtractions, multiplications and
 negations do not have equal CPU costs. Direct Walsh needs 3,145,728 additions.
 
-| Current application group | Paired route | Symmetric recurrence |
-| --- | ---: | ---: |
-| Initial predictor, including scalar combination | 37,159,152 | 11,272,192 |
-| Row checks and final correction | 1,081,344 | 1,081,344 |
-| Ordinary check kernels | 638,976 | 638,976 |
-| Shared derived lift | 4,812,800 | 4,812,800 |
-| Initial/final monomial maps | 391,168 | 391,168 |
-| **Total field operations** | **44,083,440** | **18,196,480** |
+| Current application group | Paired route | Ordinary symmetric | Partial basis |
+| --- | ---: | ---: | ---: |
+| Basis entry and exit | 0 | 0 | 2,097,152 |
+| Initial predictor, including scalar combination | 37,159,152 | 11,272,192 | 4,456,448 |
+| Row sums, check combinations and final addition | 819,200 | 819,200 | 819,200 |
+| Check kernels | 638,976 | 638,976 | 212,992 |
+| Fused correction | 2,060,288 | 2,060,288 | 1,155,072 |
+| Initial/final monomial maps | 391,168 | 391,168 | 391,168 |
+| **Total field operations** | **41,068,784** | **15,181,824** | **9,132,032** |
 
 One-time setup is separate. The paired plan uses three inversions, one
-multiplication and 42 negations. The recurrence plan uses two inversions, one
+multiplication and 42 negations. Each recurrence plan uses two inversions, one
 multiplication and two negations; it allocates no routed coefficient tables.
 
 The caller supplies all arrays; apply performs no field-array allocation.
-Both strategies use the caller's output for PX and reuse the phased-input
-buffer for the derived lift and final wrapper. The recurrence needs only three
-row-sized temporary buffers for prediction, shared with checks and lift.
+All strategies use the caller's output for PX and reuse the phased-input
+buffer for correction and the final wrapper. The recurrences need three
+row-sized temporary buffers for prediction, shared with the two-row check and
+correction helpers. The partial strategy copies 4,016,128 field entries and
+evaluates 3,358,720 index permutations; it does not hide movement behind the
+reduced arithmetic count.
 
-| Logical field payload | Historical bytes | Paired route bytes | Recurrence bytes |
+| Logical field payload | Historical bytes | Paired route bytes | Either recurrence bytes |
 | --- | ---: | ---: | ---: |
 | Input | 1,048,576 | 1,048,576 | 1,048,576 |
 | Output | 1,048,576 | 1,048,576 | 1,048,576 |
@@ -241,9 +291,11 @@ whole f=2 template.
 
 ## The essential remaining obstruction
 
-The recurrence has `sigma/W=1528/64=191/8`, while `A=12`. The paired version
-has `sigma/W=367/8`. Both fail `sigma/W < A^theta` for every `theta<1`, even
-before padding.
+The partial-basis control has `sigma/W=816/64=51/4`, while `A=12`.
+The ordinary recurrence has `191/8` and paired routing has `367/8`.
+All fail `sigma/W < A^theta` for every `theta<1`, even before padding.
+The partial predictor plus its boundaries already uses the 768 direct calls;
+32 check calls and 16 correction calls account for the remaining excess.
 
 For the paired binary-label route, one pencil has average cost
 
@@ -270,6 +322,12 @@ that changes this balance, with a uniform-in-f program and an honest finite
 budget. Rewriting more polynomials over the same ordinary kernels cannot
 establish a strict saving. The unchanged symbolic search below retains its
 original, narrower meaning.
+
+The [endpoint-sharing analysis](endpoint-sharing.md) tests two alternatives:
+a 32-label low-rank construction and common auxiliary preprocessing before
+the transforms. Its joint rank/endpoint bound and free-edge triangle
+obstruction rule out those specific schedules, while leaving broader
+address-mixing circuits open.
 
 ## Candidate search and the binary-label limitation
 
@@ -369,12 +427,14 @@ short-transform fibers. Strict equality boundaries are tested without floats.
 The positive planner fixture in the JSON is explicitly synthetic metadata,
 not a supplied Fourier template. The planner never dispatches transforms.
 
-The current 55-test root Rust suite, formatting and strict Clippy passed.
+The current 56-test root Rust suite, formatting and strict Clippy passed.
 The checks cover exact label cancellation on every small
 basis input, independent multi-column pencil and product-kernel oracles, all
-512 query-sign/representative combinations, the derived lift, complete ledgers,
+512 query-sign/representative combinations, fused correction, complete ledgers,
 arbitrary workspace contents, full five-query outputs, and invalid buffers and
-CLI errors. The historical checkpoint passed 49 root tests; the two current release
+CLI errors. Independent character-sum basis oracles cover both recurrence bases,
+and a small-shape conjugation test covers f=1 and f=2. The historical checkpoint
+passed 49 root tests; the three current release
 executions and their fingerprints are recorded alongside CHECKPOINT.md.
 The budget script independently checks small rectangle identities, ranks,
 endpoint costs and strict recursion boundaries. These checks do not validate
@@ -394,3 +454,4 @@ separate engineering baseline and are not evidence for this paper mechanism.
 [repair]: https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/preprints/The-logarithmic-exponent-of-finite-Fourier-transforms-November-24-2026/build/repair.tex
 [kernel]: https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/preprints/The-logarithmic-exponent-of-finite-Fourier-transforms-November-24-2026/build/kernel.tex
 [packing]: https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/preprints/The-logarithmic-exponent-of-finite-Fourier-transforms-November-24-2026/build/packing.tex
+[previous]: https://github.com/Aevumist/finite-fourier-lab/tree/7de6cb0d25b4ae18043f5f4827ee582a64991304e5a3b19022afbb01bb60b5b9

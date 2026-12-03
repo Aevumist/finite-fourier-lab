@@ -1,5 +1,5 @@
 use finite_fourier_lab::{
-    paper::{FiveQueryTemplate, PredictionStrategy},
+    paper::{FiveQueryTemplate, PredictionStrategy, RoutingCounters},
     FieldElem, Fp,
 };
 
@@ -96,8 +96,17 @@ fn complete_predictors_match_walsh_on_independent_rows() {
     for row in expected.as_chunks_mut::<4096>().0 {
         reference_walsh(row);
     }
-    for strategy in [PredictionStrategy::Routed, PredictionStrategy::Symmetric] {
+    assert_eq!(
+        FiveQueryTemplate::new(1).unwrap().predictor_strategy(),
+        PredictionStrategy::Partial
+    );
+    for strategy in [
+        PredictionStrategy::Routed,
+        PredictionStrategy::Symmetric,
+        PredictionStrategy::Partial,
+    ] {
         let routed = strategy == PredictionStrategy::Routed;
+        let partial = strategy == PredictionStrategy::Partial;
         let plan = FiveQueryTemplate::with_predictor(1, strategy).unwrap();
         assert_eq!(plan.row_len(), 4096);
         assert_eq!(plan.input_len(), 64 * 4096);
@@ -105,33 +114,66 @@ fn complete_predictors_match_walsh_on_independent_rows() {
         let mut workspace = vec![-Fp::ONE; plan.workspace_len()];
         let report = plan.apply(&input, &mut output, &mut workspace).unwrap();
         assert_eq!(input, original);
-        assert_eq!(output, expected);
+        assert_eq!(output, expected, "strategy={strategy:?}");
         assert_eq!(report.predictor_strategy, strategy);
         assert_eq!(report.pencil_applications, if routed { 3 } else { 0 });
         assert_eq!(report.routing.axis_calls, if routed { 2_688 } else { 0 });
         assert_eq!(
             report.symmetric_predictor.axis_calls,
-            if routed { 0 } else { 1_280 }
+            if routed {
+                0
+            } else if partial {
+                256
+            } else {
+                1_280
+            }
         );
         assert_eq!(
             report.routing.charged_axis_calls,
             if routed { 1_920 } else { 0 }
         );
         assert_eq!(report.routing.derived_axis_calls, 0);
-        assert_eq!(report.check_kernels.axis_calls, 96);
-        assert_eq!(report.check_kernels.derived_axis_calls, 96);
-        assert_eq!(report.lift.axis_calls, 152);
-        assert_eq!(report.lift.derived_axis_calls, 152);
+        assert_eq!(
+            report.check_kernels.axis_calls,
+            if partial { 32 } else { 96 }
+        );
+        assert_eq!(
+            report.check_kernels.derived_axis_calls,
+            report.check_kernels.axis_calls
+        );
+        assert_eq!(report.correction.axis_calls, if partial { 16 } else { 152 });
+        assert_eq!(
+            report.correction.derived_axis_calls,
+            report.correction.axis_calls
+        );
+        assert_eq!(
+            report.basis_changes,
+            if partial {
+                RoutingCounters {
+                    derived_axis_calls: 512,
+                    axis_calls: 512,
+                    axis_fibers: 1_048_576,
+                    axis_field_additions: 2_097_152,
+                    ..RoutingCounters::default()
+                }
+            } else {
+                RoutingCounters::default()
+            }
+        );
         assert_eq!(
             report.axis_calls_total(),
-            if routed { 2_936 } else { 1_528 }
+            match strategy {
+                PredictionStrategy::Routed => 2_936,
+                PredictionStrategy::Symmetric => 1_528,
+                PredictionStrategy::Partial => 816,
+            }
         );
         assert_eq!(report.direct_axis_calls, 768);
         assert_eq!(report.direct_field_additions, 3_145_728);
         assert!(!report.has_strict_call_saving());
 
-        // Fixed m=5, f=1 counts: one routed predictor, two ordinary checks
-        // per label, a shared monomial lift, and the unchanged Walsh wrapper.
+        // Fixed m=5, f=1 arithmetic outside separately counted kernel/basis
+        // stages: checks, one final correction addition, and Walsh wrapper.
         for (stage, actual, expected) in [
             (
                 "predictor",
@@ -142,7 +184,7 @@ fn complete_predictors_match_walsh_on_independent_rows() {
                     (0, 0, 0)
                 },
             ),
-            ("repair", &report.repair_arithmetic, (1_048_576, 32_768, 0)),
+            ("repair", &report.repair_arithmetic, (786_432, 32_768, 0)),
             (
                 "monomial",
                 &report.monomial_arithmetic,
@@ -153,7 +195,7 @@ fn complete_predictors_match_walsh_on_independent_rows() {
                 (
                     actual.additions_or_subtractions,
                     actual.constant_multiplications,
-                    actual.negations,
+                    actual.negations
                 ),
                 expected,
                 "{stage} arithmetic"
@@ -165,18 +207,53 @@ fn complete_predictors_match_walsh_on_independent_rows() {
         );
         assert_eq!(
             report.symmetric_predictor.field_operations(),
-            if routed { 0 } else { 11_272_192 }
+            if routed {
+                0
+            } else if partial {
+                4_456_448
+            } else {
+                11_272_192
+            }
         );
-        assert_eq!(report.check_kernels.field_operations(), 638_976);
-        assert_eq!(report.lift.field_operations(), 4_812_800);
+        assert_eq!(
+            report.check_kernels.field_operations(),
+            if partial { 212_992 } else { 638_976 }
+        );
+        assert_eq!(
+            report.correction.field_operations(),
+            if partial { 1_155_072 } else { 2_060_288 }
+        );
         assert_eq!(
             report.field_operations_total(),
-            if routed { 44_083_440 } else { 18_196_480 }
+            match strategy {
+                PredictionStrategy::Routed => 41_068_784,
+                PredictionStrategy::Symmetric => 15_181_824,
+                PredictionStrategy::Partial => 9_132_032,
+            }
         );
         assert_eq!(report.ordinary_copied_elements, 460_800);
         assert_eq!(report.wrapper_index_permutations, 262_144);
+        if partial {
+            let stages = [
+                report.routing,
+                report.symmetric_predictor,
+                report.check_kernels,
+                report.correction,
+                report.basis_changes,
+            ];
+            assert_eq!(
+                report.ordinary_copied_elements
+                    + stages.iter().map(|s| s.copied_elements).sum::<u64>(),
+                4_016_128
+            );
+            assert_eq!(
+                report.wrapper_index_permutations
+                    + stages.iter().map(|s| s.index_permutations).sum::<u64>(),
+                3_358_720
+            );
+        }
 
-        // Both plans reuse their predictor workspace for checks and the lift.
+        // Three predictor scratch rows dominate the two correction rows.
         assert_eq!(
             plan.workspace_len(),
             if routed { 1_146_960 } else { 307_200 }
@@ -199,7 +276,11 @@ fn invalid_template_inputs_are_rejected_before_mutation() {
     assert!(FiveQueryTemplate::new(0).is_err());
     assert!(FiveQueryTemplate::new(2).is_err());
     assert!(FiveQueryTemplate::new(usize::MAX).is_err());
-    for strategy in [PredictionStrategy::Routed, PredictionStrategy::Symmetric] {
+    for strategy in [
+        PredictionStrategy::Routed,
+        PredictionStrategy::Symmetric,
+        PredictionStrategy::Partial,
+    ] {
         let plan = FiveQueryTemplate::with_predictor(1, strategy).unwrap();
         let input = fixture(plan.input_len(), 7);
         for (input_len, output_len, workspace_len) in [

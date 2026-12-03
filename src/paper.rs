@@ -1,14 +1,14 @@
-//! Two executable five-query predictors with field-specific repair.
+//! Exact five-query predictors with fused field-specific correction.
 //!
-//! The routed comparator includes shared endpoints; the default symmetric
-//! recurrence uses ordinary commuting kernels. Neither satisfies the finite
-//! saving inequality. This is neither a
+//! The routed comparator includes shared endpoints. The symmetric controls
+//! use ordinary commuting kernels, with a common partial basis by default.
+//! None satisfies the finite saving inequality. This is neither a
 //! cyclic NTT nor an implementation of the paper's full saving recursion.
 //! Source: openai/math, revision 3344da59991ed94f9ba711217b29c1d760badfa6,
 //! November 24, 2026 finite Fourier manuscript, repair.tex and kernel.tex.
 
+use crate::paper_routing::{KernelBasis, FIVE_QUERY_COUNT as M, FIVE_QUERY_ROWS as ROWS, LABELS};
 pub use crate::paper_routing::{RoutedPencil, RoutingCounters, RoutingError};
-use crate::paper_routing::{FIVE_QUERY_COUNT as M, FIVE_QUERY_ROWS as ROWS, LABELS};
 use crate::{FieldElem, Fp};
 use serde::Serialize;
 use std::{error::Error, fmt, mem::size_of};
@@ -71,7 +71,8 @@ pub struct TemplateReport {
     pub routing: RoutingCounters,
     pub symmetric_predictor: RoutingCounters,
     pub check_kernels: RoutingCounters,
-    pub lift: RoutingCounters,
+    pub correction: RoutingCounters,
+    pub basis_changes: RoutingCounters,
     pub predictor_arithmetic: Arithmetic,
     pub repair_arithmetic: Arithmetic,
     pub monomial_arithmetic: Arithmetic,
@@ -89,14 +90,16 @@ impl TemplateReport {
         self.routing.axis_calls
             + self.symmetric_predictor.axis_calls
             + self.check_kernels.axis_calls
-            + self.lift.axis_calls
+            + self.correction.axis_calls
+            + self.basis_changes.axis_calls
     }
 
     pub fn field_operations_total(&self) -> u64 {
         self.routing.field_operations()
             + self.symmetric_predictor.field_operations()
             + self.check_kernels.field_operations()
-            + self.lift.field_operations()
+            + self.correction.field_operations()
+            + self.basis_changes.field_operations()
             + self.predictor_arithmetic.operations()
             + self.repair_arithmetic.operations()
             + self.monomial_arithmetic.operations()
@@ -108,15 +111,25 @@ impl TemplateReport {
     }
 }
 
-/// Two exact evaluations of the same five-query predictor.
-/// The symmetric recurrence is an ordinary commuting-kernel control, not
-/// execution of the paper's shared-rectangle mechanism.
+/// Exact evaluations of the same five-query predictor.
+/// The symmetric controls, with or without a common partial basis, do not
+/// execute the paper's shared-rectangle mechanism.
 #[derive(Clone, Copy, Debug, Default, Eq, PartialEq, Serialize)]
 #[serde(rename_all = "snake_case")]
 pub enum PredictionStrategy {
     Routed,
-    #[default]
     Symmetric,
+    #[default]
+    Partial,
+}
+
+impl PredictionStrategy {
+    fn basis(self) -> KernelBasis {
+        match self {
+            Self::Partial => KernelBasis::Partial,
+            Self::Routed | Self::Symmetric => KernelBasis::Ordinary,
+        }
+    }
 }
 
 /// Four routing labels, sixteen independent shift representatives per label.
@@ -173,9 +186,12 @@ impl FiveQueryTemplate {
                     .collect();
                 (coefficients, predictor_scales)
             }
-            PredictionStrategy::Symmetric => (Vec::new(), Vec::new()),
+            PredictionStrategy::Symmetric | PredictionStrategy::Partial => (Vec::new(), Vec::new()),
         };
-        let walsh_scale = Fp::from_u64(1u64 << ((M + 1) * child_width));
+        // The partial basis has B^-1 = 2^(-4f) B. Absorb its exit
+        // normalization into the existing Walsh wrapper's 2^(6f) scale.
+        let scale_pairs = M + 1 - strategy.basis().transformed_axis_count();
+        let walsh_scale = Fp::from_u64(1u64 << (scale_pairs * child_width));
         Ok(Self {
             strategy,
             pencil,
@@ -204,16 +220,18 @@ impl FiveQueryTemplate {
         self.strategy
     }
 
-    /// One phased batch, two check rows per label, and shared predictor/lift space.
+    /// One phased batch, two check rows per label, and shared predictor/correction space.
     /// No field-array allocation occurs in apply.
     pub fn workspace_len(&self) -> usize {
         let predictor_space = match self.strategy {
             PredictionStrategy::Routed => 2 * self.input_len() + self.pencil.workspace_len(),
-            PredictionStrategy::Symmetric => self.pencil.symmetric_predictor_workspace_len(),
+            PredictionStrategy::Symmetric | PredictionStrategy::Partial => {
+                self.pencil.symmetric_predictor_workspace_len()
+            }
         };
         self.input_len()
             + 2 * LABELS * self.row_len()
-            + predictor_space.max(self.pencil.lift_workspace_len())
+            + predictor_space.max(self.pencil.correction_workspace_len())
     }
 
     pub fn plan_payload_bytes(&self) -> usize {
@@ -288,9 +306,9 @@ impl FiveQueryTemplate {
 
     /// Apply the unnormalized Walsh transform independently to all 64 rows.
     /// The direct transform is used only by external verification, never here.
-    /// Ordinary product kernels on the eight check rows are charged separately.
-    /// The derived lift has one independent row per label, while all original
-    /// input rows remain independent.
+    /// Product kernels on the eight check rows and both common basis boundaries
+    /// are charged separately. The correction shares derived rows per label;
+    /// all original input rows remain independent.
     pub fn apply(
         &self,
         input: &[Fp],
@@ -335,6 +353,13 @@ impl FiveQueryTemplate {
                 -src
             };
         }
+        let basis = self.strategy.basis();
+        if basis == KernelBasis::Partial {
+            for row in phased.chunks_exact_mut(n) {
+                self.pencil
+                    .apply_basis_change(row, &mut report.basis_changes);
+            }
+        }
         match self.strategy {
             PredictionStrategy::Routed => {
                 let (scratch_one, rest) = shared_workspace.split_at_mut(batch);
@@ -348,11 +373,12 @@ impl FiveQueryTemplate {
                     &mut report,
                 )?;
             }
-            PredictionStrategy::Symmetric => {
+            PredictionStrategy::Symmetric | PredictionStrategy::Partial => {
                 report.symmetric_predictor = self.pencil.apply_five_query_predictor(
                     phased,
                     output,
                     &mut shared_workspace[..self.pencil.symmetric_predictor_workspace_len()],
+                    basis,
                 )?;
             }
         }
@@ -381,9 +407,9 @@ impl FiveQueryTemplate {
             fhp.copy_from_slice(hp);
             report.ordinary_copied_elements += (2 * n) as u64;
             self.pencil
-                .apply_product_kernel(fhx, &mut report.check_kernels);
+                .apply_product_kernel(fhx, basis, &mut report.check_kernels);
             self.pencil
-                .apply_product_kernel(fhp, &mut report.check_kernels);
+                .apply_product_kernel(fhp, basis, &mut report.check_kernels);
             for i in 0..n {
                 let a = (hx[i] - fhp[i]) * self.inverse_sixteen;
                 let fa = (fhx[i] - hp[i]) * self.inverse_sixteen;
@@ -394,23 +420,23 @@ impl FiveQueryTemplate {
             report.repair_arithmetic.constant_multiplications += (2 * n) as u64;
         }
 
-        // S^3=13S+6*sum_{|T|=3} sigma_T Q_T. The resulting fifteen
-        // singleton/triple arrays are shared by all sixteen derived rows.
-        report.lift = self.pencil.apply_five_query_lift(
+        // Synthesize Fa-P_beta a together across the sixteen derived rows.
+        report.correction = self.pencil.apply_five_query_correction(
             checks,
             phased,
-            &mut shared_workspace[..self.pencil.lift_workspace_len()],
+            &mut shared_workspace[..self.pencil.correction_workspace_len()],
+            basis,
         )?;
-        for label in 0..LABELS {
-            let fz = &checks[2 * label * n..(2 * label + 1) * n];
-            for r in 0..ROWS {
-                let begin = (label * ROWS + r) * n;
-                for i in 0..n {
-                    output[begin + i] = output[begin + i] - phased[begin + i] + fz[i];
-                }
+        for (value, &correction) in output.iter_mut().zip(phased.iter()) {
+            *value += correction;
+        }
+        report.repair_arithmetic.additions_or_subtractions += batch as u64;
+        if basis == KernelBasis::Partial {
+            for row in output.chunks_exact_mut(n) {
+                self.pencil
+                    .apply_basis_change(row, &mut report.basis_changes);
             }
         }
-        report.repair_arithmetic.additions_or_subtractions += (2 * batch) as u64;
 
         // Reuse the now-dead phased input for the final monomial map.
         for (dst, src) in phased.chunks_exact_mut(n).zip(output.chunks_exact(n)) {

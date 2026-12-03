@@ -9,15 +9,16 @@ Both experiments use the same pinned BabyBear arithmetic and exact comparisons.
 
 This is an independent project, unaffiliated with OpenAI, RISC Zero, or Succinct.
 
-**Current finite-template result:** two [exact five-query implementations](docs/routed-template.md)
-use first-order repair and a shared derived lift. The paired-rectangle version
-needs 2,936 shorter-axis calls. The default elementary-symmetric recurrence
-needs 1,528 calls and 18,196,480 field operations, down from the historical
-Hermite baseline's 18,624 calls and 273,596,032 operations. All independent
-outputs match Walsh exactly. Direct still needs only 768 calls, so neither
-version passes the saving gate. The recurrence is an ordinary-kernel control,
-and these are operation counts, not runtime speedups. See the
-[factorization and model limits](docs/predictor-factorization.md).
+**Current finite-template result:** three [exact five-query implementations](docs/routed-template.md)
+use first-order repair and fused whole correction. The default common-partial-basis
+control needs **816 shorter-axis calls and 9,132,032 field operations**, including
+both basis boundaries. The ordinary symmetric comparator needs 1,528 calls and
+15,181,824 operations; the paired route needs 2,936 calls and 41,068,784 operations.
+All independent outputs match Walsh exactly. Direct still needs only 768 calls,
+so none passes the saving gate. The two recurrence variants are ordinary-kernel
+controls, and these are operation counts, not runtime speedups. See the
+[factorization and model limits](docs/predictor-factorization.md) and
+[joint endpoint costs and preprocessing limits](docs/endpoint-sharing.md).
 Saving recursion and the cyclic-NTT bridge remain unfinished.
 
 **Confirmed complete-proof result:** the [synthetic STARK series](results/stark.md)
@@ -74,6 +75,7 @@ GPU, account, API key, or private input is needed.
 git clone https://github.com/Aevumist/finite-fourier-lab.git
 cd finite-fourier-lab
 cargo test --locked
+cargo run --release --locked --bin paper-template -- --predictor partial --seed 20261203
 cargo run --release --locked --bin paper-template -- --predictor symmetric --seed 20261203
 cargo run --release --locked --bin paper-template -- --predictor routed --seed 20261203
 python3 scripts/paper_template_budget.py --include-paper-bound

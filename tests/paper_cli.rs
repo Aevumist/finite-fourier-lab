@@ -1,12 +1,15 @@
 use std::process::Command;
 
 #[test]
-fn template_reports_verify_both_predictors_and_reject_saving() {
-    for (selection, routed) in [
-        (None, false),
-        (Some("routed"), true),
-        (Some("symmetric"), false),
+fn template_reports_verify_all_predictors_and_reject_saving() {
+    for (selection, expected_strategy) in [
+        (None, "partial"),
+        (Some("routed"), "routed"),
+        (Some("symmetric"), "symmetric"),
+        (Some("partial"), "partial"),
     ] {
+        let routed = expected_strategy == "routed";
+        let partial = expected_strategy == "partial";
         let mut command = Command::new(env!("CARGO_BIN_EXE_paper-template"));
         command.args(["--seed", "19"]);
         if let Some(name) = selection {
@@ -22,7 +25,7 @@ fn template_reports_verify_both_predictors_and_reject_saving() {
         let report: serde_json::Value = serde_json::from_slice(&result.stdout).unwrap();
         assert_eq!(
             report["schema"],
-            "finite-fourier-lab/five-query-template-v2"
+            "finite-fourier-lab/five-query-template-v3"
         );
         assert_eq!(report["verification"]["exact_all_entries"], true);
         assert_eq!(report["parameters"]["independent_rows"], 64);
@@ -30,18 +33,28 @@ fn template_reports_verify_both_predictors_and_reject_saving() {
             report["counts"]["pencil_applications"],
             if routed { 3 } else { 0 }
         );
-        assert_eq!(
-            report["scope"]["predictor"],
-            if routed { "routed" } else { "symmetric" }
-        );
+        assert_eq!(report["scope"]["predictor"], expected_strategy);
         assert_eq!(report["scope"]["shared_rectangle_routing_executed"], routed);
         assert_eq!(
             report["scope"]["ordinary_commuting_kernel_control"],
             !routed
         );
+        assert_eq!(report["scope"]["common_partial_basis_executed"], partial);
         assert_eq!(report["counts"]["ordinary_copied_elements"], 460_800);
-        assert_eq!(report["counts"]["check_kernels"]["axis_calls"], 96);
-        assert_eq!(report["counts"]["lift"]["axis_calls"], 152);
+        assert_eq!(
+            report["counts"]["check_kernels"]["axis_calls"],
+            if partial { 32 } else { 96 }
+        );
+        assert_eq!(
+            report["counts"]["correction"]["axis_calls"],
+            if partial { 16 } else { 152 }
+        );
+        assert_eq!(report["counts"]["correction"]["workspace_elements"], 8_192);
+        assert_eq!(
+            report["counts"]["basis_changes"]["axis_calls"],
+            if partial { 512 } else { 0 }
+        );
+        assert!(report["counts"].get("lift").is_none());
         assert!(report["counts"].get("spectral_axis_calls").is_none());
         assert!(report["counts"].get("ordinary_row_copies").is_none());
         let axis_calls = report["budget"]["axis_calls"].as_u64().unwrap();
@@ -51,8 +64,15 @@ fn template_reports_verify_both_predictors_and_reject_saving() {
         let saved_axis_calls = report["budget"]["cached_endpoint_axis_calls_saved"]
             .as_u64()
             .unwrap();
-        assert_eq!(axis_calls, if routed { 2_936 } else { 1_528 });
-        assert_eq!(literal_axis_calls, if routed { 2_936 } else { 1_528 });
+        let expected_calls = if routed {
+            2_936
+        } else if partial {
+            816
+        } else {
+            1_528
+        };
+        assert_eq!(axis_calls, expected_calls);
+        assert_eq!(literal_axis_calls, expected_calls);
         assert_eq!(saved_axis_calls, 0);
         assert_eq!(saved_axis_calls, literal_axis_calls - axis_calls);
         assert_eq!(
@@ -61,7 +81,13 @@ fn template_reports_verify_both_predictors_and_reject_saving() {
         );
         assert_eq!(
             report["budget"]["field_operations_total"],
-            if routed { 44_083_440 } else { 18_196_480 }
+            if routed {
+                41_068_784
+            } else if partial {
+                9_132_032
+            } else {
+                15_181_824
+            }
         );
         assert_eq!(report["budget"]["strict_saving_before_padding"], false);
         assert_eq!(report["scope"]["full_saving_recursion_executed"], false);
