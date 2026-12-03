@@ -1,0 +1,7 @@
+/target/
+/results/*
+!/results/README.md
+*.log
+.env
+.env.*
+.DS_Store

@@ -1,0 +1,1156 @@
+{
+  "schema": "finite-fourier-lab/benchmark-v1",
+  "package_version": "0.1.0",
+  "benchmark_scope": "single-thread core NTT; serial synthetic batch; no HAL, GPU, or zkVM proof",
+  "field": "BabyBear",
+  "modulus": 2013265921,
+  "upstream_sdk_tag": "v3.1.0",
+  "risc0_zkp_version": "3.0.6",
+  "risc0_core_version": "3.0.2",
+  "os": "linux",
+  "architecture": "x86_64",
+  "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+  "debug_assertions": false,
+  "worker_threads": 1,
+  "timing": "ns per complete serial batch; 2 warmups; alternating warm order; input reset excluded for both; bit reversal and internal copies included; cold includes plan and workspace allocation; deallocation excluded",
+  "memory": "logical field-buffer payload, not process RSS; excludes allocator overhead, fixture copies and benchmark storage",
+  "config": {
+    "min_log": 4,
+    "max_log": 16,
+    "repeats": 11,
+    "batch": 4,
+    "seed": 20261203
+  },
+  "cases": [
+    {
+      "n": 16,
+      "batch": 4,
+      "exact_match": true,
+      "upstream_warm_batch": {
+        "samples_ns": [
+          461,
+          441,
+          421,
+          401,
+          400,
+          400,
+          391,
+          401,
+          391,
+          400,
+          401
+        ],
+        "median_ns": 401,
+        "p10_ns": 391,
+        "p90_ns": 441
+      },
+      "control_warm_batch": {
+        "samples_ns": [
+          5078,
+          5077,
+          5047,
+          5058,
+          5038,
+          5028,
+          5038,
+          5037,
+          5037,
+          5038,
+          5038
+        ],
+        "median_ns": 5038,
+        "p10_ns": 5037,
+        "p90_ns": 5077
+      },
+      "control_plan_setup": {
+        "samples_ns": [
+          721,
+          641,
+          641,
+          631,
+          641,
+          641,
+          641,
+          641,
+          631,
+          631,
+          631
+        ],
+        "median_ns": 641,
+        "p10_ns": 631,
+        "p90_ns": 641
+      },
+      "control_cold_batch": {
+        "samples_ns": [
+          5749,
+          5678,
+          5688,
+          5689,
+          5689,
+          5688,
+          5679,
+          5689,
+          5678,
+          5679,
+          5679
+        ],
+        "median_ns": 5688,
+        "p10_ns": 5678,
+        "p90_ns": 5689
+      },
+      "control_over_upstream_warm_ratio": 12.563591022443891,
+      "upstream_input_payload_bytes": 256,
+      "control_input_plan_workspace_payload_bytes": 640,
+      "control_plan_payload_bytes": 256,
+      "control_workspace_payload_bytes": 128,
+      "control_inner_ntt_calls_per_transform": 4,
+      "control_inner_ntt_length": 32,
+      "reference_radix2_butterflies_per_transform": 32,
+      "control_radix2_butterflies_per_transform": 320
+    },
+    {
+      "n": 32,
+      "batch": 4,
+      "exact_match": true,
+      "upstream_warm_batch": {
+        "samples_ns": [
+          1142,
+          1162,
+          1071,
+          1382,
+          58428,
+          1132,
+          1102,
+          1071,
+          1062,
+          1062,
+          1061
+        ],
+        "median_ns": 1102,
+        "p10_ns": 1062,
+        "p90_ns": 1382
+      },
+      "control_warm_batch": {
+        "samples_ns": [
+          11207,
+          11207,
+          32469,
+          13511,
+          11317,
+          11257,
+          11237,
+          11237,
+          11257,
+          11237,
+          11257
+        ],
+        "median_ns": 11257,
+        "p10_ns": 11207,
+        "p90_ns": 13511
+      },
+      "control_plan_setup": {
+        "samples_ns": [
+          1342,
+          1252,
+          1242,
+          1251,
+          1242,
+          1242,
+          1242,
+          1241,
+          1241,
+          1252,
+          1242
+        ],
+        "median_ns": 1242,
+        "p10_ns": 1241,
+        "p90_ns": 1252
+      },
+      "control_cold_batch": {
+        "samples_ns": [
+          12479,
+          12389,
+          12378,
+          12379,
+          12379,
+          12369,
+          12378,
+          12508,
+          12379,
+          12379,
+          12369
+        ],
+        "median_ns": 12379,
+        "p10_ns": 12369,
+        "p90_ns": 12479
+      },
+      "control_over_upstream_warm_ratio": 10.215063520871144,
+      "upstream_input_payload_bytes": 512,
+      "control_input_plan_workspace_payload_bytes": 1280,
+      "control_plan_payload_bytes": 512,
+      "control_workspace_payload_bytes": 256,
+      "control_inner_ntt_calls_per_transform": 4,
+      "control_inner_ntt_length": 64,
+      "reference_radix2_butterflies_per_transform": 80,
+      "control_radix2_butterflies_per_transform": 768
+    },
+    {
+      "n": 64,
+      "batch": 4,
+      "exact_match": true,
+      "upstream_warm_batch": {
+        "samples_ns": [
+          2644,
+          2654,
+          2644,
+          2634,
+          2634,
+          2644,
+          2634,
+          2634,
+          2634,
+          2654,
+          2664
+        ],
+        "median_ns": 2644,
+        "p10_ns": 2634,
+        "p90_ns": 2654
+      },
+      "control_warm_batch": {
+        "samples_ns": [
+          25478,
+          25489,
+          25488,
+          25489,
+          25478,
+          25479,
+          25478,
+          25489,
+          37817,
+          25519,
+          25518
+        ],
+        "median_ns": 25489,
+        "p10_ns": 25478,
+        "p90_ns": 25519
+      },
+      "control_plan_setup": {
+        "samples_ns": [
+          2664,
+          2614,
+          2614,
+          2613,
+          2604,
+          2613,
+          2614,
+          5688,
+          2724,
+          2624,
+          2614
+        ],
+        "median_ns": 2614,
+        "p10_ns": 2613,
+        "p90_ns": 2724
+      },
+      "control_cold_batch": {
+        "samples_ns": [
+          28202,
+          28053,
+          28022,
+          28012,
+          28012,
+          28012,
+          28032,
+          116316,
+          28263,
+          28213,
+          28213
+        ],
+        "median_ns": 28053,
+        "p10_ns": 28012,
+        "p90_ns": 28263
+      },
+      "control_over_upstream_warm_ratio": 9.640317700453858,
+      "upstream_input_payload_bytes": 1024,
+      "control_input_plan_workspace_payload_bytes": 2560,
+      "control_plan_payload_bytes": 1024,
+      "control_workspace_payload_bytes": 512,
+      "control_inner_ntt_calls_per_transform": 4,
+      "control_inner_ntt_length": 128,
+      "reference_radix2_butterflies_per_transform": 192,
+      "control_radix2_butterflies_per_transform": 1792
+    },
+    {
+      "n": 128,
+      "batch": 4,
+      "exact_match": true,
+      "upstream_warm_batch": {
+        "samples_ns": [
+          6450,
+          6419,
+          6420,
+          6390,
+          6389,
+          6390,
+          6400,
+          6400,
+          6390,
+          6409,
+          6410
+        ],
+        "median_ns": 6400,
+        "p10_ns": 6390,
+        "p90_ns": 6420
+      },
+      "control_warm_batch": {
+        "samples_ns": [
+          58278,
+          58258,
+          58238,
+          58248,
+          58228,
+          58248,
+          58237,
+          58238,
+          80030,
+          58969,
+          58198
+        ],
+        "median_ns": 58248,
+        "p10_ns": 58228,
+        "p90_ns": 58969
+      },
+      "control_plan_setup": {
+        "samples_ns": [
+          5739,
+          5608,
+          5568,
+          5569,
+          5569,
+          5579,
+          5569,
+          5568,
+          5568,
+          5568,
+          5578
+        ],
+        "median_ns": 5569,
+        "p10_ns": 5568,
+        "p90_ns": 5608
+      },
+      "control_cold_batch": {
+        "samples_ns": [
+          63926,
+          63777,
+          63766,
+          63756,
+          63756,
+          63756,
+          63756,
+          63756,
+          63766,
+          63756,
+          63767
+        ],
+        "median_ns": 63756,
+        "p10_ns": 63756,
+        "p90_ns": 63777
+      },
+      "control_over_upstream_warm_ratio": 9.10125,
+      "upstream_input_payload_bytes": 2048,
+      "control_input_plan_workspace_payload_bytes": 5120,
+      "control_plan_payload_bytes": 2048,
+      "control_workspace_payload_bytes": 1024,
+      "control_inner_ntt_calls_per_transform": 4,
+      "control_inner_ntt_length": 256,
+      "reference_radix2_butterflies_per_transform": 448,
+      "control_radix2_butterflies_per_transform": 4096
+    },
+    {
+      "n": 256,
+      "batch": 4,
+      "exact_match": true,
+      "upstream_warm_batch": {
+        "samples_ns": [
+          14913,
+          14942,
+          14903,
+          14922,
+          14892,
+          14882,
+          14892,
+          14903,
+          14872,
+          14942,
+          14903
+        ],
+        "median_ns": 14903,
+        "p10_ns": 14882,
+        "p90_ns": 14942
+      },
+      "control_warm_batch": {
+        "samples_ns": [
+          133301,
+          200082,
+          133511,
+          134203,
+          133481,
+          135545,
+          133241,
+          133231,
+          154593,
+          133352,
+          133271
+        ],
+        "median_ns": 133481,
+        "p10_ns": 133241,
+        "p90_ns": 154593
+      },
+      "control_plan_setup": {
+        "samples_ns": [
+          12699,
+          12238,
+          12229,
+          12218,
+          118889,
+          12259,
+          12359,
+          12248,
+          12298,
+          12229,
+          12229
+        ],
+        "median_ns": 12248,
+        "p10_ns": 12229,
+        "p90_ns": 12699
+      },
+      "control_cold_batch": {
+        "samples_ns": [
+          151008,
+          145709,
+          145750,
+          751413,
+          146100,
+          169746,
+          145750,
+          165380,
+          145639,
+          145639,
+          1795007
+        ],
+        "median_ns": 146100,
+        "p10_ns": 145639,
+        "p90_ns": 751413
+      },
+      "control_over_upstream_warm_ratio": 8.9566530228813,
+      "upstream_input_payload_bytes": 4096,
+      "control_input_plan_workspace_payload_bytes": 10240,
+      "control_plan_payload_bytes": 4096,
+      "control_workspace_payload_bytes": 2048,
+      "control_inner_ntt_calls_per_transform": 4,
+      "control_inner_ntt_length": 512,
+      "reference_radix2_butterflies_per_transform": 1024,
+      "control_radix2_butterflies_per_transform": 9216
+    },
+    {
+      "n": 512,
+      "batch": 4,
+      "exact_match": true,
+      "upstream_warm_batch": {
+        "samples_ns": [
+          34693,
+          34833,
+          34712,
+          34823,
+          34692,
+          34703,
+          34692,
+          34662,
+          34672,
+          54753,
+          34692
+        ],
+        "median_ns": 34693,
+        "p10_ns": 34672,
+        "p90_ns": 34833
+      },
+      "control_warm_batch": {
+        "samples_ns": [
+          439823,
+          313873,
+          319271,
+          393474,
+          323458,
+          430750,
+          347545,
+          321194,
+          303318,
+          353163,
+          360053
+        ],
+        "median_ns": 347545,
+        "p10_ns": 313873,
+        "p90_ns": 430750
+      },
+      "control_plan_setup": {
+        "samples_ns": [
+          33029,
+          26641,
+          26690,
+          26640,
+          26550,
+          26670,
+          26670,
+          26820,
+          26650,
+          26651,
+          26761
+        ],
+        "median_ns": 26670,
+        "p10_ns": 26640,
+        "p90_ns": 26820
+      },
+      "control_cold_batch": {
+        "samples_ns": [
+          328956,
+          347754,
+          327594,
+          374474,
+          347534,
+          327384,
+          342357,
+          327484,
+          327124,
+          341194,
+          409497
+        ],
+        "median_ns": 341194,
+        "p10_ns": 327384,
+        "p90_ns": 374474
+      },
+      "control_over_upstream_warm_ratio": 10.01772691897501,
+      "upstream_input_payload_bytes": 8192,
+      "control_input_plan_workspace_payload_bytes": 20480,
+      "control_plan_payload_bytes": 8192,
+      "control_workspace_payload_bytes": 4096,
+      "control_inner_ntt_calls_per_transform": 4,
+      "control_inner_ntt_length": 1024,
+      "reference_radix2_butterflies_per_transform": 2304,
+      "control_radix2_butterflies_per_transform": 20480
+    },
+    {
+      "n": 1024,
+      "batch": 4,
+      "exact_match": true,
+      "upstream_warm_batch": {
+        "samples_ns": [
+          90277,
+          79920,
+          78528,
+          90256,
+          163416,
+          79180,
+          78479,
+          78769,
+          78468,
+          78668,
+          128924
+        ],
+        "median_ns": 79180,
+        "p10_ns": 78479,
+        "p90_ns": 128924
+      },
+      "control_warm_batch": {
+        "samples_ns": [
+          1718572,
+          1025747,
+          1511138,
+          1199368,
+          1437829,
+          1125778,
+          867439,
+          698794,
+          702230,
+          997895,
+          768098
+        ],
+        "median_ns": 1025747,
+        "p10_ns": 702230,
+        "p90_ns": 1511138
+      },
+      "control_plan_setup": {
+        "samples_ns": [
+          74653,
+          58408,
+          80502,
+          58057,
+          57978,
+          57957,
+          57887,
+          72319,
+          58048,
+          59109,
+          59099
+        ],
+        "median_ns": 58408,
+        "p10_ns": 57957,
+        "p90_ns": 74653
+      },
+      "control_cold_batch": {
+        "samples_ns": [
+          919898,
+          809601,
+          730492,
+          949081,
+          784012,
+          778023,
+          1047159,
+          922541,
+          1565416,
+          3613108,
+          779876
+        ],
+        "median_ns": 919898,
+        "p10_ns": 778023,
+        "p90_ns": 1565416
+      },
+      "control_over_upstream_warm_ratio": 12.954622379388734,
+      "upstream_input_payload_bytes": 16384,
+      "control_input_plan_workspace_payload_bytes": 40960,
+      "control_plan_payload_bytes": 16384,
+      "control_workspace_payload_bytes": 8192,
+      "control_inner_ntt_calls_per_transform": 4,
+      "control_inner_ntt_length": 2048,
+      "reference_radix2_butterflies_per_transform": 5120,
+      "control_radix2_butterflies_per_transform": 45056
+    },
+    {
+      "n": 2048,
+      "batch": 4,
+      "exact_match": true,
+      "upstream_warm_batch": {
+        "samples_ns": [
+          208214,
+          176776,
+          191529,
+          176636,
+          176596,
+          176977,
+          176556,
+          287474,
+          176606,
+          177077,
+          189365
+        ],
+        "median_ns": 176977,
+        "p10_ns": 176596,
+        "p90_ns": 208214
+      },
+      "control_warm_batch": {
+        "samples_ns": [
+          1571049,
+          1626763,
+          1513673,
+          1508655,
+          1602437,
+          2527872,
+          1574314,
+          1769198,
+          2496635,
+          1517990,
+          2641534
+        ],
+        "median_ns": 1602437,
+        "p10_ns": 1513673,
+        "p90_ns": 2527872
+      },
+      "control_plan_setup": {
+        "samples_ns": [
+          148124,
+          124758,
+          144798,
+          127472,
+          124699,
+          124527,
+          138279,
+          125299,
+          124017,
+          125490,
+          125670
+        ],
+        "median_ns": 125490,
+        "p10_ns": 124527,
+        "p90_ns": 144798
+      },
+      "control_cold_batch": {
+        "samples_ns": [
+          1712653,
+          2059166,
+          1680294,
+          2482614,
+          1654945,
+          1694435,
+          3689714,
+          1650809,
+          3412236,
+          2841686,
+          1669728
+        ],
+        "median_ns": 1712653,
+        "p10_ns": 1654945,
+        "p90_ns": 3412236
+      },
+      "control_over_upstream_warm_ratio": 9.05449295671189,
+      "upstream_input_payload_bytes": 32768,
+      "control_input_plan_workspace_payload_bytes": 81920,
+      "control_plan_payload_bytes": 32768,
+      "control_workspace_payload_bytes": 16384,
+      "control_inner_ntt_calls_per_transform": 4,
+      "control_inner_ntt_length": 4096,
+      "reference_radix2_butterflies_per_transform": 11264,
+      "control_radix2_butterflies_per_transform": 98304
+    },
+    {
+      "n": 4096,
+      "batch": 4,
+      "exact_match": true,
+      "upstream_warm_batch": {
+        "samples_ns": [
+          415106,
+          411891,
+          411360,
+          389898,
+          400494,
+          409928,
+          389067,
+          389398,
+          400904,
+          412332,
+          401776
+        ],
+        "median_ns": 401776,
+        "p10_ns": 389398,
+        "p90_ns": 412332
+      },
+      "control_warm_batch": {
+        "samples_ns": [
+          5355196,
+          5361687,
+          5401917,
+          3377834,
+          3308710,
+          3343373,
+          3321529,
+          3303061,
+          3308409,
+          3701863,
+          3290953
+        ],
+        "median_ns": 3343373,
+        "p10_ns": 3303061,
+        "p90_ns": 5361687
+      },
+      "control_plan_setup": {
+        "samples_ns": [
+          341134,
+          293152,
+          282436,
+          268756,
+          267504,
+          286783,
+          305100,
+          291149,
+          268455,
+          287974,
+          268555
+        ],
+        "median_ns": 286783,
+        "p10_ns": 268455,
+        "p90_ns": 305100
+      },
+      "control_cold_batch": {
+        "samples_ns": [
+          3590536,
+          3571406,
+          3585848,
+          3720290,
+          3638588,
+          3910117,
+          3653981,
+          3582763,
+          3884278,
+          3574611,
+          3719760
+        ],
+        "median_ns": 3638588,
+        "p10_ns": 3574611,
+        "p90_ns": 3884278
+      },
+      "control_over_upstream_warm_ratio": 8.321485106128788,
+      "upstream_input_payload_bytes": 65536,
+      "control_input_plan_workspace_payload_bytes": 163840,
+      "control_plan_payload_bytes": 65536,
+      "control_workspace_payload_bytes": 32768,
+      "control_inner_ntt_calls_per_transform": 4,
+      "control_inner_ntt_length": 8192,
+      "reference_radix2_butterflies_per_transform": 24576,
+      "control_radix2_butterflies_per_transform": 212992
+    },
+    {
+      "n": 8192,
+      "batch": 4,
+      "exact_match": true,
+      "upstream_warm_batch": {
+        "samples_ns": [
+          868480,
+          870954,
+          889151,
+          872375,
+          868109,
+          871634,
+          983974,
+          936863,
+          1692062,
+          874488,
+          867979
+        ],
+        "median_ns": 872375,
+        "p10_ns": 868109,
+        "p90_ns": 983974
+      },
+      "control_warm_batch": {
+        "samples_ns": [
+          7248701,
+          7502195,
+          7254611,
+          7248892,
+          7393230,
+          7373360,
+          7281071,
+          7865803,
+          9024230,
+          7538509,
+          7287069
+        ],
+        "median_ns": 7373360,
+        "p10_ns": 7248892,
+        "p90_ns": 7865803
+      },
+      "control_plan_setup": {
+        "samples_ns": [
+          781639,
+          593856,
+          596670,
+          592453,
+          584201,
+          621237,
+          594196,
+          580445,
+          580074,
+          582679,
+          596981
+        ],
+        "median_ns": 593856,
+        "p10_ns": 580445,
+        "p90_ns": 621237
+      },
+      "control_cold_batch": {
+        "samples_ns": [
+          8312767,
+          8438446,
+          8047757,
+          8212365,
+          7994025,
+          8102450,
+          7904240,
+          8139735,
+          8367610,
+          7920515,
+          7870510
+        ],
+        "median_ns": 8102450,
+        "p10_ns": 7904240,
+        "p90_ns": 8367610
+      },
+      "control_over_upstream_warm_ratio": 8.452053302765439,
+      "upstream_input_payload_bytes": 131072,
+      "control_input_plan_workspace_payload_bytes": 327680,
+      "control_plan_payload_bytes": 131072,
+      "control_workspace_payload_bytes": 65536,
+      "control_inner_ntt_calls_per_transform": 4,
+      "control_inner_ntt_length": 16384,
+      "reference_radix2_butterflies_per_transform": 53248,
+      "control_radix2_butterflies_per_transform": 458752
+    },
+    {
+      "n": 16384,
+      "batch": 4,
+      "exact_match": true,
+      "upstream_warm_batch": {
+        "samples_ns": [
+          1913626,
+          1938413,
+          1911603,
+          2033857,
+          1910791,
+          2182361,
+          1958023,
+          2098836,
+          2277715,
+          2273890,
+          2103252
+        ],
+        "median_ns": 2033857,
+        "p10_ns": 1911603,
+        "p90_ns": 2273890
+      },
+      "control_warm_batch": {
+        "samples_ns": [
+          16149616,
+          15973229,
+          16354786,
+          16149886,
+          16229687,
+          16054992,
+          17209003,
+          17627845,
+          17535926,
+          17122013,
+          17638601
+        ],
+        "median_ns": 16354786,
+        "p10_ns": 16054992,
+        "p90_ns": 17627845
+      },
+      "control_plan_setup": {
+        "samples_ns": [
+          1956561,
+          1340181,
+          1412360,
+          1532821,
+          1547013,
+          1485129,
+          1320131,
+          1615246,
+          1303616,
+          1371318,
+          1326520
+        ],
+        "median_ns": 1412360,
+        "p10_ns": 1320131,
+        "p90_ns": 1615246
+      },
+      "control_cold_batch": {
+        "samples_ns": [
+          19562312,
+          18853884,
+          18109051,
+          17658221,
+          17366731,
+          17917192,
+          22564299,
+          18018263,
+          17915760,
+          19715153,
+          18431898
+        ],
+        "median_ns": 18109051,
+        "p10_ns": 17658221,
+        "p90_ns": 19715153
+      },
+      "control_over_upstream_warm_ratio": 8.041266421385574,
+      "upstream_input_payload_bytes": 262144,
+      "control_input_plan_workspace_payload_bytes": 655360,
+      "control_plan_payload_bytes": 262144,
+      "control_workspace_payload_bytes": 131072,
+      "control_inner_ntt_calls_per_transform": 4,
+      "control_inner_ntt_length": 32768,
+      "reference_radix2_butterflies_per_transform": 114688,
+      "control_radix2_butterflies_per_transform": 983040
+    },
+    {
+      "n": 32768,
+      "batch": 4,
+      "exact_match": true,
+      "upstream_warm_batch": {
+        "samples_ns": [
+          4347237,
+          5836081,
+          4157499,
+          5117737,
+          4657173,
+          4309350,
+          4211041,
+          4622371,
+          4786128,
+          5087052,
+          6658331
+        ],
+        "median_ns": 4657173,
+        "p10_ns": 4211041,
+        "p90_ns": 5836081
+      },
+      "control_warm_batch": {
+        "samples_ns": [
+          42910524,
+          37364259,
+          40952100,
+          39266218,
+          35770717,
+          36531394,
+          35814162,
+          36457702,
+          35772790,
+          39528904,
+          42879418
+        ],
+        "median_ns": 37364259,
+        "p10_ns": 35772790,
+        "p90_ns": 42879418
+      },
+      "control_plan_setup": {
+        "samples_ns": [
+          4054695,
+          5806778,
+          3002098,
+          2775346,
+          3110280,
+          2778311,
+          3103460,
+          3020164,
+          3272325,
+          5624383,
+          2782616
+        ],
+        "median_ns": 3103460,
+        "p10_ns": 2778311,
+        "p90_ns": 5624383
+      },
+      "control_cold_batch": {
+        "samples_ns": [
+          63662816,
+          44750568,
+          40826741,
+          39284766,
+          42710132,
+          40577255,
+          45328260,
+          43993127,
+          51239094,
+          42882051,
+          45409923
+        ],
+        "median_ns": 43993127,
+        "p10_ns": 40577255,
+        "p90_ns": 51239094
+      },
+      "control_over_upstream_warm_ratio": 8.022948471100387,
+      "upstream_input_payload_bytes": 524288,
+      "control_input_plan_workspace_payload_bytes": 1310720,
+      "control_plan_payload_bytes": 524288,
+      "control_workspace_payload_bytes": 262144,
+      "control_inner_ntt_calls_per_transform": 4,
+      "control_inner_ntt_length": 65536,
+      "reference_radix2_butterflies_per_transform": 245760,
+      "control_radix2_butterflies_per_transform": 2097152
+    },
+    {
+      "n": 65536,
+      "batch": 4,
+      "exact_match": true,
+      "upstream_warm_batch": {
+        "samples_ns": [
+          9542862,
+          9297031,
+          9273947,
+          8961125,
+          9431334,
+          9485435,
+          9606699,
+          11431389,
+          9609943,
+          10363310,
+          9739137
+        ],
+        "median_ns": 9542862,
+        "p10_ns": 9273947,
+        "p90_ns": 10363310
+      },
+      "control_warm_batch": {
+        "samples_ns": [
+          83010210,
+          84994722,
+          75042803,
+          78214827,
+          78313535,
+          75296205,
+          74814028,
+          93503204,
+          88959010,
+          83826590,
+          81007655
+        ],
+        "median_ns": 81007655,
+        "p10_ns": 75042803,
+        "p90_ns": 88959010
+      },
+      "control_plan_setup": {
+        "samples_ns": [
+          6994578,
+          6677165,
+          15160063,
+          6974839,
+          6874848,
+          9538155,
+          6573744,
+          7858451,
+          6748537,
+          6064324,
+          6718963
+        ],
+        "median_ns": 6874848,
+        "p10_ns": 6573744,
+        "p90_ns": 9538155
+      },
+      "control_cold_batch": {
+        "samples_ns": [
+          85261955,
+          97621731,
+          91401745,
+          90421156,
+          88677596,
+          101788339,
+          95310915,
+          86371959,
+          100397993,
+          84463078,
+          89368805
+        ],
+        "median_ns": 90421156,
+        "p10_ns": 85261955,
+        "p90_ns": 100397993
+      },
+      "control_over_upstream_warm_ratio": 8.488821802096687,
+      "upstream_input_payload_bytes": 1048576,
+      "control_input_plan_workspace_payload_bytes": 2621440,
+      "control_plan_payload_bytes": 1048576,
+      "control_workspace_payload_bytes": 524288,
+      "control_inner_ntt_calls_per_transform": 4,
+      "control_inner_ntt_length": 131072,
+      "reference_radix2_butterflies_per_transform": 524288,
+      "control_radix2_butterflies_per_transform": 4456448
+    }
+  ],
+  "provenance": {
+    "build_profile": "release (thin LTO, one codegen unit)",
+    "environment_scope": "shared Linux x86_64 smoke run; CPU model, clocks and load not collected",
+    "source_files_sha256": {
+      "Cargo.toml": "e22d15ca0e7b19f76290b90492c292f086b17ab6023d2131fec401b7c5bdb7f1",
+      "Cargo.lock": "bf0f1f64db5d9bf1fa41b020d5f0ca4b24f33bd4a6a44b02e6046732ba8791f9",
+      "src/lib.rs": "902367b3016ab01dd64cd59f4da159ee14cb9a5487500b1b3ecb3a806cf498fc",
+      "src/main.rs": "3d20af979271c967fa4a254ea946868f5c9f7c74666eb198ed6ff8f0bd9dc2be",
+      "tests/correctness.rs": "86b159b8961f6775df592f8b8add262b76944741892136cf20da1f6332fecb3c",
+      "tests/cli.rs": "ac4b5f38f21ce879c275a083fa01fab1c9bd5b79e31419968afe157a57aa2b48"
+    }
+  }
+}
