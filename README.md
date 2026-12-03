@@ -9,12 +9,17 @@ Both experiments use the same pinned BabyBear arithmetic and exact comparisons.
 
 This is an independent project, unaffiliated with OpenAI, RISC Zero, or Succinct.
 
-**Confirmed pipeline result:** the [native-order polynomial pipeline](results/pipeline.md)
-is 4.95x–5.63x faster than the pinned upstream arithmetic in three serial
-confirmation processes. Native beats fused radix-4 at every measured size.
-The [real synthetic STARK integration](integration/README.md) now compares
-Native, Fused and coset-only HALs; complete-proof performance confirmation is
-pending. See [the current checkpoint](CHECKPOINT.md).
+**Confirmed complete-proof result:** the [synthetic STARK series](results/stark.md)
+finds 1.50x–1.77x median warm speedups and 1.47x–1.75x fresh-HAL speedups across
+six Native workload/thread configurations. All 600 timed proofs verify and match
+the upstream seal exactly; proof size is unchanged. This measures a complete
+synthetic core STARK, not zkVM execution or an application proof.
+
+The [native-order polynomial pipeline](results/pipeline.md) separately measures
+4.95x–5.63x speedups across three sizes and three serial processes. Native beats
+fused radix-4 throughout that pipeline series. The [STARK integration](integration/README.md)
+retains Native, Fused and coset-only schedules for comparison. See
+[the current checkpoint](CHECKPOINT.md) for validation and remaining work.
 
 The [reusable-plan comparison](results/planned.md) found a **3.27x–3.44x warm
 forward speedup** at length 1,048,576 across three serial Linux x86_64 runs.
@@ -125,17 +130,18 @@ control does not establish a performance bound for other constructions from the 
 
 ## Research direction
 
-1. Confirm complete synthetic STARK performance across fixed CPU thread counts,
-   including fresh-HAL setup and coset-only/fused controls.
-2. Locate remaining proof costs before choosing further optimizations. A
-   core-operator speedup does not directly give the same whole-prover speedup.
+1. Attribute remaining complete-proof costs before changing another phase.
+   Existing uninstrumented confirmation results are preserved as the reference.
+2. Test the selected HAL in actual zkVM and application workloads. A synthetic
+   circuit's measured speedup does not directly establish an application result.
 3. Screen additional paper-derived components using exact operation and memory
    costs, including the finite template's saving inequality.
 
 KoalaBear/SP1, GPU kernels, actual zkVM integration and the new saving recursion
 remain future work. The experimental CPU HAL wrapper and synthetic core STARK
-are implemented; complete-proof performance confirmation remains pending. No
-proof-size reduction follows from replacing an NTT with an equivalent kernel.
+have passed complete-proof performance confirmation on the measured synthetic
+circuit. No proof-size reduction follows from replacing an NTT with an equivalent
+kernel.
 
 ## Public data only
 

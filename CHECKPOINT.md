@@ -1,51 +1,58 @@
-# Experiment status: pipeline confirmed, complete STARK measurement ready
+# Experiment status: pipeline and complete synthetic STARK confirmed
 
-The final v2 five-variant polynomial comparison has completed three independent
-release processes. Native is the selected default. Complete synthetic STARK
-performance confirmation is the next measurement; no whole-proof speedup is
-claimed by this checkpoint.
+The candidate comparison and complete synthetic STARK confirmation stage are
+complete. Native remains the default. Source, raw measurements and reports are
+public; the earlier standalone PlannedNtt and paper-control results are preserved.
 
-## Confirmed pipeline evidence
+## Confirmed evidence
 
-- [Native pipeline report](results/pipeline.md) and
-  [complete raw series](results/pipeline-linux-x86_64.json).
-- Input logs 10, 14 and 18, expansion four, batch four, eleven samples per process.
-- Median upstream/Native speedups: 5.071x, 5.531x and 4.986x.
-- Native is faster than Fused in every size/process pair, with median elapsed-time
-  reductions of 14.71%, 12.95% and 15.05%.
-- All timed coefficients, codewords and natural transforms match exactly. Setup,
-  cold Native execution, retained payload, source hashes and binary hash are
-  recorded. These are serial arithmetic measurements, not whole-proof results.
-- The earlier [PlannedNtt result](results/planned.md) remains separately valid;
-  its published samples and implementation have been preserved.
+| Scope | Result | Evidence |
+| --- | --- | --- |
+| Serial polynomial pipeline | Native median speedups 5.071x, 5.531x and 4.986x at input logs 10/14/18; faster than Fused in every size/process pair | [Report](results/pipeline.md), [raw series](results/pipeline-linux-x86_64.json) |
+| Complete synthetic STARK, Native | Six configuration medians: 1.502x–1.775x warm, 1.469x–1.746x fresh-HAL speedup | [Report](results/stark.md), [raw series](results/synthetic-stark-linux-x86_64.json) |
+| Complete-proof controls | Fused also gives substantial gains; coset-only gives about 1.2%–1.3% median warm speedup, with variable four-thread observations | [Ablations](results/stark.md#ablations-what-supplies-the-proof-improvement) |
+| Proof bytes | Unchanged: 113,380 bytes at 8,192 rows; 145,764 bytes at 65,536 rows | [Size, verification and memory](results/stark.md#proof-size-verification-and-memory) |
 
-## Complete STARK implementation
+The proof series contains 30 independent serial processes, 600 timed proofs and
+60 warmup proofs. Every generated proof verifies. All 600 timed proofs and 30
+candidate warmup proofs equal their corresponding verified baseline warmup seal.
+Both series retain all raw samples and exact source/build fingerprints.
 
-The [integration package](integration/README.md) uses the real pinned prover and
-verifier, including Merkle commitments and DEEP/FRI. The selectable candidate HAL
-uses Native by default, Fused for comparison, or cached coset powers alone.
-Coset-only delegates both NTT operations entirely to unmodified CpuHal.
+## Selected implementation and validation
 
-Every measured seal must verify and exactly equal the baseline seal. Tests cover
-all three candidates, including wrong public operand commitment, wrong length,
-altered seal and invalid-product rejection. Schema `synthetic-stark-v2` records
-the selected schedule and explicit statistical conventions. Timers and baseline
-workloads are common to every candidate.
+The [integration package](integration/README.md) uses the actual pinned prover
+and verifier, including Merkle commitments and DEEP/FRI. The candidate HAL is
+selectable as Native, Fused or coset-only. Native/Fused preserve upstream native
+ordering and row-parallel expansion/evaluation boundaries. Coset-only delegates
+both NTT operations entirely to unmodified CpuHal.
 
-Validation: root 39 tests and integration 4 tests passed; both packages passed
-formatting and strict Clippy. Integration release builds successfully with the
-ordinary host toolchain. No new dependency or unsafe block was introduced.
+Native is selected from its clear pipeline result and confirmed complete-proof
+improvement over upstream. The proof ablations do not establish a robust 5%
+Native-over-Fused advantage across configurations; Fused remains a useful control.
 
-## Pending measurements
+Root 39 tests and integration 4 tests passed; both packages passed formatting
+and strict Clippy. Integration tests cover all candidates with exact valid seals,
+wrong root/length, corrupt seals and invalid-product rejection. No dependency or
+unsafe block was added in this continuation. Independent reviews found no
+correctness blocker, source mismatch or numerical-summary discrepancy.
 
-1. Measure complete warm and fresh-HAL proofs at logs 13 and 16 in fixed 1/2/4
-   thread pools, retaining raw samples from three independent serial processes.
-2. Compare Fused and coset-only controls in the same complete-proof workload.
-3. Publish exact source/build fingerprints, proof bytes, verification times and
-   retained-cache costs. Choose any further optimization from the remaining costs.
+The pipeline measured source commit is
+`5d7699d8820bad0942ef951d2a16d551e4f85223abd0f2d38dfd6ee083661167`.
+The complete STARK measured source commit is
+`bd3774a85885c41b42b9276939fc8484dd19fc2d9e60a9ffbfab7759a0225870`.
+Later reporting commits do not change the measured executable source.
 
-The circuit proves a committed multiplication trace for fixed public operands.
-It is not a zkVM receipt, Groth16 proof, production deployment or witness-masking
-result. SP1, GPU and actual zkVM integration remain open. The paper-derived
-[small-template experiment](docs/small-templates.md) remains a separate bounded
-negative result; the new paper's saving recursion is not implemented.
+## Remaining research
+
+1. Profile the complete proof by phase before selecting further changes. Exact
+   remaining shares of NTTs, hashing, constraints, FRI and allocation are unknown.
+2. Evaluate actual zkVM/application workloads and other hosts, particularly ARM.
+   Their speedups and memory behavior have not been measured here.
+3. Treat SP1, GPU and the paper's full saving recursion as separate work. The
+   [small-template experiment](docs/small-templates.md) remains a bounded negative
+   result for those schedules, not a general impossibility result.
+
+This circuit proves a committed multiplication trace for fixed public operands.
+It does not establish zkVM, Groth16, production-security or witness-masking
+results. Retained-cache bytes are field-buffer payload, not process RSS. No
+proof-size reduction or hardware-independent speed guarantee is claimed.

@@ -114,7 +114,8 @@ poisoning were excluded completely from this confirmation series.
 ## Next measurement boundary
 
 The complete proof also spends time on hashes, commitments, constraints and FRI.
-Its columns and transform-size mix differ from this batch. Use the
-[synthetic STARK package](../integration/README.md) to measure that workload;
-do not apply this approximately fivefold pipeline speedup to a zkVM or an
-application proof without measuring it.
+Its columns and transform-size mix differ from this batch. The separate
+[complete synthetic STARK series](stark.md) measures 1.502x–1.775x median warm
+speedups for the Native HAL. Use the [integration package](../integration/README.md)
+to reproduce that workload. Neither result establishes a zkVM or application
+proof speedup without measuring the corresponding workload.

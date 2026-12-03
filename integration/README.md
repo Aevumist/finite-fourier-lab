@@ -84,6 +84,16 @@ OS/architecture, validated compiler identity, timings and logical sizes. They
 contain no hostnames, working paths, environment dumps, credentials or private
 inputs.
 
+## Confirmed performance series
+
+The [complete synthetic STARK report](../results/stark.md) records three serial
+confirmation processes per workload/schedule, with five samples per warm/cold
+backend group. Native was measured at logs 13/16 with 1/2/4 threads; Fused and
+coset-only controls at log 16 with 1/4 threads. Native's six configuration medians
+show 1.502x–1.775x warm speedups and 1.469x–1.746x fresh-HAL speedups. All 600 timed
+proofs verify and match exactly. See the report for ranges, timing boundaries,
+source fingerprints, proof sizes and attribution limits.
+
 ## Dependencies and provenance
 
 This package enables `prove` on the existing pinned `risc0-zkp = 3.0.6` and pins
