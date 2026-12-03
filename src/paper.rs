@@ -1,19 +1,18 @@
-//! An executable, fully routed five-query instance of the paper's Hermite repair.
+//! Two executable five-query predictors with field-specific repair.
 //!
-//! This bounded reference implements one Walsh template, including the shared
-//! endpoints. It does not satisfy the finite saving inequality. It is neither a
+//! The routed comparator includes shared endpoints; the default symmetric
+//! recurrence uses ordinary commuting kernels. Neither satisfies the finite
+//! saving inequality. This is neither a
 //! cyclic NTT nor an implementation of the paper's full saving recursion.
 //! Source: openai/math, revision 3344da59991ed94f9ba711217b29c1d760badfa6,
 //! November 24, 2026 finite Fourier manuscript, repair.tex and kernel.tex.
 
-use crate::paper_routing::{walsh_stage, LABELS};
 pub use crate::paper_routing::{RoutedPencil, RoutingCounters, RoutingError};
+use crate::paper_routing::{FIVE_QUERY_COUNT as M, FIVE_QUERY_ROWS as ROWS, LABELS};
 use crate::{FieldElem, Fp};
 use serde::Serialize;
 use std::{error::Error, fmt, mem::size_of};
 
-const M: usize = 5;
-const ROWS: usize = 16;
 const AXES: usize = 2 * (M + 1);
 const INPUT_LIMIT: usize = 1 << 20;
 
@@ -51,7 +50,7 @@ impl From<RoutingError> for PaperError {
     }
 }
 
-/// Executed field arithmetic outside routed pencils. Array movement is separate.
+/// Executed field arithmetic outside kernel routines. Array movement is separate.
 #[derive(Clone, Debug, Default, Serialize)]
 pub struct Arithmetic {
     pub additions_or_subtractions: u64,
@@ -67,15 +66,15 @@ impl Arithmetic {
 
 #[derive(Clone, Debug, Default, Serialize)]
 pub struct TemplateReport {
+    pub predictor_strategy: PredictionStrategy,
     pub pencil_applications: u64,
     pub routing: RoutingCounters,
+    pub symmetric_predictor: RoutingCounters,
+    pub check_kernels: RoutingCounters,
+    pub lift: RoutingCounters,
     pub predictor_arithmetic: Arithmetic,
     pub repair_arithmetic: Arithmetic,
-    pub spectral_arithmetic: Arithmetic,
     pub monomial_arithmetic: Arithmetic,
-    pub spectral_conversions: u64,
-    pub spectral_axis_calls: u64,
-    pub spectral_axis_fibers: u64,
     pub direct_axis_calls: u64,
     pub direct_field_additions: u64,
     pub workspace_field_entries: usize,
@@ -87,14 +86,19 @@ pub struct TemplateReport {
 
 impl TemplateReport {
     pub fn axis_calls_total(&self) -> u64 {
-        self.routing.axis_calls + self.spectral_axis_calls
+        self.routing.axis_calls
+            + self.symmetric_predictor.axis_calls
+            + self.check_kernels.axis_calls
+            + self.lift.axis_calls
     }
 
     pub fn field_operations_total(&self) -> u64 {
         self.routing.field_operations()
+            + self.symmetric_predictor.field_operations()
+            + self.check_kernels.field_operations()
+            + self.lift.field_operations()
             + self.predictor_arithmetic.operations()
             + self.repair_arithmetic.operations()
-            + self.spectral_arithmetic.operations()
             + self.monomial_arithmetic.operations()
     }
 
@@ -104,23 +108,40 @@ impl TemplateReport {
     }
 }
 
+/// Two exact evaluations of the same five-query predictor.
+/// The symmetric recurrence is an ordinary commuting-kernel control, not
+/// execution of the paper's shared-rectangle mechanism.
+#[derive(Clone, Copy, Debug, Default, Eq, PartialEq, Serialize)]
+#[serde(rename_all = "snake_case")]
+pub enum PredictionStrategy {
+    Routed,
+    #[default]
+    Symmetric,
+}
+
 /// Four routing labels, sixteen independent shift representatives per label.
 ///
 /// The fixed input cap admits f=1 (64 rows of length 4096). Validation precedes
 /// allocation and output mutation. The loop structure is width-parametric, but
 /// a larger instance requires a separate, explicit resource-budget decision.
 pub struct FiveQueryTemplate {
+    strategy: PredictionStrategy,
     pencil: RoutedPencil,
     coefficients: Vec<Fp>,
-    predictor_scales: [Fp; ROWS],
-    inv_two: Fp,
-    inv_n: Fp,
-    table_scale: Fp,
+    predictor_scales: Vec<Fp>,
+    inverse_sixteen: Fp,
     walsh_scales: [Fp; 2],
 }
 
 impl FiveQueryTemplate {
     pub fn new(child_width: usize) -> Result<Self, PaperError> {
+        Self::with_predictor(child_width, PredictionStrategy::default())
+    }
+
+    pub fn with_predictor(
+        child_width: usize,
+        strategy: PredictionStrategy,
+    ) -> Result<Self, PaperError> {
         let bits = AXES.checked_mul(child_width);
         let n = bits
             .and_then(|b| u32::try_from(b).ok())
@@ -130,31 +151,37 @@ impl FiveQueryTemplate {
             return Err(PaperError::InputBudget { child_width });
         }
         let pencil = RoutedPencil::new(M, child_width, ROWS)?;
-        let inv_two = Fp::from_u64(2).inv();
-        let inv_six = Fp::from_u64(6).inv();
-        let mut coefficients = vec![Fp::ONE; M * ROWS];
-        for j in 0..M {
-            for beta in 0..ROWS {
-                if beta >> j & 1 != 0 {
-                    coefficients[j * ROWS + beta] = -Fp::ONE;
+        let (coefficients, predictor_scales) = match strategy {
+            PredictionStrategy::Routed => {
+                let inv_six = Fp::from_u64(6).inv();
+                let mut coefficients = vec![Fp::ONE; M * ROWS];
+                for j in 0..M {
+                    for beta in 0..ROWS {
+                        if beta >> j & 1 != 0 {
+                            coefficients[j * ROWS + beta] = -Fp::ONE;
+                        }
+                    }
                 }
+                let predictor_scales = (0..ROWS)
+                    .map(|beta| {
+                        if beta.count_ones().is_multiple_of(2) {
+                            inv_six
+                        } else {
+                            -inv_six
+                        }
+                    })
+                    .collect();
+                (coefficients, predictor_scales)
             }
-        }
-        let predictor_scales = std::array::from_fn(|beta| {
-            if beta.count_ones() % 2 == 0 {
-                inv_six
-            } else {
-                -inv_six
-            }
-        });
+            PredictionStrategy::Symmetric => (Vec::new(), Vec::new()),
+        };
         let walsh_scale = Fp::from_u64(1u64 << ((M + 1) * child_width));
         Ok(Self {
-            inv_n: Fp::from_u64(pencil.row_len() as u64).inv(),
+            strategy,
             pencil,
             coefficients,
             predictor_scales,
-            inv_two,
-            table_scale: Fp::from_u64(13) * inv_two,
+            inverse_sixteen: Fp::from_u64(16).inv(),
             walsh_scales: [walsh_scale, -walsh_scale],
         })
     }
@@ -169,14 +196,29 @@ impl FiveQueryTemplate {
         self.pencil.child_width()
     }
 
-    /// Six complete batches, two check rows per label, and routing workspace.
+    pub fn query_count(&self) -> usize {
+        self.pencil.m()
+    }
+
+    pub fn predictor_strategy(&self) -> PredictionStrategy {
+        self.strategy
+    }
+
+    /// One phased batch, two check rows per label, and shared predictor/lift space.
     /// No field-array allocation occurs in apply.
     pub fn workspace_len(&self) -> usize {
-        6 * self.input_len() + 2 * LABELS * self.row_len() + self.pencil.workspace_len()
+        let predictor_space = match self.strategy {
+            PredictionStrategy::Routed => 2 * self.input_len() + self.pencil.workspace_len(),
+            PredictionStrategy::Symmetric => self.pencil.symmetric_predictor_workspace_len(),
+        };
+        self.input_len()
+            + 2 * LABELS * self.row_len()
+            + predictor_space.max(self.pencil.lift_workspace_len())
     }
 
     pub fn plan_payload_bytes(&self) -> usize {
-        self.pencil.plan_payload_bytes() + (self.coefficients.len() + ROWS + 5) * size_of::<Fp>()
+        self.pencil.plan_payload_bytes()
+            + (self.coefficients.len() + self.predictor_scales.len() + 3) * size_of::<Fp>()
     }
 
     /// One-time field-constant preparation, separate from application counts.
@@ -184,12 +226,15 @@ impl FiveQueryTemplate {
     /// implementation's multiplication chain. Integer indexing is not included.
     pub fn setup_counts(&self) -> RoutingCounters {
         let mut counts = self.pencil.setup_counts();
-        counts.field_inversions += 3;
-        counts.field_multiplications += 1;
-        counts.field_negations += (0..M)
-            .map(|j| (0..ROWS).filter(|beta| beta >> j & 1 != 0).count() as u64)
-            .sum::<u64>()
-            + (ROWS / 2 + 1) as u64;
+        counts.field_inversions += 1;
+        counts.field_negations += 1;
+        if self.strategy == PredictionStrategy::Routed {
+            counts.field_inversions += 1;
+            counts.field_negations += (0..M)
+                .map(|j| (0..ROWS).filter(|beta| beta >> j & 1 != 0).count() as u64)
+                .sum::<u64>()
+                + (ROWS / 2) as u64;
+        }
         counts
     }
 
@@ -205,7 +250,7 @@ impl FiveQueryTemplate {
         ((index & mask) << half_bits) | (index >> half_bits)
     }
 
-    fn predictor(
+    fn routed_predictor(
         &self,
         input: &[Fp],
         output: &mut [Fp],
@@ -241,28 +286,11 @@ impl FiveQueryTemplate {
         Ok(())
     }
 
-    fn spectral(&self, row: &mut [Fp], inverse: bool, report: &mut TemplateReport) {
-        let mut stride = 1;
-        while stride < row.len() {
-            walsh_stage(row, stride);
-            report.spectral_arithmetic.additions_or_subtractions += row.len() as u64;
-            stride *= 2;
-        }
-        if inverse {
-            for value in row.iter_mut() {
-                *value *= self.inv_n;
-            }
-            report.spectral_arithmetic.constant_multiplications += row.len() as u64;
-        }
-        report.spectral_conversions += 1;
-        report.spectral_axis_calls += AXES as u64;
-        report.spectral_axis_fibers += (AXES * row.len() / (1 << self.child_width())) as u64;
-    }
-
     /// Apply the unnormalized Walsh transform independently to all 64 rows.
     /// The direct transform is used only by external verification, never here.
-    /// The check-row spectral conversions are part of the paper repair and are
-    /// charged as shorter-axis calls, including inverse normalization.
+    /// Ordinary product kernels on the eight check rows are charged separately.
+    /// The derived lift has one independent row per label, while all original
+    /// input rows remain independent.
     pub fn apply(
         &self,
         input: &[Fp],
@@ -285,13 +313,9 @@ impl FiveQueryTemplate {
         let batch = self.input_len();
         let n = self.row_len();
         let (phased, rest) = workspace.split_at_mut(batch);
-        let (first, rest) = rest.split_at_mut(batch);
-        let (power, rest) = rest.split_at_mut(batch);
-        let (lift, rest) = rest.split_at_mut(batch);
-        let (scratch_one, rest) = rest.split_at_mut(batch);
-        let (scratch_two, rest) = rest.split_at_mut(batch);
-        let (checks, routing_workspace) = rest.split_at_mut(2 * LABELS * n);
+        let (checks, shared_workspace) = rest.split_at_mut(2 * LABELS * n);
         let mut report = TemplateReport {
+            predictor_strategy: self.strategy,
             direct_axis_calls: (LABELS * ROWS * AXES) as u64,
             direct_field_additions: (batch * AXES * self.child_width()) as u64,
             workspace_field_entries: self.workspace_len(),
@@ -311,14 +335,27 @@ impl FiveQueryTemplate {
                 -src
             };
         }
-        self.predictor(
-            phased,
-            first,
-            scratch_one,
-            scratch_two,
-            routing_workspace,
-            &mut report,
-        )?;
+        match self.strategy {
+            PredictionStrategy::Routed => {
+                let (scratch_one, rest) = shared_workspace.split_at_mut(batch);
+                let (scratch_two, routing_workspace) = rest.split_at_mut(batch);
+                self.routed_predictor(
+                    phased,
+                    output,
+                    scratch_one,
+                    scratch_two,
+                    &mut routing_workspace[..self.pencil.workspace_len()],
+                    &mut report,
+                )?;
+            }
+            PredictionStrategy::Symmetric => {
+                report.symmetric_predictor = self.pencil.apply_five_query_predictor(
+                    phased,
+                    output,
+                    &mut shared_workspace[..self.pencil.symmetric_predictor_workspace_len()],
+                )?;
+            }
+        }
 
         // H_check=(1,...,1), so each label has two check rows.
         for label in 0..LABELS {
@@ -326,75 +363,50 @@ impl FiveQueryTemplate {
             let (hx, hp) = checks[check_offset..check_offset + 2 * n].split_at_mut(n);
             let begin = label * ROWS * n;
             hx.copy_from_slice(&phased[begin..begin + n]);
-            hp.copy_from_slice(&first[begin..begin + n]);
+            hp.copy_from_slice(&output[begin..begin + n]);
             report.ordinary_copied_elements += (2 * n) as u64;
             for r in 1..ROWS {
                 for i in 0..n {
                     hx[i] += phased[begin + r * n + i];
-                    hp[i] += first[begin + r * n + i];
+                    hp[i] += output[begin + r * n + i];
                 }
             }
             report.repair_arithmetic.additions_or_subtractions += (2 * (ROWS - 1) * n) as u64;
-            self.spectral(hx, false, &mut report);
-            self.spectral(hp, false, &mut report);
+            // At each frequency p=z except once, where p=-15z. Thus
+            // a=(hx-F hp)/16 is the exceptional input, and fa=F a.
+            // Compute F only on these two check rows. This replaces the
+            // forward-table-inverse spectral circuit with ordinary kernels.
+            let (fhx, fhp) = shared_workspace[..2 * n].split_at_mut(n);
+            fhx.copy_from_slice(hx);
+            fhp.copy_from_slice(hp);
+            report.ordinary_copied_elements += (2 * n) as u64;
+            self.pencil
+                .apply_product_kernel(fhx, &mut report.check_kernels);
+            self.pencil
+                .apply_product_kernel(fhp, &mut report.check_kernels);
             for i in 0..n {
-                let negative = self.parity(i) != 0;
-                let z_hp = if negative { -hp[i] } else { hp[i] };
-                let a = (z_hp - hx[i]) * self.table_scale;
+                let a = (hx[i] - fhp[i]) * self.inverse_sixteen;
+                let fa = (fhx[i] - hp[i]) * self.inverse_sixteen;
+                hx[i] = fa;
                 hp[i] = a;
-                hx[i] = if negative { -a } else { a };
-                report.repair_arithmetic.negations += if negative { 2 } else { 0 };
             }
-            report.repair_arithmetic.additions_or_subtractions += n as u64;
-            report.repair_arithmetic.constant_multiplications += n as u64;
-            self.spectral(hx, true, &mut report);
-            self.spectral(hp, true, &mut report);
+            report.repair_arithmetic.additions_or_subtractions += (2 * n) as u64;
+            report.repair_arithmetic.constant_multiplications += (2 * n) as u64;
         }
 
-        self.predictor(
-            first,
-            power,
-            scratch_one,
-            scratch_two,
-            routing_workspace,
-            &mut report,
-        )?;
-        self.predictor(
-            power,
-            output,
-            scratch_one,
-            scratch_two,
-            routing_workspace,
-            &mut report,
-        )?;
-        let three = Fp::from_u64(3);
-        for (dst, &px) in output.iter_mut().zip(first.iter()) {
-            *dst = (three * px - *dst) * self.inv_two;
-        }
-        report.repair_arithmetic.additions_or_subtractions += batch as u64;
-        report.repair_arithmetic.constant_multiplications += (2 * batch) as u64;
-
-        for label in 0..LABELS {
-            let a = &checks[(2 * label + 1) * n..(2 * label + 2) * n];
-            for r in 0..ROWS {
-                lift[(label * ROWS + r) * n..(label * ROWS + r + 1) * n].copy_from_slice(a);
-            }
-        }
-        report.ordinary_copied_elements += batch as u64;
-        self.predictor(
-            lift,
-            power,
-            scratch_one,
-            scratch_two,
-            routing_workspace,
-            &mut report,
+        // S^3=13S+6*sum_{|T|=3} sigma_T Q_T. The resulting fifteen
+        // singleton/triple arrays are shared by all sixteen derived rows.
+        report.lift = self.pencil.apply_five_query_lift(
+            checks,
+            phased,
+            &mut shared_workspace[..self.pencil.lift_workspace_len()],
         )?;
         for label in 0..LABELS {
             let fz = &checks[2 * label * n..(2 * label + 1) * n];
             for r in 0..ROWS {
                 let begin = (label * ROWS + r) * n;
                 for i in 0..n {
-                    output[begin + i] = output[begin + i] - power[begin + i] + fz[i];
+                    output[begin + i] = output[begin + i] - phased[begin + i] + fz[i];
                 }
             }
         }

@@ -1,184 +1,283 @@
-# An executable routed Fourier template
+# Five-query repair and predictor comparisons
 
-The five-query experiment now executes the paper's prediction, full Hermite
-repair, and shared endpoint routing on actual BabyBear arrays. It returns
-64 independent unnormalized 4,096-point Walsh transforms, with every output
-checked against an independent direct transform.
+Two complete one-level BabyBear Walsh implementations now evaluate the same
+five-query predictor and first-order repair. The paired-rectangle version uses
+2,936 shorter-axis calls. An elementary-symmetric recurrence evaluates the
+predictor more economically and uses **1,528 calls** for the complete template.
+Both return all 64 independent unnormalized 4,096-point transforms exactly.
 
-**The complete one-level instance is correct but does not save calls.** It uses
-18,624 shorter-axis calls, compared with 768 for direct tensor transforms of the
-same batch. The ratio is 24.25. These are exact operation counts, not elapsed
-time measurements. The full saving recursion and the cyclic-NTT convolution
-bridge remain unimplemented.
+**Neither implementation passes the saving gate.** Direct tensor transforms
+of the same batch need 768 calls. The recurrence's ratio is 191/96, about
+1.990 times direct, versus 24.25 for the historical 18,624-call Hermite baseline.
+These are exact operation counts, not elapsed-time measurements. The recurrence
+is an ordinary commuting-kernel control; it does not execute the rectangle
+routing program. Saving recursion and the cyclic-NTT bridge remain unfinished.
 
 ## Reproduce
 
 ```sh
 cargo test --locked
-cargo run --release --locked --bin paper-template -- --seed 20261203
+cargo run --release --locked --bin paper-template -- --predictor symmetric --seed 20261203
+cargo run --release --locked --bin paper-template -- --predictor routed --seed 20261203
 python3 scripts/paper_template_budget.py --include-paper-bound
 ```
 
-Both programs write JSON to stdout and use public formulas and synthetic data.
-The archived [executed report](../results/paper-template.json) and
-[budget report](../results/paper-template-budget.json) add content fingerprints
-of their source files. No host, account, working-directory, or environment
-metadata is collected. The Rust command is a correctness and cost experiment;
-it does not start a timer.
+The default predictor is `symmetric`. The programs use public formulas and
+synthetic data. The [recurrence report](../results/paper-template.json) and
+[paired-route report](../results/paper-template-routed.json) contain fingerprints
+of the same executable and source snapshot. Their scope flags distinguish
+the ordinary-kernel control from the shared-rectangle program. The [historical Hermite report](../results/paper-template-hermite.json)
+retains the prior execution and explicitly pins its original source commit.
+That baseline was not rerun for this change. The unchanged
+[parameter report](../results/paper-template-budget.json) describes its separately
+declared symbolic family. No host, account, path or environment metadata is
+collected. The template CLI does not start a timer.
 
 ## What was implemented
 
 The public source is the November 24, 2026 manuscript at revision
 `3344da59991ed94f9ba711217b29c1d760badfa6`. Its [repair construction][repair]
-and [shared routing construction][kernel] define the mechanisms used here.
+and [shared routing construction][kernel] supply the predictor and operator
+identities. The first-order repair, paired decomposition, shared monomial lift and
+symmetric recurrence below are exact specializations of this bounded instance. They do not
+implement the manuscript's literal general-ring Hermite schedule.
 
 | Parameter | Value | Meaning |
 | --- | ---: | --- |
 | m | 5 | Commuting queries |
-| R | 16 | Independent repair rows per label |
-| s | 1 | Exceptional repair row at each frequency |
+| R | 16 | Independent original rows per label |
+| s | 1 | Exceptional representative at each frequency |
 | L, q | 2, 2 | Four routing labels |
 | D | 2 | Rank of the binary routing Gram matrix |
-| A | 12 | Active axes: 2(m+D−1) |
-| W | 64 | Independent input arrays: Rq^L |
+| A | 12 | Active axes: 2(m+D-1) |
+| W | 64 | Independent original arrays: Rq^L |
 | f | 1 | Bits per shorter axis |
 
-The address axes are `X_0,...,X_5,Z_0,...,Z_5`; axis 5 in each half is
-auxiliary. Input buffers are label-major, then repair-row-major. Every input
-row holds independent synthetic values. No row is borrowed as zero workspace.
+Axes are `X_0,...,X_5,Z_0,...,Z_5`; pair 5 is auxiliary. Buffers are
+label-major, then representative-major. Every original row holds independent
+synthetic values. Only derived work arrays share data.
 
-### Five-query prediction and Hermite repair
+### First-order repair removes the unnecessary cubic correction
 
-Let the five commuting queries have multipliers `q_j` in `{1,-1}`. For a
-binary shift beta define
-
-```text
-S_beta = sum_j (-1)^beta_j Q_j
-P_beta = (-1)^|beta| (7 S_beta - S_beta^3) / 6
-```
-
-This is a BabyBear specialization of the paper's count predictor on the window
-`[1,4]`. It equals the target multiplier `z=product_j q_j` on 30 of the 32
-shifts, and equals `-15z` on the two remaining shifts. Complementary shifts
-produce the same predictor. The sixteen representatives therefore leave one
-exceptional row per spectral class.
-
-The field permits division by six, so one predictor uses three applications
-of the affine pencil S. This specialization avoids the universal matrix-root
-construction for this instance; it does not replace that construction over
-every permitted characteristic.
-
-The full-rate Hermite repair uses `H_check=(1,...,1)` and
+For signs `sigma_j=(-1)^beta_j`, define
 
 ```text
-g(y) = (3y-y^3)/2
-h_x = H_check X
-h_p = H_check(PX)
-a   = (13/2) (z h_p - h_x)       # in spectral coordinates
-table output = (a, z a)
-final output = g(P)X - PZ + FZ
+S_beta = sum_j sigma_j Q_j
+t_beta = product_j sigma_j
+P_beta = t_beta (7 S_beta - S_beta^3) / 6
 ```
 
-Here Z and FZ are the pointwise lifts of the two inverse-converted table rows.
-The coefficient `13z/2` is `(g(p)-z)/(p-z)^2` at the exceptional multiplier
-`p=-15z`. All forward and inverse check-row conversions, their normalization,
-row sums, four predictor applications and final corrections execute and are
-charged. The final lift currently uses the same full routed predictor as the
-other three applications.
+On the 32 query-sign patterns, the count predictor agrees with the target
+multiplier `z=product_j q_j` on 30 shifts and equals `-15z` on the other two.
+Complementary shifts agree. The sixteen representatives therefore have
+exactly one exceptional row at each frequency, with `p-z=-16z`.
 
-### Shared routing that actually executes
-
-For labels `v in {00,01,10,11}`, use `d_v=e_parity(v)`. Their Gram matrix is
+Sixteen is invertible in BabyBear, so this instance can repair P itself:
 
 ```text
-Gamma(v,w) = 1 - HammingDistance(v,w) mod 2.
+hx = sum_beta X_beta
+hp = sum_beta P_beta X_beta
+a  = (hx - F hp)/16
+fa = (F hx - hp)/16 = F a
+Y_beta = P_beta X_beta - P_beta a + fa
 ```
 
-Four charged rectangles fix one coordinate and bit value, with weight `1/2`.
-Eight ordered distance-one singleton rectangles have weight `-1/2`. Their
-weighted incidence matrices sum to the identity on labels. Thus all unwanted
-cross-label contributions cancel exactly.
+At each frequency, `(hx-z hp)/16` equals the exceptional input. On good rows
+`z-p=0`; on the exceptional row the correction is `16z` times that input.
+Thus every independent original row is recovered exactly. There is no need
+to compute `g(P)X=(3P-P^3)X/2`, which required two extra full-width predictors
+in the historical Hermite implementation.
 
-At a label of odd parity, the common-coordinate map swaps the distinguished
-and auxiliary axes in both halves. A charged rectangle sums the two mapped
-source rows, executes the common kernel with four width-f axis transforms,
-and distributes the result to its two destinations.
-
-A free rectangle has opposite-parity endpoints. Its ordinary-coordinate
-transfer factors as
+The operator F is a normalized involution, not an unnormalized Walsh call:
 
 ```text
-Q_aux * swap(query, auxiliary) * Q_aux.
+F = 2^(-6f) D R H D
+H = 2^(6f) D R F D
 ```
 
-The source endpoint Q_aux is computed once per input label and repair row,
-outside the query loop. All query contributions and both incident free
-rectangles are combined before the destination Q_aux. Source and destination
-transforms are therefore shared across both queries and rectangles.
+D is the bilinear sign map, R exchanges address halves, and H is unnormalized
+Walsh. The initial D and final `2^(6f) D R` remain in the complete transform.
+In the check rows F is applied as the product of six ordinary pair kernels,
+each with its own `2^(-f)` normalization. The eight check rows cost 96 axis
+calls. This replaces sixteen forward/inverse spectral conversions costing
+192 calls, without directly transforming any of the 64 original input rows.
 
-Production routing contains no full-row spectral oracle. Its only Fourier
-operations are the declared shorter-axis calls. Full spectral conversions in
-the repair are separately visible and charged. The direct full Walsh oracle
-is confined to tests and the CLI's external verification.
+### The derived lift shares fifteen monomials
 
-## Exact budget
+Write `Q_j=U K_j`, with U the auxiliary pair kernel. The kernels commute and
+square to identity. The five-query expansion gives
 
-| Component | Axis calls |
+```text
+S_beta^3 = 13 S_beta + 6 sum_{|T|=3} sigma_T Q_T
+P_beta a = -t_beta [sum_{|T|=1} sigma_T Q_T a
+                   + sum_{|T|=3} sigma_T Q_T a]
+```
+
+There are five singleton arrays and ten triple arrays. They are derived from
+one a per label and can be shared across all sixteen representative outputs.
+The already computed `fa=Fa` supplies the full five-element monomial.
+
+| Work per label | Axis calls |
 | --- | ---: |
-| Charged rectangles in one pencil: 4 × m × 2D × R | 1,280 |
-| Four cached source endpoints in one pencil | 128 |
-| Four shared destination endpoints in one pencil | 128 |
-| One pencil | 1,536 |
-| Four predictor applications, three pencils each | 18,432 |
-| Sixteen full check-row conversions, A calls each | 192 |
-| **Whole template** | **18,624** |
-| Direct Walsh transforms on W independent rows: AW | 768 |
+| Auxiliary row `b=Ua` | 2 |
+| Five singleton rows `K_j b` | 10 |
+| Pair cache `{0,1}` | 2 |
+| Triples `{0,1,2}`, `{0,1,3}`, `{0,1,4}` | 6 |
+| Quartets `K_0 fa` and `K_1 fa` | 4 |
+| Remaining seven triples from the quartets | 14 |
+| **One label** | **38** |
+| **Four labels** | **152** |
 
-Executing each free rectangle separately would require 21,696 total calls.
-The endpoint cache removes 3,072 calls, about 14.16% of that literal schedule,
-but the remaining count is still far above the direct transform.
+Each monomial contributes with the sign
+`(-1)^(1+popcount(beta)+popcount(beta & T))`. The first term initializes each
+output row; the other fourteen use additions or subtractions. Three temporary
+rows suffice. The internal API requires `fa=F(a)`; it does not treat a and fa
+as unrelated independent inputs. No optimality claim is made for this schedule.
 
-The observed finite ratio is
+### Two paired rectangles replace four half-weight rectangles
+
+Labels have directions `d_v=e_parity(v)`. Use the two charged rectangles
+`{0,1} x {0,1}` and `{2,3} x {2,3}`, each with weight one. Subtract the four
+ordered paired edges `(0,1),(1,0),(2,3),(3,2)`. Their incidence sum is identity.
+This nonsymmetric specialization differs from the manuscript's literal
+symmetric distance-polynomial expansion.
+
+The ordinary operators cancel as well. If S swaps the query and auxiliary
+pairs, `S U=K_j S`, and the opposite-parity charged block is
 
 ```text
-sigma/W = 18624/64 = 291
-A = 12
+K_j U S = U S U.
 ```
 
-Consequently `sigma/W < A^theta` fails for every `theta<1`, even before adding
-padding. No padding choice rescues this particular template. The recursion
-gate rejects it; no saving recursive execution is claimed.
+That is precisely the free transfer. Same-parity diagonal blocks retain
+`K_j U=Q_j`. This identity includes normalization and both address halves;
+it is stronger than a label-incidence check alone.
 
-The complete application records 273,596,032 field operations: additions,
-subtractions, constant multiplications and negations. Its 18,624 axis calls
-are hierarchical descriptions of work already counted in that arithmetic.
-The direct reference needs 3,145,728 additions/subtractions. These operation
-classes do not have equal CPU costs and are not hardware instruction counts.
-One-time preparation is separate: four inversions, two multiplications and
-42 negations. An inversion is not expanded into its multiplication chain.
+Each source endpoint is computed once per label/row outside the query loop.
+Query contributions are summed before the destination endpoint. Each endpoint
+now has only one incident free rectangle, so sharing across rectangles saves
+zero extra calls; sharing across queries still saves 3,072 calls for the
+three-pencil predictor. The CLI keeps these comparisons separate.
 
-The caller supplies all field arrays. Apply performs no field-array allocation.
+Production routing has no full-row spectral oracle. Derived check/lift calls
+are recorded separately from charged and free rectangle calls.
 
-| Logical field payload | Bytes |
-| --- | ---: |
-| Input | 1,048,576 |
-| Output | 1,048,576 |
-| Reusable workspace | 7,733,888 |
-| Retained field constants and coefficients | 416 |
-| **Total during one application** | **9,831,456** |
+### Evaluating the initial predictor without cubic powers
 
-These figures exclude the independent verification arrays, integer metadata,
-stack scalar temporaries, allocator overhead and process RSS. The bounded
-whole-template constructor admits f=1. An f=2 batch alone would contain
-`64*2^24` elements, or 4 GiB of input before any workspace. The routing primitive
-has separate multi-column tests at smaller m; they are not a full f=2
-five-query-template run.
+The paired route evaluates the cubic with three pencil passes. The queries
+commute and square to identity, so an equivalent program can compute only the
+multilinear combinations needed by the result:
+
+```text
+T = sum_j sigma_j K_j
+e_r = degree-r elementary symmetric polynomial in the signed K_j
+T^3 = 13 e_1 + 6 e_3
+P_beta = -t_beta U(e_1+e_3)
+```
+
+The new recurrence maintains three scaled prefix states and stops updating a
+state once later queries no longer consume it. Distinguished kernels occur
+1, 2, 3, 2 and 1 times; U occurs once. Ten pair kernels cost twenty axis calls
+per original row, or 1,280 calls for all 64 rows. No original inputs are shared,
+and every width-f transform is still charged. There is no uncharged bitwise
+or dense-transform substitution for a child call.
+
+The [factorization and model limits](predictor-factorization.md) give the exact
+ordered recurrence, its general-width ledger, and a restricted-model rank
+argument. The current CLI preserves both evaluations as selectable comparators.
+
+## Executed cost comparison
+
+| Component | Historical Hermite | Paired route | Symmetric recurrence |
+| --- | ---: | ---: | ---: |
+| Initial predictor calls | 4,608 | 2,688 | 1,280 |
+| Extra Hermite predictor calls | 9,216 | 0 | 0 |
+| Check-row calls | 192 | 96 | 96 |
+| Lift calls | 4,608 | 152 | 152 |
+| **Whole template** | **18,624** | **2,936** | **1,528** |
+| **Application field operations** | **273,596,032** | **44,083,440** | **18,196,480** |
+| **Direct independent transform calls** | **768** | **768** | **768** |
+
+The historical column is retained executed evidence from its pinned source.
+The other two columns are executed on the same current source and synthetic
+input. Partial combinations such as first-order repair alone are not separately
+executed benchmark variants.
+
+Axis calls and fibers describe arithmetic already included in the field
+ledger; they are not added twice. Additions/subtractions, multiplications and
+negations do not have equal CPU costs. Direct Walsh needs 3,145,728 additions.
+
+| Current application group | Paired route | Symmetric recurrence |
+| --- | ---: | ---: |
+| Initial predictor, including scalar combination | 37,159,152 | 11,272,192 |
+| Row checks and final correction | 1,081,344 | 1,081,344 |
+| Ordinary check kernels | 638,976 | 638,976 |
+| Shared derived lift | 4,812,800 | 4,812,800 |
+| Initial/final monomial maps | 391,168 | 391,168 |
+| **Total field operations** | **44,083,440** | **18,196,480** |
+
+One-time setup is separate. The paired plan uses three inversions, one
+multiplication and 42 negations. The recurrence plan uses two inversions, one
+multiplication and two negations; it allocates no routed coefficient tables.
+
+The caller supplies all arrays; apply performs no field-array allocation.
+Both strategies use the caller's output for PX and reuse the phased-input
+buffer for the derived lift and final wrapper. The recurrence needs only three
+row-sized temporary buffers for prediction, shared with checks and lift.
+
+| Logical field payload | Historical bytes | Paired route bytes | Recurrence bytes |
+| --- | ---: | ---: | ---: |
+| Input | 1,048,576 | 1,048,576 | 1,048,576 |
+| Output | 1,048,576 | 1,048,576 | 1,048,576 |
+| Workspace | 7,733,888 | 4,587,840 | 1,228,800 |
+| Retained field constants/coefficients | 416 | 404 | 20 |
+| **Total during application** | **9,831,456** | **6,685,396** | **3,325,972** |
+
+These figures exclude independent verification arrays, integer metadata,
+stack scalar temporaries, allocator overhead and RSS. The bounded whole-template
+constructor still admits only f=1. An f=2 batch alone contains `64*2^24`
+elements, or 4 GiB of input. Smaller-m multi-column tests do not execute the
+whole f=2 template.
+
+## The essential remaining obstruction
+
+The recurrence has `sigma/W=1528/64=191/8`, while `A=12`. The paired version
+has `sigma/W=367/8`. Both fail `sigma/W < A^theta` for every `theta<1`, even
+before padding.
+
+For the paired binary-label route, one pencil has average cost
+
+```text
+8(m+2)R / (4R) = 2m+4 = A+2.
+```
+
+Even one such pencil, with free repair, would already exceed direct. Changing
+only the predictor degree, repair window or independent-row count cannot fix
+that schedule. The paper's asymptotic sharing mechanism must make pencils
+cheap enough to pay for prediction and repair; this small specialization does
+not have that amortization.
+
+The recurrence removes redundant evaluation but enters a different restricted
+model: ordinary commuting pair kernels plus constant row mixing. The
+[factorization note](predictor-factorization.md#restricted-model-call-bound)
+shows that this model cannot compute F on W independent rows with fewer than
+six pair-kernel calls per input, or 768 axis calls for this batch. This bound
+does not cover address-dependent mixing, new coordinate permutations or the
+paper's general routing mechanisms. It is not a global Fourier lower bound.
+
+A new saving candidate therefore needs an address-mixing or packing identity
+that changes this balance, with a uniform-in-f program and an honest finite
+budget. Rewriting more polynomials over the same ordinary kernels cannot
+establish a strict saving. The unchanged symbolic search below retains its
+original, narrower meaning.
 
 ## Candidate search and the binary-label limitation
 
-The budget script examines a declared family of central-window predictors
-evaluated through ordinary Horner pencils, Hermite repair and the paper's
-weighted rectangles. Its defaults use `A<=27`, `m<=17`, at most sixteen
+The unchanged budget script examines the earlier declared family of
+central-window predictors evaluated through ordinary Horner pencils, Hermite
+repair and the paper's symmetric weighted rectangles. Its archived search
+results do not include the new specialized repair and paired decomposition;
+they are not an exhaustive search of all possible Fourier algorithms. Its defaults use `A<=27`, `m<=17`, at most sixteen
 compressed-shift bits, `L<=8`, and `q<=16`. The 156 resulting schedules contain
 no candidate below either the direct A-call budget or the selected exponent
 `theta=3/4`. These are symbolic call counts, not 156 executed transforms.
@@ -270,10 +369,13 @@ short-transform fibers. Strict equality boundaries are tested without floats.
 The positive planner fixture in the JSON is explicitly synthetic metadata,
 not a supplied Fourier template. The planner never dispatches transforms.
 
-The implementation passed 49 root Rust tests, formatting and strict Clippy.
-The new tests cover exact label cancellation on every small basis input,
-independent multi-column pencil oracles, all ledger formulas, arbitrary
-workspace contents, full five-query outputs, invalid buffers and CLI errors.
+The current 55-test root Rust suite, formatting and strict Clippy passed.
+The checks cover exact label cancellation on every small
+basis input, independent multi-column pencil and product-kernel oracles, all
+512 query-sign/representative combinations, the derived lift, complete ledgers,
+arbitrary workspace contents, full five-query outputs, and invalid buffers and
+CLI errors. The historical checkpoint passed 49 root tests; the two current release
+executions and their fingerprints are recorded alongside CHECKPOINT.md.
 The budget script independently checks small rectangle identities, ranks,
 endpoint costs and strict recursion boundaries. These checks do not validate
 the entire manuscript or execute its enormous symbolic construction.

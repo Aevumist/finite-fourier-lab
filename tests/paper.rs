@@ -1,4 +1,7 @@
-use finite_fourier_lab::{paper::FiveQueryTemplate, FieldElem, Fp};
+use finite_fourier_lab::{
+    paper::{FiveQueryTemplate, PredictionStrategy},
+    FieldElem, Fp,
+};
 
 fn fixture(n: usize, seed: u64) -> Vec<Fp> {
     let mut state = seed;
@@ -27,78 +30,168 @@ fn reference_walsh(values: &mut [Fp]) {
 }
 
 #[test]
-fn complete_routed_repair_matches_walsh_on_independent_rows() {
-    let plan = FiveQueryTemplate::new(1).unwrap();
-    assert_eq!(plan.row_len(), 4096);
-    assert_eq!(plan.input_len(), 64 * 4096);
-    let input = fixture(plan.input_len(), 20261203);
+fn first_order_repair_and_multilinear_lift_hold_for_every_query_sign() {
+    let inv_six = Fp::from_u64(6).inv();
+    let inv_sixteen = Fp::from_u64(16).inv();
+    for signs in 0u32..32 {
+        let target = if signs.count_ones() % 2 == 0 {
+            Fp::ONE
+        } else {
+            -Fp::ONE
+        };
+        let inputs = fixture(16, u64::from(signs) + 1);
+        let mut predicted = [Fp::ZERO; 16];
+        let mut exceptional = Vec::new();
+        for beta in 0u32..16 {
+            let signed_query: [Fp; 5] = std::array::from_fn(|j| {
+                if (signs ^ beta) >> j & 1 == 0 {
+                    Fp::ONE
+                } else {
+                    -Fp::ONE
+                }
+            });
+            let s = signed_query.iter().copied().fold(Fp::ZERO, |a, b| a + b);
+            let t = if beta.count_ones() % 2 == 0 {
+                Fp::ONE
+            } else {
+                -Fp::ONE
+            };
+            let p = t * (Fp::from_u64(7) * s - s * s * s) * inv_six;
+            let mut multilinear = s;
+            for i in 0..5 {
+                for j in i + 1..5 {
+                    for k in j + 1..5 {
+                        multilinear += signed_query[i] * signed_query[j] * signed_query[k];
+                    }
+                }
+            }
+            assert_eq!(p, -t * multilinear);
+            if p != target {
+                assert_eq!(p, -Fp::from_u64(15) * target);
+                exceptional.push(beta as usize);
+            }
+            predicted[beta as usize] = p;
+        }
+        assert_eq!(exceptional.len(), 1);
+        let hx = inputs.iter().copied().fold(Fp::ZERO, |a, b| a + b);
+        let hp = inputs
+            .iter()
+            .zip(predicted)
+            .fold(Fp::ZERO, |a, (&x, p)| a + p * x);
+        let a = (hx - target * hp) * inv_sixteen;
+        let fa = (target * hx - hp) * inv_sixteen;
+        assert_eq!(a, inputs[exceptional[0]]);
+        assert_eq!(fa, target * a);
+        for (&x, p) in inputs.iter().zip(predicted) {
+            assert_eq!(p * x - p * a + fa, target * x);
+        }
+    }
+}
+
+#[test]
+fn complete_predictors_match_walsh_on_independent_rows() {
+    let input = fixture(64 * 4096, 20261203);
     let original = input.clone();
     let mut expected = input.clone();
-    for row in expected.chunks_exact_mut(plan.row_len()) {
+    for row in expected.as_chunks_mut::<4096>().0 {
         reference_walsh(row);
     }
-    let mut output: Vec<_> = expected.iter().map(|x| *x + Fp::ONE).collect();
-    let mut workspace = vec![-Fp::ONE; plan.workspace_len()];
-    let report = plan.apply(&input, &mut output, &mut workspace).unwrap();
-    assert_eq!(input, original);
-    assert_eq!(output, expected);
-    assert_eq!(report.pencil_applications, 12);
-    assert_eq!(report.routing.axis_calls, 18_432);
-    assert_eq!(report.spectral_conversions, 16);
-    assert_eq!(report.spectral_axis_calls, 192);
-    assert_eq!(report.spectral_axis_fibers, 393_216);
-    assert_eq!(report.axis_calls_total(), 18_624);
-    assert_eq!(report.direct_axis_calls, 768);
-    assert_eq!(report.direct_field_additions, 3_145_728);
-    assert!(!report.has_strict_call_saving());
-
-    // Fixed m=5, f=1 counts for four predictors on 64 rows of 4096 entries.
-    // Eight of the 16 spectral conversions each normalize 4096 entries.
-    for (stage, actual, expected) in [
-        (
-            "predictor",
-            &report.predictor_arithmetic,
-            (1_048_576, 2_097_152, 0),
-        ),
-        (
-            "repair",
-            &report.repair_arithmetic,
-            (1_294_336, 540_672, 16_128),
-        ),
-        (
-            "spectral",
-            &report.spectral_arithmetic,
-            (786_432, 32_768, 0),
-        ),
-        (
-            "monomial",
-            &report.monomial_arithmetic,
-            (0, 262_144, 129_024),
-        ),
-    ] {
+    for strategy in [PredictionStrategy::Routed, PredictionStrategy::Symmetric] {
+        let routed = strategy == PredictionStrategy::Routed;
+        let plan = FiveQueryTemplate::with_predictor(1, strategy).unwrap();
+        assert_eq!(plan.row_len(), 4096);
+        assert_eq!(plan.input_len(), 64 * 4096);
+        let mut output: Vec<_> = expected.iter().map(|x| *x + Fp::ONE).collect();
+        let mut workspace = vec![-Fp::ONE; plan.workspace_len()];
+        let report = plan.apply(&input, &mut output, &mut workspace).unwrap();
+        assert_eq!(input, original);
+        assert_eq!(output, expected);
+        assert_eq!(report.predictor_strategy, strategy);
+        assert_eq!(report.pencil_applications, if routed { 3 } else { 0 });
+        assert_eq!(report.routing.axis_calls, if routed { 2_688 } else { 0 });
         assert_eq!(
-            (
-                actual.additions_or_subtractions,
-                actual.constant_multiplications,
-                actual.negations,
-            ),
-            expected,
-            "{stage} arithmetic"
+            report.symmetric_predictor.axis_calls,
+            if routed { 0 } else { 1_280 }
         );
-    }
-    assert_eq!(report.field_operations_total(), 273_596_032);
-    assert_eq!(report.ordinary_copied_elements, 690_176);
-    assert_eq!(report.wrapper_index_permutations, 262_144);
+        assert_eq!(
+            report.routing.charged_axis_calls,
+            if routed { 1_920 } else { 0 }
+        );
+        assert_eq!(report.routing.derived_axis_calls, 0);
+        assert_eq!(report.check_kernels.axis_calls, 96);
+        assert_eq!(report.check_kernels.derived_axis_calls, 96);
+        assert_eq!(report.lift.axis_calls, 152);
+        assert_eq!(report.lift.derived_axis_calls, 152);
+        assert_eq!(
+            report.axis_calls_total(),
+            if routed { 2_936 } else { 1_528 }
+        );
+        assert_eq!(report.direct_axis_calls, 768);
+        assert_eq!(report.direct_field_additions, 3_145_728);
+        assert!(!report.has_strict_call_saving());
 
-    // Six batches, eight check rows, routing scratch, and 104 retained constants.
-    assert_eq!(plan.workspace_len(), 1_933_472);
-    assert_eq!(report.workspace_field_entries, 1_933_472);
-    assert_eq!(report.total_live_field_entries, 2_457_864);
-    assert_eq!(plan.plan_payload_bytes(), 416);
-    let setup = plan.setup_counts();
-    assert_eq!(setup.field_inversions, 4);
-    assert_eq!(setup.field_multiplications, 2);
-    assert_eq!(setup.field_negations, 42);
+        // Fixed m=5, f=1 counts: one routed predictor, two ordinary checks
+        // per label, a shared monomial lift, and the unchanged Walsh wrapper.
+        for (stage, actual, expected) in [
+            (
+                "predictor",
+                &report.predictor_arithmetic,
+                if routed {
+                    (262_144, 524_288, 0)
+                } else {
+                    (0, 0, 0)
+                },
+            ),
+            ("repair", &report.repair_arithmetic, (1_048_576, 32_768, 0)),
+            (
+                "monomial",
+                &report.monomial_arithmetic,
+                (0, 262_144, 129_024),
+            ),
+        ] {
+            assert_eq!(
+                (
+                    actual.additions_or_subtractions,
+                    actual.constant_multiplications,
+                    actual.negations,
+                ),
+                expected,
+                "{stage} arithmetic"
+            );
+        }
+        assert_eq!(
+            report.routing.field_operations(),
+            if routed { 36_372_720 } else { 0 }
+        );
+        assert_eq!(
+            report.symmetric_predictor.field_operations(),
+            if routed { 0 } else { 11_272_192 }
+        );
+        assert_eq!(report.check_kernels.field_operations(), 638_976);
+        assert_eq!(report.lift.field_operations(), 4_812_800);
+        assert_eq!(
+            report.field_operations_total(),
+            if routed { 44_083_440 } else { 18_196_480 }
+        );
+        assert_eq!(report.ordinary_copied_elements, 460_800);
+        assert_eq!(report.wrapper_index_permutations, 262_144);
+
+        // Both plans reuse their predictor workspace for checks and the lift.
+        assert_eq!(
+            plan.workspace_len(),
+            if routed { 1_146_960 } else { 307_200 }
+        );
+        assert_eq!(report.workspace_field_entries, plan.workspace_len());
+        assert_eq!(
+            report.total_live_field_entries,
+            if routed { 1_671_349 } else { 831_493 }
+        );
+        assert_eq!(plan.plan_payload_bytes(), if routed { 404 } else { 20 });
+        let setup = plan.setup_counts();
+        assert_eq!(setup.field_inversions, if routed { 3 } else { 2 });
+        assert_eq!(setup.field_multiplications, 1);
+        assert_eq!(setup.field_negations, if routed { 42 } else { 2 });
+    }
 }
 
 #[test]
@@ -106,19 +199,21 @@ fn invalid_template_inputs_are_rejected_before_mutation() {
     assert!(FiveQueryTemplate::new(0).is_err());
     assert!(FiveQueryTemplate::new(2).is_err());
     assert!(FiveQueryTemplate::new(usize::MAX).is_err());
-    let plan = FiveQueryTemplate::new(1).unwrap();
-    let input = fixture(plan.input_len(), 7);
-    for (input_len, output_len, workspace_len) in [
-        (input.len() - 1, input.len(), plan.workspace_len()),
-        (input.len(), input.len() - 1, plan.workspace_len()),
-        (input.len(), input.len(), plan.workspace_len() - 1),
-    ] {
-        let mut output = vec![Fp::ONE; output_len];
-        let mut workspace = vec![-Fp::ONE; workspace_len];
-        assert!(plan
-            .apply(&input[..input_len], &mut output, &mut workspace)
-            .is_err());
-        assert!(output.iter().all(|x| *x == Fp::ONE));
-        assert!(workspace.iter().all(|x| *x == -Fp::ONE));
+    for strategy in [PredictionStrategy::Routed, PredictionStrategy::Symmetric] {
+        let plan = FiveQueryTemplate::with_predictor(1, strategy).unwrap();
+        let input = fixture(plan.input_len(), 7);
+        for (input_len, output_len, workspace_len) in [
+            (input.len() - 1, input.len(), plan.workspace_len()),
+            (input.len(), input.len() - 1, plan.workspace_len()),
+            (input.len(), input.len(), plan.workspace_len() - 1),
+        ] {
+            let mut output = vec![Fp::ONE; output_len];
+            let mut workspace = vec![-Fp::ONE; workspace_len];
+            assert!(plan
+                .apply(&input[..input_len], &mut output, &mut workspace)
+                .is_err());
+            assert!(output.iter().all(|x| *x == Fp::ONE));
+            assert!(workspace.iter().all(|x| *x == -Fp::ONE));
+        }
     }
 }

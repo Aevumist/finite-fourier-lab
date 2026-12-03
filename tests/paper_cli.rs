@@ -1,41 +1,75 @@
 use std::process::Command;
 
 #[test]
-fn routed_template_report_verifies_the_complete_operator_and_rejects_saving() {
-    let result = Command::new(env!("CARGO_BIN_EXE_paper-template"))
-        .args(["--seed", "19"])
-        .output()
-        .unwrap();
-    assert!(
-        result.status.success(),
-        "{}",
-        String::from_utf8_lossy(&result.stderr)
-    );
-    assert!(result.stderr.is_empty());
-    let report: serde_json::Value = serde_json::from_slice(&result.stdout).unwrap();
-    assert_eq!(report["schema"], "finite-fourier-lab/routed-template-v1");
-    assert_eq!(report["verification"]["exact_all_entries"], true);
-    assert_eq!(report["parameters"]["independent_rows"], 64);
-    assert_eq!(report["counts"]["pencil_applications"], 12);
-    assert_eq!(report["counts"]["ordinary_copied_elements"], 690_176);
-    assert!(report["counts"].get("ordinary_row_copies").is_none());
-    let axis_calls = report["budget"]["axis_calls"].as_u64().unwrap();
-    let literal_axis_calls = report["budget"]["literal_unmerged_axis_calls"]
-        .as_u64()
-        .unwrap();
-    let saved_axis_calls = report["budget"]["cached_endpoint_axis_calls_saved"]
-        .as_u64()
-        .unwrap();
-    assert_eq!(axis_calls, 18_624);
-    assert_eq!(literal_axis_calls, 21_696);
-    assert_eq!(saved_axis_calls, 3_072);
-    assert_eq!(saved_axis_calls, literal_axis_calls - axis_calls);
-    assert_eq!(report["budget"]["strict_saving_before_padding"], false);
-    assert_eq!(report["scope"]["full_saving_recursion_executed"], false);
-    assert_eq!(report["scope"]["cyclic_ntt_executed"], false);
-    assert_eq!(report["scope"]["timing_measured"], false);
-    assert!(report.get("hostname").is_none());
-    assert!(report.get("environment").is_none());
+fn template_reports_verify_both_predictors_and_reject_saving() {
+    for (selection, routed) in [
+        (None, false),
+        (Some("routed"), true),
+        (Some("symmetric"), false),
+    ] {
+        let mut command = Command::new(env!("CARGO_BIN_EXE_paper-template"));
+        command.args(["--seed", "19"]);
+        if let Some(name) = selection {
+            command.args(["--predictor", name]);
+        }
+        let result = command.output().unwrap();
+        assert!(
+            result.status.success(),
+            "{}",
+            String::from_utf8_lossy(&result.stderr)
+        );
+        assert!(result.stderr.is_empty());
+        let report: serde_json::Value = serde_json::from_slice(&result.stdout).unwrap();
+        assert_eq!(
+            report["schema"],
+            "finite-fourier-lab/five-query-template-v2"
+        );
+        assert_eq!(report["verification"]["exact_all_entries"], true);
+        assert_eq!(report["parameters"]["independent_rows"], 64);
+        assert_eq!(
+            report["counts"]["pencil_applications"],
+            if routed { 3 } else { 0 }
+        );
+        assert_eq!(
+            report["scope"]["predictor"],
+            if routed { "routed" } else { "symmetric" }
+        );
+        assert_eq!(report["scope"]["shared_rectangle_routing_executed"], routed);
+        assert_eq!(
+            report["scope"]["ordinary_commuting_kernel_control"],
+            !routed
+        );
+        assert_eq!(report["counts"]["ordinary_copied_elements"], 460_800);
+        assert_eq!(report["counts"]["check_kernels"]["axis_calls"], 96);
+        assert_eq!(report["counts"]["lift"]["axis_calls"], 152);
+        assert!(report["counts"].get("spectral_axis_calls").is_none());
+        assert!(report["counts"].get("ordinary_row_copies").is_none());
+        let axis_calls = report["budget"]["axis_calls"].as_u64().unwrap();
+        let literal_axis_calls = report["budget"]["literal_unmerged_axis_calls"]
+            .as_u64()
+            .unwrap();
+        let saved_axis_calls = report["budget"]["cached_endpoint_axis_calls_saved"]
+            .as_u64()
+            .unwrap();
+        assert_eq!(axis_calls, if routed { 2_936 } else { 1_528 });
+        assert_eq!(literal_axis_calls, if routed { 2_936 } else { 1_528 });
+        assert_eq!(saved_axis_calls, 0);
+        assert_eq!(saved_axis_calls, literal_axis_calls - axis_calls);
+        assert_eq!(
+            report["budget"]["query_endpoint_axis_calls_saved"],
+            if routed { 3_072 } else { 0 }
+        );
+        assert_eq!(
+            report["budget"]["field_operations_total"],
+            if routed { 44_083_440 } else { 18_196_480 }
+        );
+        assert_eq!(report["budget"]["strict_saving_before_padding"], false);
+        assert_eq!(report["scope"]["full_saving_recursion_executed"], false);
+        assert_eq!(report["scope"]["cyclic_ntt_executed"], false);
+        assert_eq!(report["scope"]["timing_measured"], false);
+        assert!(report.get("hostname").is_none());
+        assert!(report.get("environment").is_none());
+    }
 }
 
 #[test]
@@ -46,6 +80,9 @@ fn invalid_arguments_fail_before_execution() {
         vec!["--seed", "-1"],
         vec!["--seed", "abc"],
         vec!["--seed", "1", "--seed", "2"],
+        vec!["--predictor"],
+        vec!["--predictor", "unknown"],
+        vec!["--predictor", "routed", "--predictor", "symmetric"],
     ] {
         let result = Command::new(env!("CARGO_BIN_EXE_paper-template"))
             .args(args)

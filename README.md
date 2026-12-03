@@ -9,14 +9,16 @@ Both experiments use the same pinned BabyBear arithmetic and exact comparisons.
 
 This is an independent project, unaffiliated with OpenAI, RISC Zero, or Succinct.
 
-**Current paper result:** an [executable five-query template](docs/routed-template.md)
-now includes full Hermite repair and actual shared endpoint routing. All 64
-independent 4,096-point Walsh outputs match the direct transform. Its exact
-18,624 shorter-axis calls exceed the direct batch's 768 calls, so this instance
-does not pass the saving gate. Searches of 156 small schedules and 11,685
-expanded schedules, plus a separate astronomical paper-bound certificate,
-are published with their limits. The full
-saving recursion and cyclic-NTT bridge remain unfinished.
+**Current finite-template result:** two [exact five-query implementations](docs/routed-template.md)
+use first-order repair and a shared derived lift. The paired-rectangle version
+needs 2,936 shorter-axis calls. The default elementary-symmetric recurrence
+needs 1,528 calls and 18,196,480 field operations, down from the historical
+Hermite baseline's 18,624 calls and 273,596,032 operations. All independent
+outputs match Walsh exactly. Direct still needs only 768 calls, so neither
+version passes the saving gate. The recurrence is an ordinary-kernel control,
+and these are operation counts, not runtime speedups. See the
+[factorization and model limits](docs/predictor-factorization.md).
+Saving recursion and the cyclic-NTT bridge remain unfinished.
 
 **Confirmed complete-proof result:** the [synthetic STARK series](results/stark.md)
 finds 1.50x–1.77x median warm speedups and 1.47x–1.75x fresh-HAL speedups across
@@ -72,7 +74,8 @@ GPU, account, API key, or private input is needed.
 git clone https://github.com/Aevumist/finite-fourier-lab.git
 cd finite-fourier-lab
 cargo test --locked
-cargo run --release --locked --bin paper-template -- --seed 20261203
+cargo run --release --locked --bin paper-template -- --predictor symmetric --seed 20261203
+cargo run --release --locked --bin paper-template -- --predictor routed --seed 20261203
 python3 scripts/paper_template_budget.py --include-paper-bound
 cargo run --release --locked --bin ntt-compare -- \
   --min-log 4 --max-log 16 --repeats 11 --batch 4 \

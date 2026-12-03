@@ -1,11 +1,18 @@
-# Experiment status: routed paper template executed; saving gate not met
+# Experiment status: finite template reduced; saving gate not met
 
-The paper track now has a complete one-level five-query template with actual
-shared routing and full Hermite repair. All 262,144 output entries match the
-independent Walsh reference. The template uses 18,624 axis calls versus 768 for
-direct transforms, so its strict saving gate fails. The full saving recursion
-and cyclic-NTT bridge are still unfinished. See the [construction and results](docs/routed-template.md),
-[executed ledger](results/paper-template.json), and [parameter budget](results/paper-template-budget.json).
+The finite-template track now compares a paired-rectangle predictor and a
+cheaper elementary-symmetric recurrence, with the same first-order repair and
+shared derived lift. Both match all 262,144 Walsh output entries exactly.
+The paired version uses 2,936 axis calls; the default recurrence uses 1,528,
+versus the historical Hermite baseline's 18,624 and direct transforms' 768.
+Both fail the saving gate. The recurrence is an ordinary-kernel control and
+does not execute the rectangle program. Saving recursion and the cyclic-NTT
+bridge are unfinished. See the [construction and results](docs/routed-template.md),
+[factorization and restricted-model bound](docs/predictor-factorization.md),
+[recurrence ledger](results/paper-template.json),
+[paired-route ledger](results/paper-template-routed.json),
+[historical Hermite ledger](results/paper-template-hermite.json), and
+[unchanged symbolic parameter budget](results/paper-template-budget.json).
 
 The conventional candidate comparison and complete synthetic STARK confirmation
 stage remain complete. Native remains the default. The earlier measurements are
@@ -15,7 +22,7 @@ preserved; no new complete-proof performance claim follows from the paper work.
 
 | Scope | Result | Evidence |
 | --- | --- | --- |
-| Routed paper template | Complete prediction, repair and shared endpoints are exact; 291 calls/input versus A=12, so no saving | [Report](docs/routed-template.md), [executed ledger](results/paper-template.json) |
+| Five-query finite template | Exact outputs for both predictors; default recurrence: 1,528 calls, 18,196,480 field operations, 3,325,972 logical payload bytes; strict gate fails | [Report](docs/routed-template.md), [recurrence ledger](results/paper-template.json), [paired ledger](results/paper-template-routed.json) |
 | Finite parameter checks | 156 small and 11,685 expanded schedules fail; a separate astronomical conditional call bound passes theta=3/4 without array execution | [Budget](results/paper-template-budget.json) |
 | Serial polynomial pipeline | Native median speedups 5.071x, 5.531x and 4.986x at input logs 10/14/18; faster than Fused in every size/process pair | [Report](results/pipeline.md), [raw series](results/pipeline-linux-x86_64.json) |
 | Complete synthetic STARK, Native | Six configuration medians: 1.502x–1.775x warm, 1.469x–1.746x fresh-HAL speedup | [Report](results/stark.md), [raw series](results/synthetic-stark-linux-x86_64.json) |
@@ -29,11 +36,14 @@ Both series retain all raw samples and exact source/build fingerprints.
 
 ## Selected implementation and validation
 
-The current paper change passed 49 root Rust tests, formatting and strict
-Clippy. Its new coverage includes complete routed outputs, exact operation
-ledgers, multi-column endpoint mappings, cross-label cancellation and invalid
-buffer/CLI rejection. The Python budget checks passed for both search bounds
-and the optional conditional paper-bound certificate. No integration source
+The current finite-template change passed 55 root Rust tests, formatting, and
+strict Clippy. The release CLI executed and verified both predictors with the
+same seed and source fingerprints. Tests also cover the default CLI strategy,
+a second seed, full spectral predictor/lift oracles, all query-sign patterns,
+exact arithmetic/movement/storage ledgers, multi-column endpoint/product
+mappings, exhaustive smallest-basis cancellation, and invalid buffer/argument
+rejection. The unchanged Python budget and its earlier search/certificate
+evidence remain applicable only to their declared symbolic schedule. No integration source
 or dependency was changed for this research step.
 
 The [integration package](integration/README.md) uses the actual pinned prover
