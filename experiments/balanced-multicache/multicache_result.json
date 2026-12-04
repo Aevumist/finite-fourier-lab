@@ -1,0 +1,173 @@
+{
+  "arity": 16,
+  "charged_rank": 7,
+  "child_width": 1,
+  "destination_types_per_label": 4,
+  "direct_axis_additions": 134217728,
+  "direct_axis_calls": 2048,
+  "directed_edges": 512,
+  "field": 2013265921,
+  "input_entries": 8388608,
+  "input_rows": 128,
+  "labels": 32,
+  "numpy": "2.3.5",
+  "paper_revision": "3344da59991ed94f9ba711217b29c1d760badfa6",
+  "public_base": "19a8c33498f73c2f08de3b164fed5377c85ccd2be6c1f00dee4c9cd20456e0ab",
+  "queries": 3,
+  "rectangles": 32,
+  "results": [
+    {
+      "field_operations": 1602486272,
+      "mode": "literal",
+      "output_sha256_le_u32": "0e38d04917bdd38ec5e39c63d2c66448b0c1c19470c847f001dd9834627cbc75",
+      "stages": {
+        "charged": {
+          "accumulated_entries": 205258752,
+          "axis_additions": 66060288,
+          "axis_calls": 1008,
+          "gathered_entries": 118751232,
+          "other_additions": 205258752,
+          "pair_input_entries": 33030144,
+          "pair_output_entries": 33030144,
+          "scalar_multiplications": 196608000,
+          "scattered_entries": 93585408,
+          "zero_filled_entries": 13893632
+        },
+        "check_and_repair": {
+          "accumulated_entries": 50331648,
+          "axis_additions": 54525952,
+          "axis_calls": 832,
+          "other_additions": 52428800,
+          "pair_input_entries": 27262976,
+          "pair_output_entries": 27262976,
+          "scalar_multiplications": 29360128,
+          "zero_filled_entries": 4194304
+        },
+        "free_destination": {
+          "accumulated_entries": 41943040,
+          "axis_additions": 201326592,
+          "axis_calls": 3072,
+          "other_additions": 41943040,
+          "pair_input_entries": 100663296,
+          "pair_output_entries": 100663296,
+          "scalar_multiplications": 100663296
+        },
+        "free_middle": {
+          "accumulated_entries": 226492416,
+          "gathered_entries": 226492416,
+          "other_additions": 226492416,
+          "scalar_multiplications": 100663296,
+          "scattered_entries": 125829120,
+          "zero_filled_entries": 58720256
+        },
+        "free_source": {
+          "axis_additions": 201326592,
+          "axis_calls": 3072,
+          "pair_input_entries": 100663296,
+          "pair_output_entries": 100663296,
+          "scalar_multiplications": 100663296,
+          "zero_filled_entries": 8388608
+        },
+        "wrappers": {
+          "gathered_entries": 8388608,
+          "scalar_multiplications": 25165824,
+          "wrapper_entries": 16777216
+        }
+      },
+      "total": {
+        "accumulated_entries": 524025856,
+        "axis_additions": 523239424,
+        "axis_calls": 7984,
+        "gathered_entries": 353632256,
+        "other_additions": 526123008,
+        "pair_input_entries": 261619712,
+        "pair_output_entries": 261619712,
+        "scalar_multiplications": 553123840,
+        "scattered_entries": 219414528,
+        "wrapper_entries": 16777216,
+        "zero_filled_entries": 85196800
+      },
+      "verified_entries": 8388608
+    },
+    {
+      "field_operations": 1300496384,
+      "mode": "fused",
+      "output_sha256_le_u32": "0e38d04917bdd38ec5e39c63d2c66448b0c1c19470c847f001dd9834627cbc75",
+      "stages": {
+        "charged": {
+          "accumulated_entries": 205258752,
+          "axis_additions": 66060288,
+          "axis_calls": 1008,
+          "gathered_entries": 118751232,
+          "other_additions": 205258752,
+          "pair_input_entries": 33030144,
+          "pair_output_entries": 33030144,
+          "scalar_multiplications": 196608000,
+          "scattered_entries": 93585408,
+          "zero_filled_entries": 13893632
+        },
+        "check_and_repair": {
+          "accumulated_entries": 50331648,
+          "axis_additions": 54525952,
+          "axis_calls": 832,
+          "other_additions": 52428800,
+          "pair_input_entries": 27262976,
+          "pair_output_entries": 27262976,
+          "scalar_multiplications": 29360128,
+          "zero_filled_entries": 4194304
+        },
+        "free_destination": {
+          "accumulated_entries": 41943040,
+          "axis_additions": 100663296,
+          "axis_calls": 1536,
+          "other_additions": 41943040,
+          "pair_input_entries": 50331648,
+          "pair_output_entries": 50331648,
+          "scalar_multiplications": 50331648
+        },
+        "free_middle": {
+          "accumulated_entries": 226492416,
+          "gathered_entries": 226492416,
+          "other_additions": 226492416,
+          "scalar_multiplications": 100663296,
+          "scattered_entries": 125829120,
+          "zero_filled_entries": 58720256
+        },
+        "free_source": {
+          "axis_additions": 100663296,
+          "axis_calls": 1536,
+          "pair_input_entries": 50331648,
+          "pair_output_entries": 50331648,
+          "scalar_multiplications": 50331648,
+          "zero_filled_entries": 8388608
+        },
+        "wrappers": {
+          "gathered_entries": 8388608,
+          "scalar_multiplications": 25165824,
+          "wrapper_entries": 16777216
+        }
+      },
+      "total": {
+        "accumulated_entries": 524025856,
+        "axis_additions": 321912832,
+        "axis_calls": 4912,
+        "gathered_entries": 353632256,
+        "other_additions": 526123008,
+        "pair_input_entries": 160956416,
+        "pair_output_entries": 160956416,
+        "scalar_multiplications": 452460544,
+        "scattered_entries": 219414528,
+        "wrapper_entries": 16777216,
+        "zero_filled_entries": 85196800
+      },
+      "verified_entries": 8388608
+    }
+  ],
+  "schema": "finite-fourier-balanced-multicache/v1",
+  "scope": "Logical field arithmetic and named movement counts only; no complete memory-traffic or peak RSS ledger, no timing, no saving recursion, no cyclic NTT or prover integration.",
+  "script_sha256": "1a69aaca2c77bc118ad293f1e9e4d7dee5b06bee690c9dff8882e456b4ac916b",
+  "seed": 20261204,
+  "shift_rows": 4,
+  "source_types_per_label": 4,
+  "status": "exact_complete_template_no_strict_saving"
+}

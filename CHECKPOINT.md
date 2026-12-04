@@ -1,5 +1,11 @@
 # Experiment status: compressed repair executed; paper saving gate not met
 
+## Balanced multicache: exact reproduction, saving gate still unmet
+
+The [balanced multicache bundle](experiments/balanced-multicache/README.md) extends the directed single-cache rank obstruction, partitions 512 directed edges into 32 balanced rectangles, shares auxiliary planes, and uses pruned Walsh label mixing. Three complete candidates each match 8,388,608 independent outputs. The best uses 4,912 child-axis calls and 1,029,177,344 logical field operations versus 2,048 and 134,217,728 direct. No strict saving, cyclic integration, or new proving-time result follows. The original eight files are retained byte-for-byte, including the historical execution-environment status in the bundle README.
+
+Subsequent owner-confirmed Apple Silicon CPU reproduction passed all three Python experiments with byte-identical regenerated JSON, and root and CPU integration Rust tests, formatting and strict Clippy. This is owner-reported validation, not independently collected local logs or a timing benchmark. The CPU integration used process-scoped `RISC0_SKIP_BUILD_KERNELS=1`; Metal kernels were not qualified. Runtime source and dependency pins are unchanged. Further work must jointly reduce charged and repair costs or change the geometry, not merely tune endpoint sharing.
+
 ## New partial-basis lower-bound certificate
 
 The [seven-query basis-selection certificate](docs/paper-partial-basis-bound.md)

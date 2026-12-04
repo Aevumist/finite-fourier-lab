@@ -1,0 +1,125 @@
+{
+  "active_label_frequencies": [
+    0,
+    19,
+    23,
+    27,
+    28,
+    29,
+    30
+  ],
+  "arity": 16,
+  "child_width": 1,
+  "companion_sha256": "1a69aaca2c77bc118ad293f1e9e4d7dee5b06bee690c9dff8882e456b4ac916b",
+  "direct_axis_additions": 134217728,
+  "direct_axis_calls": 2048,
+  "field": 2013265921,
+  "field_operations": 1029177344,
+  "forward_row_nodes_by_stage": [
+    32,
+    32,
+    32,
+    24,
+    14,
+    7
+  ],
+  "input_entries": 8388608,
+  "input_rows": 128,
+  "label_eigenvalues": [
+    8,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4
+  ],
+  "numpy": "2.3.5",
+  "output_sha256_le_u32": "0e38d04917bdd38ec5e39c63d2c66448b0c1c19470c847f001dd9834627cbc75",
+  "paper_revision": "3344da59991ed94f9ba711217b29c1d760badfa6",
+  "public_base": "19a8c33498f73c2f08de3b164fed5377c85ccd2be6c1f00dee4c9cd20456e0ab",
+  "queries": 3,
+  "reference_fused_axis_calls": 4912,
+  "reference_fused_field_operations": 1300496384,
+  "reference_result_sha256": "cad1f6a5110e19e1670ec31354ff145f560581db7cc41158b2d7385091c27bf9",
+  "schema": "finite-fourier-balanced-multicache-structured/v1",
+  "scope": "Exact field arithmetic and named logical movement counts; not complete memory traffic, RSS, setup cost, or timings. No saving recursion, fast cyclic NTT or prover integration.",
+  "script_sha256": "e9fec0e3c78a8eb2e3ead0d05fed046ab5ea8b33d7409f924815ae1459e4f285",
+  "seed": 20261204,
+  "shift_rows": 4,
+  "stages": {
+    "charged": {
+      "accumulated_entries": 25165824,
+      "axis_additions": 66060288,
+      "axis_calls": 1008,
+      "gathered_entries": 50331648,
+      "negations": 15728640,
+      "other_additions": 176947200,
+      "pair_input_entries": 33030144,
+      "pair_output_entries": 33030144,
+      "row_walsh_additions": 151781376,
+      "row_walsh_negations": 15728640,
+      "scalar_multiplications": 38535168,
+      "scattered_entries": 25165824,
+      "zero_filled_entries": 8388608
+    },
+    "check_and_repair": {
+      "accumulated_entries": 50331648,
+      "axis_additions": 54525952,
+      "axis_calls": 832,
+      "other_additions": 52428800,
+      "pair_input_entries": 27262976,
+      "pair_output_entries": 27262976,
+      "scalar_multiplications": 29360128,
+      "zero_filled_entries": 4194304
+    },
+    "free_destination": {
+      "accumulated_entries": 41943040,
+      "axis_additions": 100663296,
+      "axis_calls": 1536,
+      "other_additions": 41943040,
+      "pair_input_entries": 50331648,
+      "pair_output_entries": 50331648,
+      "scalar_multiplications": 50331648
+    },
+    "free_middle": {
+      "accumulated_entries": 150994944,
+      "gathered_entries": 201326592,
+      "other_additions": 201326592,
+      "scalar_multiplications": 25165824,
+      "scattered_entries": 100663296,
+      "zero_filled_entries": 33554432
+    },
+    "free_source": {
+      "axis_additions": 100663296,
+      "axis_calls": 1536,
+      "pair_input_entries": 50331648,
+      "pair_output_entries": 50331648,
+      "scalar_multiplications": 50331648,
+      "zero_filled_entries": 8388608
+    },
+    "wrappers": {
+      "gathered_entries": 8388608,
+      "scalar_multiplications": 25165824,
+      "wrapper_entries": 16777216
+    }
+  },
+  "status": "exact_complete_template_no_strict_saving",
+  "total": {
+    "accumulated_entries": 268435456,
+    "axis_additions": 321912832,
+    "axis_calls": 4912,
+    "gathered_entries": 260046848,
+    "negations": 15728640,
+    "other_additions": 472645632,
+    "pair_input_entries": 160956416,
+    "pair_output_entries": 160956416,
+    "row_walsh_additions": 151781376,
+    "row_walsh_negations": 15728640,
+    "scalar_multiplications": 218890240,
+    "scattered_entries": 125829120,
+    "wrapper_entries": 16777216,
+    "zero_filled_entries": 54525952
+  },
+  "verified_entries": 8388608
+}

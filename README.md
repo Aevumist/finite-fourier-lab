@@ -20,7 +20,9 @@ schedule uses conventional coefficient tiling and FRI power reuse; Native
 remains the default. The dataset is newly generated after exact core-source
 recovery, with all raw samples and current provenance retained.
 
-**Latest finite-construction work:** the [seven-query Hamming repair](docs/paper-hamming-repair.md)
+**Balanced multicache:** the [reproducible experiment](experiments/balanced-multicache/README.md) matches 8,388,608 exact outputs in each of three candidates; the best still needs 4,912 child calls versus 2,048 direct. Subsequent owner-confirmed CPU reproduction passed; no paper-derived proof speedup is established. See the [checkpoint](CHECKPOINT.md) for validation scope.
+
+**Earlier finite-construction work:** the [seven-query Hamming repair](docs/paper-hamming-repair.md)
 reduces the independent input batch from 64 rows to eight at the same row
 shape. Two complete programs exactly recover all 131,072 Walsh outputs; the
 partial-basis program still needs 122 child-axis calls against 112 direct.
