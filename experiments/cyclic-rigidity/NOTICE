@@ -1,0 +1,13 @@
+The Walsh-Hadamard transform with fewer operations (wht-fewer-operations)
+Copyright 2026 Jacob Sussman
+
+The half8 arithmetic circuit in check_rigidity.py is adapted from the
+published h8_half_20ops.txt circuit:
+https://github.com/jacobalansussman/wht-fewer-operations/blob/bbb7f830d8c5612465a9922ace566750ce6d09d2/tools/circuits/fast/wht56/circuits/h8_half_20ops.txt
+
+The adapted circuit is licensed under the Apache License, Version 2.0
+(see LICENSE-APACHE in this directory). Changes: modular BabyBear
+arithmetic, vectorized Python and different temporary names.
+This is independent work, not affiliated with or endorsed by the
+upstream author or OpenAI. Original research code outside that
+adaptation follows the repository's original license terms.
