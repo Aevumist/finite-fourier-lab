@@ -1,0 +1,89 @@
+{
+  "schema": "seven-query-partial-basis-bound/v1",
+  "status": "all_128_subsets_rejected_with_free_selector",
+  "scope": "fixed 15-kernel prefix predictor, eight independent rows, one F check, one common partial basis, independent full entry/exit",
+  "queries": 7,
+  "rows": 8,
+  "arity": 14,
+  "predictor_multiplicity": [
+    1,
+    2,
+    3,
+    3,
+    3,
+    2,
+    1
+  ],
+  "direct_calls": 112,
+  "subsets_checked": 128,
+  "minima_by_selected_pairs": [
+    {
+      "selected_axis_pairs": 0,
+      "lower_bound_calls": 254,
+      "minimizing_masks": [
+        0
+      ]
+    },
+    {
+      "selected_axis_pairs": 1,
+      "lower_bound_calls": 220,
+      "minimizing_masks": [
+        4,
+        8,
+        16
+      ]
+    },
+    {
+      "selected_axis_pairs": 2,
+      "lower_bound_calls": 186,
+      "minimizing_masks": [
+        12,
+        20,
+        24
+      ]
+    },
+    {
+      "selected_axis_pairs": 3,
+      "lower_bound_calls": 152,
+      "minimizing_masks": [
+        28
+      ]
+    },
+    {
+      "selected_axis_pairs": 4,
+      "lower_bound_calls": 134,
+      "minimizing_masks": [
+        30,
+        60
+      ]
+    },
+    {
+      "selected_axis_pairs": 5,
+      "lower_bound_calls": 116,
+      "minimizing_masks": [
+        62
+      ]
+    },
+    {
+      "selected_axis_pairs": 6,
+      "lower_bound_calls": 114,
+      "minimizing_masks": [
+        63,
+        126
+      ]
+    },
+    {
+      "selected_axis_pairs": 7,
+      "lower_bound_calls": 112,
+      "minimizing_masks": [
+        127
+      ]
+    }
+  ],
+  "limitations": [
+    "The selector cost is optimistically zero.",
+    "No sharing of basis boundaries across independent rows.",
+    "No fusion of predictor, check, boundary or selector operations.",
+    "No claim for paper shared rectangles, saving recursion, cyclic NTT or proof runtime."
+  ]
+}

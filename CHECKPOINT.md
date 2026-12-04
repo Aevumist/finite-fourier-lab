@@ -1,5 +1,17 @@
 # Experiment status: compressed repair executed; paper saving gate not met
 
+## New partial-basis lower-bound certificate
+
+The [seven-query basis-selection certificate](docs/paper-partial-basis-bound.md)
+exhaustively checks all 128 subsets of query axes under the fixed-prefix,
+one-check, separate-entry/exit model. Even with a free selector, the best
+mandatory count is 112 child-axis calls, exactly equal to eight direct
+14-axis transforms. For the previously executed five-selected variant,
+mandatory calls are 116 and the real selector adds six to yield 122.
+This rejects further axis-subset tuning **within that model**, not
+joint label mixing, fused stages, or the paper's shared routing. No strict
+saving template or new proving-time result follows.
+
 ## Latest finite-construction work
 
 The [seven-query Hamming specialization](docs/paper-hamming-repair.md) uses
