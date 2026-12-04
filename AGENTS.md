@@ -12,3 +12,10 @@
 - Validate changes with `cargo test --locked`, `cargo fmt --check`, and
   `cargo clippy --locked --all-targets -- -D warnings`.
 - Review each intended public file and generated result before committing it.
+- Do not introduce new cryptographic dependencies or security assumptions based
+  on elliptic-curve discrete logarithms, pairings, or other primitives suspected
+  of compromise or material weakening. Do not weaken security parameters,
+  proof soundness, or zero knowledge to improve performance. Prefer exact
+  arithmetic experiments that introduce no cryptographic assumptions. Existing
+  backend security qualification is separate from arithmetic correctness; do
+  not infer post-quantum security from a hash-based or STARK label alone.
