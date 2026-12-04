@@ -1,0 +1,492 @@
+{
+  "arity": 12,
+  "base": "352ab2904e7114c7fb2e7d4f932081e258c6a2c28202e3285a4806293f41fcac",
+  "certificate": {
+    "all_f_ge_4": true,
+    "block_ranks": [
+      [
+        1,
+        3,
+        3
+      ],
+      [
+        2,
+        6,
+        5
+      ],
+      [
+        3,
+        9,
+        8
+      ],
+      [
+        4,
+        12,
+        10
+      ],
+      [
+        5,
+        15,
+        13
+      ],
+      [
+        6,
+        18,
+        15
+      ],
+      [
+        7,
+        21,
+        18
+      ],
+      [
+        8,
+        24,
+        20
+      ],
+      [
+        9,
+        27,
+        23
+      ],
+      [
+        10,
+        30,
+        25
+      ],
+      [
+        11,
+        33,
+        28
+      ],
+      [
+        12,
+        36,
+        30
+      ],
+      [
+        13,
+        39,
+        33
+      ],
+      [
+        14,
+        42,
+        35
+      ],
+      [
+        15,
+        45,
+        38
+      ],
+      [
+        16,
+        48,
+        40
+      ]
+    ],
+    "pooled_shift_line_rank": 140,
+    "sign_edge_ranks": {
+      "8": 448
+    },
+    "subset_tree": [
+      [
+        1,
+        0
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        8,
+        0
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        5,
+        1
+      ],
+      [
+        6,
+        2
+      ],
+      [
+        24,
+        8
+      ],
+      [
+        14,
+        6
+      ],
+      [
+        30,
+        14
+      ],
+      [
+        13,
+        5
+      ],
+      [
+        45,
+        13
+      ],
+      [
+        19,
+        3
+      ],
+      [
+        51,
+        19
+      ],
+      [
+        11,
+        3
+      ],
+      [
+        75,
+        11
+      ],
+      [
+        21,
+        5
+      ],
+      [
+        85,
+        21
+      ],
+      [
+        38,
+        6
+      ],
+      [
+        102,
+        38
+      ],
+      [
+        56,
+        24
+      ],
+      [
+        120,
+        56
+      ]
+    ],
+    "unique_mixed_line_support_witnesses": 49
+  },
+  "field": 2013265921,
+  "geometry": [
+    [
+      0,
+      1,
+      2
+    ],
+    [
+      3,
+      4,
+      5
+    ],
+    [
+      0,
+      1,
+      6
+    ],
+    [
+      2,
+      3,
+      4
+    ],
+    [
+      5,
+      6,
+      7
+    ]
+  ],
+  "labels": 5,
+  "lines": [
+    [
+      1,
+      3,
+      5
+    ],
+    [
+      0,
+      3,
+      4
+    ],
+    [
+      2,
+      3,
+      6
+    ],
+    [
+      0,
+      1,
+      2
+    ],
+    [
+      1,
+      4,
+      6
+    ],
+    [
+      0,
+      5,
+      6
+    ],
+    [
+      2,
+      4,
+      5
+    ]
+  ],
+  "numpy": "2.3.5",
+  "paper": "3344da59991ed94f9ba711217b29c1d760badfa6",
+  "results": [
+    {
+      "direct_full_additions": 1966080,
+      "direct_full_calls": 480,
+      "entries": 163840,
+      "f": 1,
+      "ordinary": {
+        "predictor": {
+          "add_sub": 3256320,
+          "child_calls": 480,
+          "mul": 450560,
+          "total": 3706880
+        },
+        "repair": {
+          "add_sub": 1638400,
+          "child_calls": 165,
+          "mul": 184320,
+          "total": 1822720
+        },
+        "total_calls": 645,
+        "total_field_ops": 5529600
+      },
+      "paths": {
+        "block": {
+          "channels": 18,
+          "charged": {
+            "add_sub": 6422528,
+            "child_calls": 1152,
+            "neg": 573440,
+            "total": 6995968
+          },
+          "exact": true,
+          "free": {
+            "add_sub": 2523136,
+            "child_calls": 384,
+            "neg": 557056,
+            "total": 3080192
+          },
+          "free_edges": 10,
+          "mixed_directed_slots": 30,
+          "normalization": {
+            "mul": 163840,
+            "total": 163840
+          },
+          "pencil_calls": 1536,
+          "repair": {
+            "add_sub": 1638400,
+            "child_calls": 165,
+            "mul": 184320,
+            "total": 1822720
+          },
+          "total_calls": 1701,
+          "total_field_ops": 12062720
+        },
+        "pooled": {
+          "channels": 140,
+          "charged": {
+            "add_sub": 6307840,
+            "child_calls": 1120,
+            "neg": 573440,
+            "total": 6881280
+          },
+          "exact": true,
+          "free": {
+            "add_sub": 2555904,
+            "child_calls": 384,
+            "neg": 573440,
+            "total": 3129344
+          },
+          "free_edges": 10,
+          "mixed_directed_slots": 280,
+          "mixed_shift_directed_slots": 40,
+          "normalization": {
+            "mul": 163840,
+            "total": 163840
+          },
+          "pencil_calls": 1504,
+          "repair": {
+            "add_sub": 1638400,
+            "child_calls": 165,
+            "mul": 184320,
+            "total": 1822720
+          },
+          "total_calls": 1669,
+          "total_field_ops": 11997184
+        },
+        "scalar": {
+          "channels": 21,
+          "charged": {
+            "add_sub": 7110656,
+            "child_calls": 1344,
+            "neg": 573440,
+            "total": 7684096
+          },
+          "exact": true,
+          "free": {
+            "add_sub": 2326528,
+            "child_calls": 384,
+            "neg": 458752,
+            "total": 2785280
+          },
+          "free_edges": 10,
+          "mixed_directed_slots": 0,
+          "normalization": {
+            "mul": 163840,
+            "total": 163840
+          },
+          "pencil_calls": 1728,
+          "repair": {
+            "add_sub": 1638400,
+            "child_calls": 165,
+            "mul": 184320,
+            "total": 1822720
+          },
+          "total_calls": 1893,
+          "total_field_ops": 12455936
+        }
+      },
+      "seed": 20261205
+    },
+    {
+      "direct_full_additions": 1966080,
+      "direct_full_calls": 480,
+      "entries": 163840,
+      "f": 1,
+      "ordinary": {
+        "predictor": {
+          "add_sub": 3256320,
+          "child_calls": 480,
+          "mul": 450560,
+          "total": 3706880
+        },
+        "repair": {
+          "add_sub": 1638400,
+          "child_calls": 165,
+          "mul": 184320,
+          "total": 1822720
+        },
+        "total_calls": 645,
+        "total_field_ops": 5529600
+      },
+      "paths": {
+        "block": {
+          "channels": 18,
+          "charged": {
+            "add_sub": 6422528,
+            "child_calls": 1152,
+            "neg": 573440,
+            "total": 6995968
+          },
+          "exact": true,
+          "free": {
+            "add_sub": 2523136,
+            "child_calls": 384,
+            "neg": 557056,
+            "total": 3080192
+          },
+          "free_edges": 10,
+          "mixed_directed_slots": 30,
+          "normalization": {
+            "mul": 163840,
+            "total": 163840
+          },
+          "pencil_calls": 1536,
+          "repair": {
+            "add_sub": 1638400,
+            "child_calls": 165,
+            "mul": 184320,
+            "total": 1822720
+          },
+          "total_calls": 1701,
+          "total_field_ops": 12062720
+        },
+        "pooled": {
+          "channels": 140,
+          "charged": {
+            "add_sub": 6307840,
+            "child_calls": 1120,
+            "neg": 573440,
+            "total": 6881280
+          },
+          "exact": true,
+          "free": {
+            "add_sub": 2555904,
+            "child_calls": 384,
+            "neg": 573440,
+            "total": 3129344
+          },
+          "free_edges": 10,
+          "mixed_directed_slots": 280,
+          "mixed_shift_directed_slots": 40,
+          "normalization": {
+            "mul": 163840,
+            "total": 163840
+          },
+          "pencil_calls": 1504,
+          "repair": {
+            "add_sub": 1638400,
+            "child_calls": 165,
+            "mul": 184320,
+            "total": 1822720
+          },
+          "total_calls": 1669,
+          "total_field_ops": 11997184
+        },
+        "scalar": {
+          "channels": 21,
+          "charged": {
+            "add_sub": 7110656,
+            "child_calls": 1344,
+            "neg": 573440,
+            "total": 7684096
+          },
+          "exact": true,
+          "free": {
+            "add_sub": 2326528,
+            "child_calls": 384,
+            "neg": 458752,
+            "total": 2785280
+          },
+          "free_edges": 10,
+          "mixed_directed_slots": 0,
+          "normalization": {
+            "mul": 163840,
+            "total": 163840
+          },
+          "pencil_calls": 1728,
+          "repair": {
+            "add_sub": 1638400,
+            "child_calls": 165,
+            "mul": 184320,
+            "total": 1822720
+          },
+          "total_calls": 1893,
+          "total_field_ops": 12455936
+        }
+      },
+      "seed": 20261206
+    }
+  ],
+  "schema": 1,
+  "scope": "Full width-one synthetic predictor and repair; no elapsed times, proof or RSS measurements.",
+  "shifts": 8,
+  "source_sha256": "fe3d534300e54662a1d7e7a4491d055a737738e004eaff286dbc7f93d5409957"
+}
