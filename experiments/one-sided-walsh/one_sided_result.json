@@ -1,0 +1,1714 @@
+{
+  "base": "060c682299b614b30ed3e3b670b558b2bd83ca7da21db64e9d598fb885084983",
+  "conditional": [
+    {
+      "arity": 7,
+      "direct_additions": 7168,
+      "direct_child_calls": 56,
+      "entries": 1024,
+      "exact_output_entries": 1024,
+      "f": 1,
+      "field_operations": 44800,
+      "output_sha256": "dc319ae648f5adcdd57ed4a377bea14a7acee3f756c4ce2d6f7725e76122613a",
+      "rows": 8,
+      "seed": 20261204,
+      "stages": {
+        "fused_checks": {
+          "additions": 768,
+          "axis_fibers": 128,
+          "child_calls": 2,
+          "multiplications": 768,
+          "permuted_entries": 512
+        },
+        "predictor": {
+          "additions": 768,
+          "axis_fibers": 384,
+          "child_calls": 6,
+          "multiplications": 1536,
+          "permuted_entries": 1536
+        },
+        "selected_entry": {
+          "additions": 15360,
+          "axis_fibers": 1536,
+          "child_calls": 24,
+          "multiplications": 3072,
+          "permuted_entries": 18432
+        },
+        "selected_exit": {
+          "additions": 15360,
+          "axis_fibers": 1536,
+          "child_calls": 24,
+          "multiplications": 7168,
+          "permuted_entries": 18432
+        }
+      },
+      "total": {
+        "additions": 32256,
+        "axis_fibers": 3584,
+        "child_calls": 56,
+        "multiplications": 12544,
+        "permuted_entries": 38912
+      }
+    },
+    {
+      "arity": 7,
+      "direct_additions": 1835008,
+      "direct_child_calls": 56,
+      "entries": 131072,
+      "exact_output_entries": 131072,
+      "f": 2,
+      "field_operations": 6651904,
+      "output_sha256": "aae5b517fc50a9650be31570bff0e7009705eaf53246f85dea30207b48c72123",
+      "rows": 8,
+      "seed": 20261204,
+      "stages": {
+        "fused_checks": {
+          "additions": 131072,
+          "axis_fibers": 8192,
+          "child_calls": 2,
+          "multiplications": 98304,
+          "permuted_entries": 65536
+        },
+        "predictor": {
+          "additions": 196608,
+          "axis_fibers": 24576,
+          "child_calls": 6,
+          "multiplications": 196608,
+          "permuted_entries": 196608
+        },
+        "selected_entry": {
+          "additions": 2359296,
+          "axis_fibers": 98304,
+          "child_calls": 24,
+          "multiplications": 393216,
+          "permuted_entries": 2359296
+        },
+        "selected_exit": {
+          "additions": 2359296,
+          "axis_fibers": 98304,
+          "child_calls": 24,
+          "multiplications": 917504,
+          "permuted_entries": 2359296
+        }
+      },
+      "total": {
+        "additions": 5046272,
+        "axis_fibers": 229376,
+        "child_calls": 56,
+        "multiplications": 1605632,
+        "permuted_entries": 4980736
+      }
+    },
+    {
+      "arity": 7,
+      "direct_additions": 1835008,
+      "direct_child_calls": 56,
+      "entries": 131072,
+      "exact_output_entries": 131072,
+      "f": 2,
+      "field_operations": 6651904,
+      "output_sha256": "95d6e6109d8efa265c6ab5f5aa17d9c5a54b65738573b17b5ac4cdf3d9b4cf3c",
+      "rows": 8,
+      "seed": 20261205,
+      "stages": {
+        "fused_checks": {
+          "additions": 131072,
+          "axis_fibers": 8192,
+          "child_calls": 2,
+          "multiplications": 98304,
+          "permuted_entries": 65536
+        },
+        "predictor": {
+          "additions": 196608,
+          "axis_fibers": 24576,
+          "child_calls": 6,
+          "multiplications": 196608,
+          "permuted_entries": 196608
+        },
+        "selected_entry": {
+          "additions": 2359296,
+          "axis_fibers": 98304,
+          "child_calls": 24,
+          "multiplications": 393216,
+          "permuted_entries": 2359296
+        },
+        "selected_exit": {
+          "additions": 2359296,
+          "axis_fibers": 98304,
+          "child_calls": 24,
+          "multiplications": 917504,
+          "permuted_entries": 2359296
+        }
+      },
+      "total": {
+        "additions": 5046272,
+        "axis_fibers": 229376,
+        "child_calls": 56,
+        "multiplications": 1605632,
+        "permuted_entries": 4980736
+      }
+    }
+  ],
+  "geometry_budget": {
+    "allowed_differences": [
+      3,
+      7,
+      11,
+      12,
+      13,
+      14,
+      16,
+      17,
+      18,
+      20,
+      21,
+      22,
+      24,
+      25,
+      26,
+      31
+    ],
+    "direct_calls": 1024,
+    "empty_support_calls": 1216,
+    "minimum_complete_calls_declared_model": 1216,
+    "projection_sum_at_least_four_lower_bound": 1264,
+    "singleton_cases": [
+      {
+        "coefficient": 1,
+        "complete_calls": 1312,
+        "difference": 3,
+        "projection_ranks": [
+          4,
+          8
+        ],
+        "rank": 16
+      },
+      {
+        "coefficient": -1,
+        "complete_calls": 1312,
+        "difference": 3,
+        "projection_ranks": [
+          4,
+          8
+        ],
+        "rank": 16
+      },
+      {
+        "coefficient": 2,
+        "complete_calls": 1408,
+        "difference": 3,
+        "projection_ranks": [
+          8,
+          8
+        ],
+        "rank": 32
+      },
+      {
+        "coefficient": 1,
+        "complete_calls": 1408,
+        "difference": 7,
+        "projection_ranks": [
+          8,
+          8
+        ],
+        "rank": 16
+      },
+      {
+        "coefficient": -1,
+        "complete_calls": 1408,
+        "difference": 7,
+        "projection_ranks": [
+          8,
+          8
+        ],
+        "rank": 16
+      },
+      {
+        "coefficient": 2,
+        "complete_calls": 1408,
+        "difference": 7,
+        "projection_ranks": [
+          8,
+          8
+        ],
+        "rank": 32
+      },
+      {
+        "coefficient": 1,
+        "complete_calls": 1408,
+        "difference": 11,
+        "projection_ranks": [
+          8,
+          8
+        ],
+        "rank": 16
+      },
+      {
+        "coefficient": -1,
+        "complete_calls": 1408,
+        "difference": 11,
+        "projection_ranks": [
+          8,
+          8
+        ],
+        "rank": 16
+      },
+      {
+        "coefficient": 2,
+        "complete_calls": 1408,
+        "difference": 11,
+        "projection_ranks": [
+          8,
+          8
+        ],
+        "rank": 32
+      },
+      {
+        "coefficient": 1,
+        "complete_calls": 1312,
+        "difference": 12,
+        "projection_ranks": [
+          8,
+          4
+        ],
+        "rank": 16
+      },
+      {
+        "coefficient": -1,
+        "complete_calls": 1312,
+        "difference": 12,
+        "projection_ranks": [
+          8,
+          4
+        ],
+        "rank": 16
+      },
+      {
+        "coefficient": 2,
+        "complete_calls": 1408,
+        "difference": 12,
+        "projection_ranks": [
+          8,
+          8
+        ],
+        "rank": 32
+      },
+      {
+        "coefficient": 1,
+        "complete_calls": 1408,
+        "difference": 13,
+        "projection_ranks": [
+          8,
+          8
+        ],
+        "rank": 16
+      },
+      {
+        "coefficient": -1,
+        "complete_calls": 1408,
+        "difference": 13,
+        "projection_ranks": [
+          8,
+          8
+        ],
+        "rank": 16
+      },
+      {
+        "coefficient": 2,
+        "complete_calls": 1408,
+        "difference": 13,
+        "projection_ranks": [
+          8,
+          8
+        ],
+        "rank": 32
+      },
+      {
+        "coefficient": 1,
+        "complete_calls": 1408,
+        "difference": 14,
+        "projection_ranks": [
+          8,
+          8
+        ],
+        "rank": 16
+      },
+      {
+        "coefficient": -1,
+        "complete_calls": 1408,
+        "difference": 14,
+        "projection_ranks": [
+          8,
+          8
+        ],
+        "rank": 16
+      },
+      {
+        "coefficient": 2,
+        "complete_calls": 1408,
+        "difference": 14,
+        "projection_ranks": [
+          8,
+          8
+        ],
+        "rank": 32
+      },
+      {
+        "coefficient": 1,
+        "complete_calls": 1216,
+        "difference": 16,
+        "projection_ranks": [
+          4,
+          4
+        ],
+        "rank": 16
+      },
+      {
+        "coefficient": -1,
+        "complete_calls": 1216,
+        "difference": 16,
+        "projection_ranks": [
+          4,
+          4
+        ],
+        "rank": 16
+      },
+      {
+        "coefficient": 2,
+        "complete_calls": 1408,
+        "difference": 16,
+        "projection_ranks": [
+          8,
+          8
+        ],
+        "rank": 32
+      },
+      {
+        "coefficient": 1,
+        "complete_calls": 1312,
+        "difference": 17,
+        "projection_ranks": [
+          4,
+          8
+        ],
+        "rank": 16
+      },
+      {
+        "coefficient": -1,
+        "complete_calls": 1312,
+        "difference": 17,
+        "projection_ranks": [
+          4,
+          8
+        ],
+        "rank": 16
+      },
+      {
+        "coefficient": 2,
+        "complete_calls": 1408,
+        "difference": 17,
+        "projection_ranks": [
+          8,
+          8
+        ],
+        "rank": 32
+      },
+      {
+        "coefficient": 1,
+        "complete_calls": 1312,
+        "difference": 18,
+        "projection_ranks": [
+          4,
+          8
+        ],
+        "rank": 16
+      },
+      {
+        "coefficient": -1,
+        "complete_calls": 1312,
+        "difference": 18,
+        "projection_ranks": [
+          4,
+          8
+        ],
+        "rank": 16
+      },
+      {
+        "coefficient": 2,
+        "complete_calls": 1408,
+        "difference": 18,
+        "projection_ranks": [
+          8,
+          8
+        ],
+        "rank": 32
+      },
+      {
+        "coefficient": 1,
+        "complete_calls": 1312,
+        "difference": 20,
+        "projection_ranks": [
+          8,
+          4
+        ],
+        "rank": 16
+      },
+      {
+        "coefficient": -1,
+        "complete_calls": 1312,
+        "difference": 20,
+        "projection_ranks": [
+          8,
+          4
+        ],
+        "rank": 16
+      },
+      {
+        "coefficient": 2,
+        "complete_calls": 1408,
+        "difference": 20,
+        "projection_ranks": [
+          8,
+          8
+        ],
+        "rank": 32
+      },
+      {
+        "coefficient": 1,
+        "complete_calls": 1408,
+        "difference": 21,
+        "projection_ranks": [
+          8,
+          8
+        ],
+        "rank": 16
+      },
+      {
+        "coefficient": -1,
+        "complete_calls": 1408,
+        "difference": 21,
+        "projection_ranks": [
+          8,
+          8
+        ],
+        "rank": 16
+      },
+      {
+        "coefficient": 2,
+        "complete_calls": 1408,
+        "difference": 21,
+        "projection_ranks": [
+          8,
+          8
+        ],
+        "rank": 32
+      },
+      {
+        "coefficient": 1,
+        "complete_calls": 1408,
+        "difference": 22,
+        "projection_ranks": [
+          8,
+          8
+        ],
+        "rank": 16
+      },
+      {
+        "coefficient": -1,
+        "complete_calls": 1408,
+        "difference": 22,
+        "projection_ranks": [
+          8,
+          8
+        ],
+        "rank": 16
+      },
+      {
+        "coefficient": 2,
+        "complete_calls": 1408,
+        "difference": 22,
+        "projection_ranks": [
+          8,
+          8
+        ],
+        "rank": 32
+      },
+      {
+        "coefficient": 1,
+        "complete_calls": 1312,
+        "difference": 24,
+        "projection_ranks": [
+          8,
+          4
+        ],
+        "rank": 16
+      },
+      {
+        "coefficient": -1,
+        "complete_calls": 1312,
+        "difference": 24,
+        "projection_ranks": [
+          8,
+          4
+        ],
+        "rank": 16
+      },
+      {
+        "coefficient": 2,
+        "complete_calls": 1408,
+        "difference": 24,
+        "projection_ranks": [
+          8,
+          8
+        ],
+        "rank": 32
+      },
+      {
+        "coefficient": 1,
+        "complete_calls": 1408,
+        "difference": 25,
+        "projection_ranks": [
+          8,
+          8
+        ],
+        "rank": 16
+      },
+      {
+        "coefficient": -1,
+        "complete_calls": 1408,
+        "difference": 25,
+        "projection_ranks": [
+          8,
+          8
+        ],
+        "rank": 16
+      },
+      {
+        "coefficient": 2,
+        "complete_calls": 1408,
+        "difference": 25,
+        "projection_ranks": [
+          8,
+          8
+        ],
+        "rank": 32
+      },
+      {
+        "coefficient": 1,
+        "complete_calls": 1408,
+        "difference": 26,
+        "projection_ranks": [
+          8,
+          8
+        ],
+        "rank": 16
+      },
+      {
+        "coefficient": -1,
+        "complete_calls": 1408,
+        "difference": 26,
+        "projection_ranks": [
+          8,
+          8
+        ],
+        "rank": 16
+      },
+      {
+        "coefficient": 2,
+        "complete_calls": 1408,
+        "difference": 26,
+        "projection_ranks": [
+          8,
+          8
+        ],
+        "rank": 32
+      },
+      {
+        "coefficient": 1,
+        "complete_calls": 1408,
+        "difference": 31,
+        "projection_ranks": [
+          8,
+          8
+        ],
+        "rank": 16
+      },
+      {
+        "coefficient": -1,
+        "complete_calls": 1408,
+        "difference": 31,
+        "projection_ranks": [
+          8,
+          8
+        ],
+        "rank": 16
+      },
+      {
+        "coefficient": 2,
+        "complete_calls": 1408,
+        "difference": 31,
+        "projection_ranks": [
+          8,
+          8
+        ],
+        "rank": 32
+      }
+    ],
+    "two_projection_sum_three_lower_bound": 1288
+  },
+  "half_basis_primitives": {
+    "1": {
+      "balanced_negative": 1,
+      "basis_vectors": 2
+    },
+    "2": {
+      "balanced_negative": 2,
+      "basis_vectors": 4
+    },
+    "3": {
+      "balanced_negative": 4,
+      "basis_vectors": 8
+    },
+    "4": {
+      "balanced_negative": 8,
+      "basis_vectors": 16
+    },
+    "5": {
+      "balanced_negative": 16,
+      "basis_vectors": 32
+    },
+    "6": {
+      "balanced_negative": 32,
+      "basis_vectors": 64
+    }
+  },
+  "modulus": 2013265921,
+  "numpy": "2.3.5",
+  "paper": "3344da59991ed94f9ba711217b29c1d760badfa6",
+  "routes": [
+    {
+      "arity": 8,
+      "charged_rank": 7,
+      "direct_additions": 262144,
+      "direct_child_calls": 1024,
+      "entries": 32768,
+      "exact_cross_entries": 24576,
+      "exact_output_entries": 32768,
+      "f": 1,
+      "field_operations": 1680384,
+      "mode": "plain",
+      "output_sha256": "f81fa13572fdc63f4eb39c392536c674033dc42f405de121506d968ba1cb32a5",
+      "rows": 128,
+      "seed": 20261204,
+      "source_destination_restricted_ranks": [
+        5,
+        5
+      ],
+      "stages": {
+        "anchor": {
+          "additions": 65536,
+          "axis_fibers": 32768,
+          "child_calls": 256
+        },
+        "charged": {
+          "additions": 410112,
+          "axis_fibers": 32256,
+          "child_calls": 252,
+          "multiplications": 10752,
+          "negations": 30720,
+          "permuted_entries": 98304
+        },
+        "free_destination": {
+          "additions": 270336,
+          "axis_fibers": 73728,
+          "child_calls": 576,
+          "permuted_entries": 245760
+        },
+        "free_middle": {
+          "additions": 393216,
+          "multiplications": 49152,
+          "permuted_entries": 393216,
+          "zero_filled_entries": 122880
+        },
+        "free_source": {
+          "additions": 147456,
+          "axis_fibers": 73728,
+          "child_calls": 576,
+          "permuted_entries": 245760,
+          "zero_filled_entries": 24576
+        },
+        "inverse_repair": {
+          "additions": 90112,
+          "axis_fibers": 24576,
+          "child_calls": 192,
+          "multiplications": 49152,
+          "zero_filled_entries": 32768
+        },
+        "row_entry": {
+          "additions": 65536
+        },
+        "row_exit": {
+          "additions": 65536,
+          "multiplications": 32768
+        }
+      },
+      "total": {
+        "additions": 1507840,
+        "axis_fibers": 237056,
+        "child_calls": 1852,
+        "multiplications": 141824,
+        "negations": 30720,
+        "permuted_entries": 983040,
+        "zero_filled_entries": 180224
+      }
+    },
+    {
+      "arity": 8,
+      "charged_rank": 7,
+      "direct_additions": 262144,
+      "direct_child_calls": 1024,
+      "entries": 32768,
+      "exact_cross_entries": 24576,
+      "exact_output_entries": 32768,
+      "f": 1,
+      "field_operations": 1676160,
+      "mode": "joint",
+      "output_sha256": "f81fa13572fdc63f4eb39c392536c674033dc42f405de121506d968ba1cb32a5",
+      "rows": 128,
+      "seed": 20261204,
+      "source_destination_restricted_ranks": [
+        5,
+        5
+      ],
+      "stages": {
+        "anchor": {
+          "additions": 65536,
+          "axis_fibers": 32768,
+          "child_calls": 256
+        },
+        "free_destination": {
+          "additions": 270336,
+          "axis_fibers": 73728,
+          "child_calls": 576,
+          "permuted_entries": 245760
+        },
+        "free_middle": {
+          "additions": 393216,
+          "multiplications": 49152,
+          "permuted_entries": 393216,
+          "zero_filled_entries": 122880
+        },
+        "free_source": {
+          "additions": 147456,
+          "axis_fibers": 73728,
+          "child_calls": 576,
+          "permuted_entries": 245760,
+          "zero_filled_entries": 24576
+        },
+        "inverse_repair": {
+          "additions": 90112,
+          "axis_fibers": 24576,
+          "child_calls": 192,
+          "multiplications": 49152,
+          "zero_filled_entries": 32768
+        },
+        "joint_charged": {
+          "additions": 394752,
+          "axis_fibers": 30720,
+          "child_calls": 240,
+          "multiplications": 10752,
+          "negations": 41856,
+          "permuted_entries": 268800
+        },
+        "row_entry": {
+          "additions": 65536
+        },
+        "row_exit": {
+          "additions": 65536,
+          "multiplications": 32768
+        }
+      },
+      "total": {
+        "additions": 1492480,
+        "axis_fibers": 235520,
+        "child_calls": 1840,
+        "multiplications": 141824,
+        "negations": 41856,
+        "permuted_entries": 1153536,
+        "zero_filled_entries": 180224
+      }
+    },
+    {
+      "arity": 8,
+      "charged_rank": 16,
+      "direct_additions": 262144,
+      "direct_child_calls": 1024,
+      "entries": 32768,
+      "exact_cross_entries": 24576,
+      "exact_output_entries": 32768,
+      "f": 1,
+      "field_operations": 1121280,
+      "mode": "complement",
+      "output_sha256": "f81fa13572fdc63f4eb39c392536c674033dc42f405de121506d968ba1cb32a5",
+      "rows": 128,
+      "seed": 20261204,
+      "source_destination_restricted_ranks": [
+        4,
+        4
+      ],
+      "stages": {
+        "anchor": {
+          "additions": 65536,
+          "axis_fibers": 32768,
+          "child_calls": 256
+        },
+        "free_destination": {
+          "additions": 122880,
+          "axis_fibers": 36864,
+          "child_calls": 288,
+          "permuted_entries": 98304
+        },
+        "free_middle": {
+          "additions": 49152,
+          "permuted_entries": 98304,
+          "zero_filled_entries": 49152
+        },
+        "free_source": {
+          "additions": 73728,
+          "axis_fibers": 36864,
+          "child_calls": 288,
+          "permuted_entries": 98304,
+          "zero_filled_entries": 24576
+        },
+        "inverse_repair": {
+          "additions": 90112,
+          "axis_fibers": 24576,
+          "child_calls": 192,
+          "multiplications": 49152,
+          "zero_filled_entries": 32768
+        },
+        "joint_charged": {
+          "additions": 466944,
+          "axis_fibers": 24576,
+          "child_calls": 192,
+          "multiplications": 24576,
+          "negations": 15360,
+          "permuted_entries": 270336
+        },
+        "row_entry": {
+          "additions": 65536
+        },
+        "row_exit": {
+          "additions": 65536,
+          "multiplications": 32768
+        }
+      },
+      "total": {
+        "additions": 999424,
+        "axis_fibers": 155648,
+        "child_calls": 1216,
+        "multiplications": 106496,
+        "negations": 15360,
+        "permuted_entries": 565248,
+        "zero_filled_entries": 106496
+      }
+    },
+    {
+      "arity": 8,
+      "charged_rank": 16,
+      "direct_additions": 262144,
+      "direct_child_calls": 1024,
+      "entries": 32768,
+      "exact_cross_entries": 24576,
+      "exact_output_entries": 32768,
+      "f": 1,
+      "field_operations": 737280,
+      "mode": "complement_pair",
+      "output_sha256": "f81fa13572fdc63f4eb39c392536c674033dc42f405de121506d968ba1cb32a5",
+      "rows": 128,
+      "seed": 20261204,
+      "source_destination_restricted_ranks": [
+        4,
+        4
+      ],
+      "stages": {
+        "anchor": {
+          "additions": 65536,
+          "axis_fibers": 32768,
+          "child_calls": 256
+        },
+        "free_destination": {
+          "additions": 122880,
+          "axis_fibers": 36864,
+          "child_calls": 288,
+          "permuted_entries": 98304
+        },
+        "free_middle": {
+          "additions": 49152,
+          "permuted_entries": 98304,
+          "zero_filled_entries": 49152
+        },
+        "free_source": {
+          "additions": 73728,
+          "axis_fibers": 36864,
+          "child_calls": 288,
+          "permuted_entries": 98304,
+          "zero_filled_entries": 24576
+        },
+        "inverse_repair": {
+          "additions": 90112,
+          "axis_fibers": 24576,
+          "child_calls": 192,
+          "multiplications": 49152,
+          "zero_filled_entries": 32768
+        },
+        "joint_charged": {
+          "additions": 122880,
+          "axis_fibers": 24576,
+          "child_calls": 192,
+          "permuted_entries": 147456
+        },
+        "row_entry": {
+          "additions": 65536
+        },
+        "row_exit": {
+          "additions": 65536,
+          "multiplications": 32768
+        }
+      },
+      "total": {
+        "additions": 655360,
+        "axis_fibers": 155648,
+        "child_calls": 1216,
+        "multiplications": 81920,
+        "permuted_entries": 442368,
+        "zero_filled_entries": 106496
+      }
+    },
+    {
+      "arity": 8,
+      "charged_rank": 32,
+      "direct_additions": 262144,
+      "direct_child_calls": 1024,
+      "entries": 32768,
+      "exact_cross_entries": 24576,
+      "exact_output_entries": 32768,
+      "f": 1,
+      "field_operations": 1308672,
+      "mode": "identity",
+      "output_sha256": "f81fa13572fdc63f4eb39c392536c674033dc42f405de121506d968ba1cb32a5",
+      "rows": 128,
+      "seed": 20261204,
+      "source_destination_restricted_ranks": [
+        8,
+        8
+      ],
+      "stages": {
+        "anchor": {
+          "additions": 65536,
+          "axis_fibers": 32768,
+          "child_calls": 256
+        },
+        "free_destination": {
+          "additions": 73728,
+          "axis_fibers": 24576,
+          "child_calls": 192,
+          "permuted_entries": 49152
+        },
+        "free_middle": {
+          "zero_filled_entries": 24576
+        },
+        "free_source": {
+          "additions": 49152,
+          "axis_fibers": 24576,
+          "child_calls": 192,
+          "permuted_entries": 49152,
+          "zero_filled_entries": 24576
+        },
+        "inverse_repair": {
+          "additions": 90112,
+          "axis_fibers": 24576,
+          "child_calls": 192,
+          "multiplications": 49152,
+          "zero_filled_entries": 32768
+        },
+        "joint_charged": {
+          "additions": 737280,
+          "axis_fibers": 49152,
+          "child_calls": 384,
+          "multiplications": 49152,
+          "negations": 30720,
+          "permuted_entries": 344064
+        },
+        "row_entry": {
+          "additions": 65536
+        },
+        "row_exit": {
+          "additions": 65536,
+          "multiplications": 32768
+        }
+      },
+      "total": {
+        "additions": 1146880,
+        "axis_fibers": 155648,
+        "child_calls": 1216,
+        "multiplications": 131072,
+        "negations": 30720,
+        "permuted_entries": 442368,
+        "zero_filled_entries": 81920
+      }
+    },
+    {
+      "arity": 8,
+      "charged_rank": null,
+      "direct_additions": 262144,
+      "direct_child_calls": 1024,
+      "entries": 32768,
+      "exact_cross_entries": 24576,
+      "exact_output_entries": 32768,
+      "f": 1,
+      "field_operations": 589824,
+      "mode": "ordinary",
+      "output_sha256": "f81fa13572fdc63f4eb39c392536c674033dc42f405de121506d968ba1cb32a5",
+      "rows": 128,
+      "seed": 20261204,
+      "source_destination_restricted_ranks": null,
+      "stages": {
+        "anchor": {
+          "additions": 65536,
+          "axis_fibers": 32768,
+          "child_calls": 256
+        },
+        "inverse_repair": {
+          "additions": 90112,
+          "axis_fibers": 24576,
+          "child_calls": 192,
+          "multiplications": 49152,
+          "zero_filled_entries": 32768
+        },
+        "ordinary_cross": {
+          "additions": 221184,
+          "axis_fibers": 86016,
+          "child_calls": 672,
+          "zero_filled_entries": 24576
+        },
+        "row_entry": {
+          "additions": 65536
+        },
+        "row_exit": {
+          "additions": 65536,
+          "multiplications": 32768
+        }
+      },
+      "total": {
+        "additions": 507904,
+        "axis_fibers": 143360,
+        "child_calls": 1120,
+        "multiplications": 81920,
+        "zero_filled_entries": 57344
+      }
+    },
+    {
+      "arity": 8,
+      "charged_rank": 7,
+      "direct_additions": 134217728,
+      "direct_child_calls": 1024,
+      "entries": 8388608,
+      "exact_cross_entries": 6291456,
+      "exact_output_entries": 8388608,
+      "f": 2,
+      "field_operations": 551550976,
+      "mode": "plain",
+      "output_sha256": "0e38d04917bdd38ec5e39c63d2c66448b0c1c19470c847f001dd9834627cbc75",
+      "rows": 128,
+      "seed": 20261204,
+      "source_destination_restricted_ranks": [
+        5,
+        5
+      ],
+      "stages": {
+        "anchor": {
+          "additions": 33554432,
+          "axis_fibers": 4194304,
+          "child_calls": 256
+        },
+        "charged": {
+          "additions": 121503744,
+          "axis_fibers": 4128768,
+          "child_calls": 252,
+          "multiplications": 2752512,
+          "negations": 7864320,
+          "permuted_entries": 25165824
+        },
+        "free_destination": {
+          "additions": 106954752,
+          "axis_fibers": 9437184,
+          "child_calls": 576,
+          "permuted_entries": 62914560
+        },
+        "free_middle": {
+          "additions": 100663296,
+          "multiplications": 12582912,
+          "permuted_entries": 100663296,
+          "zero_filled_entries": 31457280
+        },
+        "free_source": {
+          "additions": 75497472,
+          "axis_fibers": 9437184,
+          "child_calls": 576,
+          "permuted_entries": 62914560,
+          "zero_filled_entries": 6291456
+        },
+        "inverse_repair": {
+          "additions": 35651584,
+          "axis_fibers": 3145728,
+          "child_calls": 192,
+          "multiplications": 12582912,
+          "zero_filled_entries": 8388608
+        },
+        "row_entry": {
+          "additions": 16777216
+        },
+        "row_exit": {
+          "additions": 16777216,
+          "multiplications": 8388608
+        }
+      },
+      "total": {
+        "additions": 507379712,
+        "axis_fibers": 30343168,
+        "child_calls": 1852,
+        "multiplications": 36306944,
+        "negations": 7864320,
+        "permuted_entries": 251658240,
+        "zero_filled_entries": 46137344
+      }
+    },
+    {
+      "arity": 8,
+      "charged_rank": 7,
+      "direct_additions": 134217728,
+      "direct_child_calls": 1024,
+      "entries": 8388608,
+      "exact_cross_entries": 6291456,
+      "exact_output_entries": 8388608,
+      "f": 2,
+      "field_operations": 551501824,
+      "mode": "joint",
+      "output_sha256": "0e38d04917bdd38ec5e39c63d2c66448b0c1c19470c847f001dd9834627cbc75",
+      "rows": 128,
+      "seed": 20261204,
+      "source_destination_restricted_ranks": [
+        5,
+        5
+      ],
+      "stages": {
+        "anchor": {
+          "additions": 33554432,
+          "axis_fibers": 4194304,
+          "child_calls": 256
+        },
+        "free_destination": {
+          "additions": 106954752,
+          "axis_fibers": 9437184,
+          "child_calls": 576,
+          "permuted_entries": 62914560
+        },
+        "free_middle": {
+          "additions": 100663296,
+          "multiplications": 12582912,
+          "permuted_entries": 100663296,
+          "zero_filled_entries": 31457280
+        },
+        "free_source": {
+          "additions": 75497472,
+          "axis_fibers": 9437184,
+          "child_calls": 576,
+          "permuted_entries": 62914560,
+          "zero_filled_entries": 6291456
+        },
+        "inverse_repair": {
+          "additions": 35651584,
+          "axis_fibers": 3145728,
+          "child_calls": 192,
+          "multiplications": 12582912,
+          "zero_filled_entries": 8388608
+        },
+        "joint_charged": {
+          "additions": 116785152,
+          "axis_fibers": 3932160,
+          "child_calls": 240,
+          "multiplications": 2752512,
+          "negations": 12533760,
+          "permuted_entries": 68812800
+        },
+        "row_entry": {
+          "additions": 16777216
+        },
+        "row_exit": {
+          "additions": 16777216,
+          "multiplications": 8388608
+        }
+      },
+      "total": {
+        "additions": 502661120,
+        "axis_fibers": 30146560,
+        "child_calls": 1840,
+        "multiplications": 36306944,
+        "negations": 12533760,
+        "permuted_entries": 295305216,
+        "zero_filled_entries": 46137344
+      }
+    },
+    {
+      "arity": 8,
+      "charged_rank": 16,
+      "direct_additions": 134217728,
+      "direct_child_calls": 1024,
+      "entries": 8388608,
+      "exact_cross_entries": 6291456,
+      "exact_output_entries": 8388608,
+      "f": 2,
+      "field_operations": 268435456,
+      "mode": "complement_pair",
+      "output_sha256": "0e38d04917bdd38ec5e39c63d2c66448b0c1c19470c847f001dd9834627cbc75",
+      "rows": 128,
+      "seed": 20261204,
+      "source_destination_restricted_ranks": [
+        4,
+        4
+      ],
+      "stages": {
+        "anchor": {
+          "additions": 33554432,
+          "axis_fibers": 4194304,
+          "child_calls": 256
+        },
+        "free_destination": {
+          "additions": 50331648,
+          "axis_fibers": 4718592,
+          "child_calls": 288,
+          "permuted_entries": 25165824
+        },
+        "free_middle": {
+          "additions": 12582912,
+          "permuted_entries": 25165824,
+          "zero_filled_entries": 12582912
+        },
+        "free_source": {
+          "additions": 37748736,
+          "axis_fibers": 4718592,
+          "child_calls": 288,
+          "permuted_entries": 25165824,
+          "zero_filled_entries": 6291456
+        },
+        "inverse_repair": {
+          "additions": 35651584,
+          "axis_fibers": 3145728,
+          "child_calls": 192,
+          "multiplications": 12582912,
+          "zero_filled_entries": 8388608
+        },
+        "joint_charged": {
+          "additions": 44040192,
+          "axis_fibers": 3145728,
+          "child_calls": 192,
+          "permuted_entries": 37748736
+        },
+        "row_entry": {
+          "additions": 16777216
+        },
+        "row_exit": {
+          "additions": 16777216,
+          "multiplications": 8388608
+        }
+      },
+      "total": {
+        "additions": 247463936,
+        "axis_fibers": 19922944,
+        "child_calls": 1216,
+        "multiplications": 20971520,
+        "permuted_entries": 113246208,
+        "zero_filled_entries": 27262976
+      }
+    },
+    {
+      "arity": 8,
+      "charged_rank": null,
+      "direct_additions": 134217728,
+      "direct_child_calls": 1024,
+      "entries": 8388608,
+      "exact_cross_entries": 6291456,
+      "exact_output_entries": 8388608,
+      "f": 2,
+      "field_operations": 224395264,
+      "mode": "ordinary",
+      "output_sha256": "0e38d04917bdd38ec5e39c63d2c66448b0c1c19470c847f001dd9834627cbc75",
+      "rows": 128,
+      "seed": 20261204,
+      "source_destination_restricted_ranks": null,
+      "stages": {
+        "anchor": {
+          "additions": 33554432,
+          "axis_fibers": 4194304,
+          "child_calls": 256
+        },
+        "inverse_repair": {
+          "additions": 35651584,
+          "axis_fibers": 3145728,
+          "child_calls": 192,
+          "multiplications": 12582912,
+          "zero_filled_entries": 8388608
+        },
+        "ordinary_cross": {
+          "additions": 100663296,
+          "axis_fibers": 11010048,
+          "child_calls": 672,
+          "zero_filled_entries": 6291456
+        },
+        "row_entry": {
+          "additions": 16777216
+        },
+        "row_exit": {
+          "additions": 16777216,
+          "multiplications": 8388608
+        }
+      },
+      "total": {
+        "additions": 203423744,
+        "axis_fibers": 18350080,
+        "child_calls": 1120,
+        "multiplications": 20971520,
+        "zero_filled_entries": 14680064
+      }
+    },
+    {
+      "arity": 8,
+      "charged_rank": 16,
+      "direct_additions": 134217728,
+      "direct_child_calls": 1024,
+      "entries": 8388608,
+      "exact_cross_entries": 6291456,
+      "exact_output_entries": 8388608,
+      "f": 2,
+      "field_operations": 268435456,
+      "mode": "complement_pair",
+      "output_sha256": "1e5e1d07a08c4bdf72f6a28fd2be8579c994030619c12df74caacd6de0c34bc3",
+      "rows": 128,
+      "seed": 20261205,
+      "source_destination_restricted_ranks": [
+        4,
+        4
+      ],
+      "stages": {
+        "anchor": {
+          "additions": 33554432,
+          "axis_fibers": 4194304,
+          "child_calls": 256
+        },
+        "free_destination": {
+          "additions": 50331648,
+          "axis_fibers": 4718592,
+          "child_calls": 288,
+          "permuted_entries": 25165824
+        },
+        "free_middle": {
+          "additions": 12582912,
+          "permuted_entries": 25165824,
+          "zero_filled_entries": 12582912
+        },
+        "free_source": {
+          "additions": 37748736,
+          "axis_fibers": 4718592,
+          "child_calls": 288,
+          "permuted_entries": 25165824,
+          "zero_filled_entries": 6291456
+        },
+        "inverse_repair": {
+          "additions": 35651584,
+          "axis_fibers": 3145728,
+          "child_calls": 192,
+          "multiplications": 12582912,
+          "zero_filled_entries": 8388608
+        },
+        "joint_charged": {
+          "additions": 44040192,
+          "axis_fibers": 3145728,
+          "child_calls": 192,
+          "permuted_entries": 37748736
+        },
+        "row_entry": {
+          "additions": 16777216
+        },
+        "row_exit": {
+          "additions": 16777216,
+          "multiplications": 8388608
+        }
+      },
+      "total": {
+        "additions": 247463936,
+        "axis_fibers": 19922944,
+        "child_calls": 1216,
+        "multiplications": 20971520,
+        "permuted_entries": 113246208,
+        "zero_filled_entries": 27262976
+      }
+    }
+  ],
+  "schema": "finite-fourier-lab/one-sided-walsh-v1",
+  "scope": "Full width-one and width-two synthetic Walsh arrays, no timing, cyclic NTT, recursion or proving claim. Field operations are exact logical application counts; named movement excludes physical traffic and peak RSS. Setup/index metadata and independent reference work excluded.",
+  "script_sha256": "2afa80674c2f3e2f83c70bfc66d9ba278e0503b69b806ef518b3a54ba8f95cae",
+  "sparse_bound_checks": [
+    {
+      "W": 8,
+      "all_sign_edges_checked": 448,
+      "inverse_budget": [
+        {
+          "axis": 6,
+          "check_calls": 1,
+          "inverse_calls": 1,
+          "minimum_target_calls": 8,
+          "rank_difference_max": 8
+        },
+        {
+          "axis": 5,
+          "check_calls": 1,
+          "inverse_calls": 2,
+          "minimum_target_calls": 8,
+          "rank_difference_max": 8
+        },
+        {
+          "axis": 4,
+          "check_calls": 1,
+          "inverse_calls": 4,
+          "minimum_target_calls": 8,
+          "rank_difference_max": 8
+        },
+        {
+          "axis": 3,
+          "check_calls": 1,
+          "inverse_calls": 4,
+          "minimum_target_calls": 8,
+          "rank_difference_max": 8
+        },
+        {
+          "axis": 2,
+          "check_calls": 1,
+          "inverse_calls": 4,
+          "minimum_target_calls": 8,
+          "rank_difference_max": 8
+        },
+        {
+          "axis": 1,
+          "check_calls": 1,
+          "inverse_calls": 4,
+          "minimum_target_calls": 8,
+          "rank_difference_max": 8
+        },
+        {
+          "axis": 0,
+          "check_calls": 1,
+          "inverse_calls": 4,
+          "minimum_target_calls": 8,
+          "rank_difference_max": 8
+        }
+      ],
+      "m": 7,
+      "max_pointwise_rank_deficit": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "min_error_union": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "name": "fano",
+      "s": 1
+    },
+    {
+      "W": 16,
+      "all_sign_edges_checked": 2304,
+      "inverse_budget": [
+        {
+          "axis": 8,
+          "check_calls": 3,
+          "inverse_calls": 3,
+          "minimum_target_calls": 16,
+          "rank_difference_max": 16
+        },
+        {
+          "axis": 7,
+          "check_calls": 3,
+          "inverse_calls": 4,
+          "minimum_target_calls": 16,
+          "rank_difference_max": 16
+        },
+        {
+          "axis": 6,
+          "check_calls": 3,
+          "inverse_calls": 6,
+          "minimum_target_calls": 16,
+          "rank_difference_max": 16
+        },
+        {
+          "axis": 5,
+          "check_calls": 3,
+          "inverse_calls": 8,
+          "minimum_target_calls": 16,
+          "rank_difference_max": 16
+        },
+        {
+          "axis": 4,
+          "check_calls": 3,
+          "inverse_calls": 8,
+          "minimum_target_calls": 16,
+          "rank_difference_max": 16
+        },
+        {
+          "axis": 3,
+          "check_calls": 3,
+          "inverse_calls": 8,
+          "minimum_target_calls": 16,
+          "rank_difference_max": 16
+        },
+        {
+          "axis": 2,
+          "check_calls": 3,
+          "inverse_calls": 8,
+          "minimum_target_calls": 16,
+          "rank_difference_max": 16
+        },
+        {
+          "axis": 1,
+          "check_calls": 3,
+          "inverse_calls": 8,
+          "minimum_target_calls": 16,
+          "rank_difference_max": 16
+        },
+        {
+          "axis": 0,
+          "check_calls": 3,
+          "inverse_calls": 8,
+          "minimum_target_calls": 16,
+          "rank_difference_max": 16
+        }
+      ],
+      "m": 9,
+      "max_pointwise_rank_deficit": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "min_error_union": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "name": "hamming",
+      "s": 3
+    },
+    {
+      "W": 8,
+      "all_sign_edges_checked": 12,
+      "inverse_budget": [
+        {
+          "axis": 2,
+          "check_calls": 4,
+          "inverse_calls": 4,
+          "minimum_target_calls": 8,
+          "rank_difference_max": 0
+        },
+        {
+          "axis": 1,
+          "check_calls": 4,
+          "inverse_calls": 4,
+          "minimum_target_calls": 8,
+          "rank_difference_max": 0
+        },
+        {
+          "axis": 0,
+          "check_calls": 4,
+          "inverse_calls": 4,
+          "minimum_target_calls": 8,
+          "rank_difference_max": 0
+        }
+      ],
+      "m": 3,
+      "max_pointwise_rank_deficit": [
+        8,
+        8,
+        8
+      ],
+      "min_error_union": [
+        8,
+        8,
+        8
+      ],
+      "name": "constant",
+      "s": 4
+    },
+    {
+      "W": 8,
+      "all_sign_edges_checked": 12,
+      "inverse_budget": [
+        {
+          "axis": 2,
+          "check_calls": 4,
+          "inverse_calls": 3,
+          "minimum_target_calls": 8,
+          "rank_difference_max": 4
+        },
+        {
+          "axis": 1,
+          "check_calls": 4,
+          "inverse_calls": 4,
+          "minimum_target_calls": 8,
+          "rank_difference_max": 4
+        },
+        {
+          "axis": 0,
+          "check_calls": 4,
+          "inverse_calls": 4,
+          "minimum_target_calls": 8,
+          "rank_difference_max": 4
+        }
+      ],
+      "m": 3,
+      "max_pointwise_rank_deficit": [
+        4,
+        4,
+        4
+      ],
+      "min_error_union": [
+        4,
+        4,
+        4
+      ],
+      "name": "monomial",
+      "s": 4
+    }
+  ],
+  "sqrt2": 1380643020
+}

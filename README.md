@@ -20,7 +20,9 @@ schedule uses conventional coefficient tiling and FRI power reuse; Native
 remains the default. The dataset is newly generated after exact core-source
 recovery, with all raw samples and current provenance retained.
 
-**Latest paper-derived construction:** [syndrome predictors and joint rank budget](experiments/syndrome-predictor/README.md) give a seven-term constant-defect cubic and a separately conditioned packed schedule with 112 child calls, equal to direct. Exact array reproduction and a restricted-model rank-conservation proof explain why the common-eigenbasis prediction/repair approach cannot save calls. No strict saving or proof-time improvement follows.
+**Latest paper-derived construction:** [one-sided Walsh and joint charged/free plane routing](experiments/one-sided-walsh/README.md) reuse both endpoint planes across charged and free traffic. The reoptimized rank-one complement route executes 1,216 width-two calls (direct 1,024; ordinary factored control 1,120) and 268,435,456 logical field operations at the former paired scalar volume. Exact width-one/two results and a grouped-rank/endpoint cost optimum are recorded. No strict saving or proof-time improvement follows.
+
+**Earlier syndrome-predictor construction:** [syndrome predictors and joint rank budget](experiments/syndrome-predictor/README.md) give a seven-term constant-defect cubic and a separately conditioned packed schedule with 112 child calls, equal to direct. Exact array reproduction and a restricted-model rank-conservation proof explain why the common-eigenbasis prediction/repair approach cannot save calls. No strict saving or proof-time improvement follows.
 
 **Earlier packed-repair construction:** [conditional eigenspaces and packed multi-check repair](experiments/packed-repair/README.md) reduce the seven-query candidate to 116 child calls (direct 112), and execute a compact nine-query three-check batch at 299 calls (direct 288). Exact output and sparse inverse checks pass; uniform positive-width budgets and an odd cubic predictor rank bound are proved. No strict saving or proof-time improvement follows.
 
