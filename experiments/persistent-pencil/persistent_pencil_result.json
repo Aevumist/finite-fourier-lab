@@ -1,0 +1,2599 @@
+{
+  "base": "d820e5f81f98b80a63459a3a2df7283a82deb0f2988747b926c0176bf619f63d",
+  "companion_sha256": "2afa80674c2f3e2f83c70bfc66d9ba278e0503b69b806ef518b3a54ba8f95cae",
+  "general_group_rank_certificate": {
+    "explicit_D6_matrices": [
+      {
+        "class_rank_sum": 64,
+        "destination_class_rank_sum": 32,
+        "name": "identity",
+        "rank_B": 32,
+        "signed_matrix_ranks": [
+          32,
+          32
+        ],
+        "source_class_rank_sum": 32
+      },
+      {
+        "class_rank_sum": 40,
+        "destination_class_rank_sum": 20,
+        "name": "dense_rank_seven",
+        "rank_B": 7,
+        "signed_matrix_ranks": [
+          20,
+          20
+        ],
+        "source_class_rank_sum": 20
+      },
+      {
+        "class_rank_sum": 32,
+        "destination_class_rank_sum": 16,
+        "name": "complement_pairs",
+        "rank_B": 16,
+        "signed_matrix_ranks": [
+          16,
+          16
+        ],
+        "source_class_rank_sum": 16
+      },
+      {
+        "class_rank_sum": 64,
+        "destination_class_rank_sum": 32,
+        "name": "directed_0",
+        "rank_B": 32,
+        "signed_matrix_ranks": [
+          32,
+          32
+        ],
+        "source_class_rank_sum": 32
+      },
+      {
+        "class_rank_sum": 64,
+        "destination_class_rank_sum": 32,
+        "name": "directed_1",
+        "rank_B": 32,
+        "signed_matrix_ranks": [
+          32,
+          32
+        ],
+        "source_class_rank_sum": 32
+      },
+      {
+        "class_rank_sum": 64,
+        "destination_class_rank_sum": 32,
+        "name": "directed_2",
+        "rank_B": 32,
+        "signed_matrix_ranks": [
+          32,
+          32
+        ],
+        "source_class_rank_sum": 32
+      },
+      {
+        "class_rank_sum": 64,
+        "destination_class_rank_sum": 32,
+        "name": "directed_3",
+        "rank_B": 32,
+        "signed_matrix_ranks": [
+          32,
+          32
+        ],
+        "source_class_rank_sum": 32
+      },
+      {
+        "class_rank_sum": 64,
+        "destination_class_rank_sum": 32,
+        "name": "directed_4",
+        "rank_B": 32,
+        "signed_matrix_ranks": [
+          32,
+          32
+        ],
+        "source_class_rank_sum": 32
+      },
+      {
+        "class_rank_sum": 64,
+        "destination_class_rank_sum": 32,
+        "name": "directed_5",
+        "rank_B": 32,
+        "signed_matrix_ranks": [
+          32,
+          32
+        ],
+        "source_class_rank_sum": 32
+      }
+    ],
+    "general_split_checks": [
+      {
+        "D": 6,
+        "all_pair_coefficients_checked": 1024,
+        "allowed_off_diagonal_entries": 512,
+        "group_rank_sum_lower_bound": 32,
+        "labels": 32,
+        "plane_dimensions": [
+          2,
+          2
+        ]
+      },
+      {
+        "D": 8,
+        "all_pair_coefficients_checked": 16384,
+        "allowed_off_diagonal_entries": 8192,
+        "group_rank_sum_lower_bound": 128,
+        "labels": 128,
+        "plane_dimensions": [
+          2,
+          4
+        ]
+      },
+      {
+        "D": 8,
+        "all_pair_coefficients_checked": 16384,
+        "allowed_off_diagonal_entries": 8192,
+        "group_rank_sum_lower_bound": 128,
+        "labels": 128,
+        "plane_dimensions": [
+          4,
+          2
+        ]
+      },
+      {
+        "D": 10,
+        "all_pair_coefficients_checked": 262144,
+        "allowed_off_diagonal_entries": 131072,
+        "group_rank_sum_lower_bound": 512,
+        "labels": 512,
+        "plane_dimensions": [
+          4,
+          4
+        ]
+      },
+      {
+        "D": 10,
+        "all_pair_coefficients_checked": 262144,
+        "allowed_off_diagonal_entries": 131072,
+        "group_rank_sum_lower_bound": 512,
+        "labels": 512,
+        "plane_dimensions": [
+          2,
+          6
+        ]
+      }
+    ],
+    "scope": "arbitrary fitting matrices, including directed or non-XOR, in the existing odd-direction geometry and canonical grouped-channel charged factorization. Not a bound on arbitrary residual address circuits.",
+    "theorem": "sum_b rank(B[:,class_b]) + sum_a rank(B[class_a,:]) >= N"
+  },
+  "geometry": {
+    "constant_weight_screen": [
+      {
+        "D": 6,
+        "charged_axis_ratio": "9/5",
+        "charged_rank": 6,
+        "eigenvalues": [
+          "5",
+          "3"
+        ],
+        "labels": 20,
+        "max_queries_at_arity_27": 22,
+        "minimum_excess_calls_per_input": "29/5",
+        "weight": 3
+      },
+      {
+        "D": 7,
+        "charged_axis_ratio": "7/5",
+        "charged_rank": 7,
+        "eigenvalues": [
+          "5",
+          "5"
+        ],
+        "labels": 35,
+        "max_queries_at_arity_27": 21,
+        "minimum_excess_calls_per_input": "32/5",
+        "weight": 3
+      },
+      {
+        "D": 8,
+        "charged_axis_ratio": "8/7",
+        "charged_rank": 8,
+        "eigenvalues": [
+          "7/2",
+          "15/2"
+        ],
+        "labels": 56,
+        "max_queries_at_arity_27": 20,
+        "minimum_excess_calls_per_input": "50/7",
+        "weight": 3
+      },
+      {
+        "D": 9,
+        "charged_axis_ratio": "6/7",
+        "charged_rank": 8,
+        "eigenvalues": [
+          "0",
+          "21/2"
+        ],
+        "labels": 84,
+        "max_queries_at_arity_27": 19,
+        "minimum_excess_calls_per_input": "37/7",
+        "weight": 3
+      },
+      {
+        "D": 10,
+        "charged_axis_ratio": "5/6",
+        "charged_rank": 10,
+        "eigenvalues": [
+          "-6",
+          "14"
+        ],
+        "labels": 120,
+        "max_queries_at_arity_27": 18,
+        "minimum_excess_calls_per_input": "6",
+        "weight": 3
+      },
+      {
+        "D": 10,
+        "charged_axis_ratio": "25/14",
+        "charged_rank": 45,
+        "eigenvalues": [
+          "-7/4",
+          "35/4",
+          "5"
+        ],
+        "labels": 252,
+        "max_queries_at_arity_27": 18,
+        "minimum_excess_calls_per_input": "137/14",
+        "weight": 5
+      },
+      {
+        "D": 11,
+        "charged_axis_ratio": "11/15",
+        "charged_rank": 11,
+        "eigenvalues": [
+          "-15",
+          "18"
+        ],
+        "labels": 165,
+        "max_queries_at_arity_27": 17,
+        "minimum_excess_calls_per_input": "82/15",
+        "weight": 3
+      },
+      {
+        "D": 11,
+        "charged_axis_ratio": "55/42",
+        "charged_rank": 55,
+        "eigenvalues": [
+          "-21/2",
+          "35/4",
+          "35/4"
+        ],
+        "labels": 462,
+        "max_queries_at_arity_27": 17,
+        "minimum_excess_calls_per_input": "433/42",
+        "weight": 5
+      },
+      {
+        "D": 12,
+        "charged_axis_ratio": "36/55",
+        "charged_rank": 12,
+        "eigenvalues": [
+          "-55/2",
+          "45/2"
+        ],
+        "labels": 220,
+        "max_queries_at_arity_27": 16,
+        "minimum_excess_calls_per_input": "301/55",
+        "weight": 3
+      },
+      {
+        "D": 12,
+        "charged_axis_ratio": "1",
+        "charged_rank": 66,
+        "eigenvalues": [
+          "-87/4",
+          "21/4",
+          "14"
+        ],
+        "labels": 792,
+        "max_queries_at_arity_27": 16,
+        "minimum_excess_calls_per_input": "11",
+        "weight": 5
+      },
+      {
+        "D": 13,
+        "charged_axis_ratio": "13/22",
+        "charged_rank": 13,
+        "eigenvalues": [
+          "-44",
+          "55/2"
+        ],
+        "labels": 286,
+        "max_queries_at_arity_27": 15,
+        "minimum_excess_calls_per_input": "129/22",
+        "weight": 3
+      },
+      {
+        "D": 13,
+        "charged_axis_ratio": "26/33",
+        "charged_rank": 78,
+        "eigenvalues": [
+          "-33",
+          "-15/4",
+          "21"
+        ],
+        "labels": 1287,
+        "max_queries_at_arity_27": 15,
+        "minimum_excess_calls_per_input": "97/11",
+        "weight": 5
+      },
+      {
+        "D": 14,
+        "charged_axis_ratio": "7/13",
+        "charged_rank": 14,
+        "eigenvalues": [
+          "-65",
+          "33"
+        ],
+        "labels": 364,
+        "max_queries_at_arity_27": 14,
+        "minimum_excess_calls_per_input": "85/13",
+        "weight": 3
+      },
+      {
+        "D": 14,
+        "charged_axis_ratio": "7/11",
+        "charged_rank": 91,
+        "eigenvalues": [
+          "-319/8",
+          "-165/8",
+          "30"
+        ],
+        "labels": 2002,
+        "max_queries_at_arity_27": 14,
+        "minimum_excess_calls_per_input": "87/11",
+        "weight": 5
+      },
+      {
+        "D": 14,
+        "charged_axis_ratio": "49/33",
+        "charged_rank": 364,
+        "eigenvalues": [
+          "-33",
+          "-21/2",
+          "63/4",
+          "35/4"
+        ],
+        "labels": 3432,
+        "max_queries_at_arity_27": 14,
+        "minimum_excess_calls_per_input": "445/33",
+        "weight": 7
+      },
+      {
+        "D": 15,
+        "charged_axis_ratio": "45/91",
+        "charged_rank": 15,
+        "eigenvalues": [
+          "-91",
+          "39"
+        ],
+        "labels": 455,
+        "max_queries_at_arity_27": 13,
+        "minimum_excess_calls_per_input": "52/7",
+        "weight": 3
+      },
+      {
+        "D": 15,
+        "charged_axis_ratio": "75/143",
+        "charged_rank": 105,
+        "eigenvalues": [
+          "-143/4",
+          "-385/8",
+          "165/4"
+        ],
+        "labels": 3003,
+        "max_queries_at_arity_27": 13,
+        "minimum_excess_calls_per_input": "86/11",
+        "weight": 5
+      },
+      {
+        "D": 15,
+        "charged_axis_ratio": "35/33",
+        "charged_rank": 455,
+        "eigenvalues": [
+          "-33",
+          "-33",
+          "63/4",
+          "63/4"
+        ],
+        "labels": 6435,
+        "max_queries_at_arity_27": 13,
+        "minimum_excess_calls_per_input": "464/33",
+        "weight": 7
+      },
+      {
+        "D": 16,
+        "charged_axis_ratio": "16/35",
+        "charged_rank": 16,
+        "eigenvalues": [
+          "-245/2",
+          "91/2"
+        ],
+        "labels": 560,
+        "max_queries_at_arity_27": 12,
+        "minimum_excess_calls_per_input": "297/35",
+        "weight": 3
+      },
+      {
+        "D": 16,
+        "charged_axis_ratio": "40/91",
+        "charged_rank": 120,
+        "eigenvalues": [
+          "-91/8",
+          "-715/8",
+          "55"
+        ],
+        "labels": 4368,
+        "max_queries_at_arity_27": 12,
+        "minimum_excess_calls_per_input": "753/91",
+        "weight": 5
+      },
+      {
+        "D": 16,
+        "charged_axis_ratio": "112/143",
+        "charged_rank": 560,
+        "eigenvalues": [
+          "-143/16",
+          "-1023/16",
+          "33/4",
+          "105/4"
+        ],
+        "labels": 11440,
+        "max_queries_at_arity_27": 12,
+        "minimum_excess_calls_per_input": "1773/143",
+        "weight": 7
+      },
+      {
+        "D": 17,
+        "charged_axis_ratio": "17/40",
+        "charged_rank": 17,
+        "eigenvalues": [
+          "-160",
+          "105/2"
+        ],
+        "labels": 680,
+        "max_queries_at_arity_27": 11,
+        "minimum_excess_calls_per_input": "387/40",
+        "weight": 3
+      },
+      {
+        "D": 17,
+        "charged_axis_ratio": "34/91",
+        "charged_rank": 136,
+        "eigenvalues": [
+          "91/2",
+          "-1183/8",
+          "143/2"
+        ],
+        "labels": 6188,
+        "max_queries_at_arity_27": 11,
+        "minimum_excess_calls_per_input": "829/91",
+        "weight": 5
+      },
+      {
+        "D": 17,
+        "charged_axis_ratio": "85/143",
+        "charged_rank": 680,
+        "eigenvalues": [
+          "429/8",
+          "-1573/16",
+          "-99/8",
+          "165/4"
+        ],
+        "labels": 19448,
+        "max_queries_at_arity_27": 11,
+        "minimum_excess_calls_per_input": "150/13",
+        "weight": 7
+      },
+      {
+        "D": 18,
+        "charged_axis_ratio": "27/68",
+        "charged_rank": 18,
+        "eigenvalues": [
+          "-204",
+          "60"
+        ],
+        "labels": 816,
+        "max_queries_at_arity_27": 10,
+        "minimum_excess_calls_per_input": "373/34",
+        "weight": 3
+      },
+      {
+        "D": 18,
+        "charged_axis_ratio": "9/28",
+        "charged_rank": 153,
+        "eigenvalues": [
+          "301/2",
+          "-455/2",
+          "91"
+        ],
+        "labels": 8568,
+        "max_queries_at_arity_27": 10,
+        "minimum_excess_calls_per_input": "143/14",
+        "weight": 5
+      },
+      {
+        "D": 18,
+        "charged_axis_ratio": "6/13",
+        "charged_rank": 816,
+        "eigenvalues": [
+          "1339/8",
+          "-1001/8",
+          "-429/8",
+          "495/8"
+        ],
+        "labels": 31824,
+        "max_queries_at_arity_27": 10,
+        "minimum_excess_calls_per_input": "151/13",
+        "weight": 7
+      },
+      {
+        "D": 18,
+        "charged_axis_ratio": "162/143",
+        "charged_rank": 3060,
+        "eigenvalues": [
+          "4433/64",
+          "-5577/64",
+          "-33",
+          "231/8",
+          "63/4"
+        ],
+        "labels": 48620,
+        "max_queries_at_arity_27": 10,
+        "minimum_excess_calls_per_input": "2450/143",
+        "weight": 9
+      },
+      {
+        "D": 19,
+        "charged_axis_ratio": "19/51",
+        "charged_rank": 19,
+        "eigenvalues": [
+          "-255",
+          "68"
+        ],
+        "labels": 969,
+        "max_queries_at_arity_27": 9,
+        "minimum_excess_calls_per_input": "210/17",
+        "weight": 3
+      },
+      {
+        "D": 19,
+        "charged_axis_ratio": "19/68",
+        "charged_rank": 171,
+        "eigenvalues": [
+          "323",
+          "-665/2",
+          "455/4"
+        ],
+        "labels": 11628,
+        "max_queries_at_arity_27": 9,
+        "minimum_excess_calls_per_input": "783/68",
+        "weight": 5
+      },
+      {
+        "D": 19,
+        "charged_axis_ratio": "19/52",
+        "charged_rank": 969,
+        "eigenvalues": [
+          "338",
+          "-1001/8",
+          "-1001/8",
+          "715/8"
+        ],
+        "labels": 50388,
+        "max_queries_at_arity_27": 9,
+        "minimum_excess_calls_per_input": "639/52",
+        "weight": 7
+      },
+      {
+        "D": 19,
+        "charged_axis_ratio": "114/143",
+        "charged_rank": 3876,
+        "eigenvalues": [
+          "6721/32",
+          "-5577/64",
+          "-5577/64",
+          "231/8",
+          "231/8"
+        ],
+        "labels": 92378,
+        "max_queries_at_arity_27": 9,
+        "minimum_excess_calls_per_input": "2313/143",
+        "weight": 9
+      },
+      {
+        "D": 20,
+        "charged_axis_ratio": "20/57",
+        "charged_rank": 20,
+        "eigenvalues": [
+          "-627/2",
+          "153/2"
+        ],
+        "labels": 1140,
+        "max_queries_at_arity_27": 8,
+        "minimum_excess_calls_per_input": "787/57",
+        "weight": 3
+      },
+      {
+        "D": 20,
+        "charged_axis_ratio": "25/102",
+        "charged_rank": 190,
+        "eigenvalues": [
+          "1173/2",
+          "-935/2",
+          "140"
+        ],
+        "labels": 15504,
+        "max_queries_at_arity_27": 8,
+        "minimum_excess_calls_per_input": "661/51",
+        "weight": 5
+      },
+      {
+        "D": 20,
+        "charged_axis_ratio": "5/17",
+        "charged_rank": 1140,
+        "eigenvalues": [
+          "2227/4",
+          "-273/4",
+          "-1911/8",
+          "1001/8"
+        ],
+        "labels": 77520,
+        "max_queries_at_arity_27": 8,
+        "minimum_excess_calls_per_input": "227/17",
+        "weight": 7
+      },
+      {
+        "D": 20,
+        "charged_axis_ratio": "15/26",
+        "charged_rank": 4845,
+        "eigenvalues": [
+          "25727/64",
+          "-1573/64",
+          "-5291/32",
+          "429/32",
+          "99/2"
+        ],
+        "labels": 167960,
+        "max_queries_at_arity_27": 8,
+        "minimum_excess_calls_per_input": "203/13",
+        "weight": 9
+      },
+      {
+        "D": 21,
+        "charged_axis_ratio": "63/190",
+        "charged_rank": 21,
+        "eigenvalues": [
+          "-380",
+          "171/2"
+        ],
+        "labels": 1330,
+        "max_queries_at_arity_27": 7,
+        "minimum_excess_calls_per_input": "2911/190",
+        "weight": 3
+      },
+      {
+        "D": 21,
+        "charged_axis_ratio": "70/323",
+        "charged_rank": 210,
+        "eigenvalues": [
+          "969",
+          "-1275/2",
+          "170"
+        ],
+        "labels": 20349,
+        "max_queries_at_arity_27": 7,
+        "minimum_excess_calls_per_input": "4689/323",
+        "weight": 5
+      },
+      {
+        "D": 21,
+        "charged_axis_ratio": "49/204",
+        "charged_rank": 1330,
+        "eigenvalues": [
+          "1581/2",
+          "357/4",
+          "-819/2",
+          "1365/8"
+        ],
+        "labels": 116280,
+        "max_queries_at_arity_27": 7,
+        "minimum_excess_calls_per_input": "2995/204",
+        "weight": 7
+      },
+      {
+        "D": 21,
+        "charged_axis_ratio": "189/442",
+        "charged_rank": 5985,
+        "eigenvalues": [
+          "9503/16",
+          "9347/64",
+          "-4147/16",
+          "-1001/32",
+          "1287/16"
+        ],
+        "labels": 293930,
+        "max_queries_at_arity_27": 7,
+        "minimum_excess_calls_per_input": "7069/442",
+        "weight": 9
+      },
+      {
+        "D": 22,
+        "charged_axis_ratio": "11/35",
+        "charged_rank": 22,
+        "eigenvalues": [
+          "-455",
+          "95"
+        ],
+        "labels": 1540,
+        "max_queries_at_arity_27": 6,
+        "minimum_excess_calls_per_input": "591/35",
+        "weight": 3
+      },
+      {
+        "D": 22,
+        "charged_axis_ratio": "11/57",
+        "charged_rank": 231,
+        "eigenvalues": [
+          "12027/8",
+          "-6783/8",
+          "204"
+        ],
+        "labels": 26334,
+        "max_queries_at_arity_27": 6,
+        "minimum_excess_calls_per_input": "307/19",
+        "weight": 5
+      },
+      {
+        "D": 22,
+        "charged_axis_ratio": "385/1938",
+        "charged_rank": 1540,
+        "eigenvalues": [
+          "969",
+          "408",
+          "-1309/2",
+          "455/2"
+        ],
+        "labels": 170544,
+        "max_queries_at_arity_27": 6,
+        "minimum_excess_calls_per_input": "5230/323",
+        "weight": 7
+      },
+      {
+        "D": 22,
+        "charged_axis_ratio": "11/34",
+        "charged_rank": 7315,
+        "eigenvalues": [
+          "43367/64",
+          "30277/64",
+          "-689/2",
+          "-1001/8",
+          "1001/8"
+        ],
+        "labels": 497420,
+        "max_queries_at_arity_27": 6,
+        "minimum_excess_calls_per_input": "288/17",
+        "weight": 9
+      },
+      {
+        "D": 22,
+        "charged_axis_ratio": "363/442",
+        "charged_rank": 26334,
+        "eigenvalues": [
+          "9503/16",
+          "6721/32",
+          "-13585/64",
+          "-5577/64",
+          "429/8",
+          "231/8"
+        ],
+        "labels": 705432,
+        "max_queries_at_arity_27": 6,
+        "minimum_excess_calls_per_input": "4404/221",
+        "weight": 11
+      },
+      {
+        "D": 23,
+        "charged_axis_ratio": "23/77",
+        "charged_rank": 23,
+        "eigenvalues": [
+          "-539",
+          "105"
+        ],
+        "labels": 1771,
+        "max_queries_at_arity_27": 5,
+        "minimum_excess_calls_per_input": "1424/77",
+        "weight": 3
+      },
+      {
+        "D": 23,
+        "charged_axis_ratio": "23/133",
+        "charged_rank": 253,
+        "eigenvalues": [
+          "8911/4",
+          "-8835/8",
+          "969/4"
+        ],
+        "labels": 33649,
+        "max_queries_at_arity_27": 5,
+        "minimum_excess_calls_per_input": "2376/133",
+        "weight": 5
+      },
+      {
+        "D": 23,
+        "charged_axis_ratio": "161/969",
+        "charged_rank": 1771,
+        "eigenvalues": [
+          "969",
+          "969",
+          "-1989/2",
+          "595/2"
+        ],
+        "labels": 245157,
+        "max_queries_at_arity_27": 5,
+        "minimum_excess_calls_per_input": "17278/969",
+        "weight": 7
+      },
+      {
+        "D": 23,
+        "charged_axis_ratio": "161/646",
+        "charged_rank": 8855,
+        "eigenvalues": [
+          "15181/32",
+          "63597/64",
+          "-5967/16",
+          "-1183/4",
+          "3003/16"
+        ],
+        "labels": 817190,
+        "max_queries_at_arity_27": 5,
+        "minimum_excess_calls_per_input": "11787/646",
+        "weight": 9
+      },
+      {
+        "D": 23,
+        "charged_axis_ratio": "253/442",
+        "charged_rank": 33649,
+        "eigenvalues": [
+          "9503/16",
+          "9503/16",
+          "-13585/64",
+          "-13585/64",
+          "429/8",
+          "429/8"
+        ],
+        "labels": 1352078,
+        "max_queries_at_arity_27": 5,
+        "minimum_excess_calls_per_input": "8779/442",
+        "weight": 11
+      },
+      {
+        "D": 24,
+        "charged_axis_ratio": "72/253",
+        "charged_rank": 24,
+        "eigenvalues": [
+          "-1265/2",
+          "231/2"
+        ],
+        "labels": 2024,
+        "max_queries_at_arity_27": 4,
+        "minimum_excess_calls_per_input": "5095/253",
+        "weight": 3
+      },
+      {
+        "D": 24,
+        "charged_axis_ratio": "12/77",
+        "charged_rank": 276,
+        "eigenvalues": [
+          "25487/8",
+          "-11305/8",
+          "285"
+        ],
+        "labels": 42504,
+        "max_queries_at_arity_27": 4,
+        "minimum_excess_calls_per_input": "1511/77",
+        "weight": 5
+      },
+      {
+        "D": 24,
+        "charged_axis_ratio": "8/57",
+        "charged_rank": 2024,
+        "eigenvalues": [
+          "9519/16",
+          "30039/16",
+          "-2907/2",
+          "765/2"
+        ],
+        "labels": 346104,
+        "max_queries_at_arity_27": 4,
+        "minimum_excess_calls_per_input": "1115/57",
+        "weight": 7
+      },
+      {
+        "D": 24,
+        "charged_axis_ratio": "63/323",
+        "charged_rank": 10626,
+        "eigenvalues": [
+          "-17119/64",
+          "109497/64",
+          "-2091/8",
+          "-4641/8",
+          "273"
+        ],
+        "labels": 1307504,
+        "max_queries_at_arity_27": 4,
+        "minimum_excess_calls_per_input": "6389/323",
+        "weight": 9
+      },
+      {
+        "D": 24,
+        "charged_axis_ratio": "132/323",
+        "charged_rank": 42504,
+        "eigenvalues": [
+          "17119/128",
+          "145639/128",
+          "-3757/64",
+          "-25597/64",
+          "715/32",
+          "3003/32"
+        ],
+        "labels": 2496144,
+        "max_queries_at_arity_27": 4,
+        "minimum_excess_calls_per_input": "6665/323",
+        "weight": 11
+      },
+      {
+        "D": 25,
+        "charged_axis_ratio": "25/92",
+        "charged_rank": 25,
+        "eigenvalues": [
+          "-736",
+          "253/2"
+        ],
+        "labels": 2300,
+        "max_queries_at_arity_27": 3,
+        "minimum_excess_calls_per_input": "2007/92",
+        "weight": 3
+      },
+      {
+        "D": 25,
+        "charged_axis_ratio": "250/1771",
+        "charged_rank": 300,
+        "eigenvalues": [
+          "8855/2",
+          "-14245/8",
+          "665/2"
+        ],
+        "labels": 53130,
+        "max_queries_at_arity_27": 3,
+        "minimum_excess_calls_per_input": "37941/1771",
+        "weight": 5
+      },
+      {
+        "D": 25,
+        "charged_axis_ratio": "25/209",
+        "charged_rank": 2300,
+        "eigenvalues": [
+          "-3553/8",
+          "52269/16",
+          "-16473/8",
+          "969/2"
+        ],
+        "labels": 480700,
+        "max_queries_at_arity_27": 3,
+        "minimum_excess_calls_per_input": "4464/209",
+        "weight": 7
+      },
+      {
+        "D": 25,
+        "charged_axis_ratio": "50/323",
+        "charged_rank": 12650,
+        "eigenvalues": [
+          "-7429/4",
+          "163761/64",
+          "969/8",
+          "-8211/8",
+          "1547/4"
+        ],
+        "labels": 2042975,
+        "max_queries_at_arity_27": 3,
+        "minimum_excess_calls_per_input": "6933/323",
+        "weight": 9
+      },
+      {
+        "D": 25,
+        "charged_axis_ratio": "385/1292",
+        "charged_rank": 53130,
+        "eigenvalues": [
+          "-71383/64",
+          "220609/128",
+          "24089/64",
+          "-40885/64",
+          "-143/2",
+          "5005/32"
+        ],
+        "labels": 4457400,
+        "max_queries_at_arity_27": 3,
+        "minimum_excess_calls_per_input": "28287/1292",
+        "weight": 11
+      },
+      {
+        "D": 26,
+        "charged_axis_ratio": "13/50",
+        "charged_rank": 26,
+        "eigenvalues": [
+          "-850",
+          "138"
+        ],
+        "labels": 2600,
+        "max_queries_at_arity_27": 2,
+        "minimum_excess_calls_per_input": "588/25",
+        "weight": 3
+      },
+      {
+        "D": 26,
+        "charged_axis_ratio": "65/506",
+        "charged_rank": 325,
+        "eigenvalues": [
+          "24035/4",
+          "-8855/4",
+          "385"
+        ],
+        "labels": 65780,
+        "max_queries_at_arity_27": 2,
+        "minimum_excess_calls_per_input": "5884/253",
+        "weight": 5
+      },
+      {
+        "D": 26,
+        "charged_axis_ratio": "26/253",
+        "charged_rank": 2600,
+        "eigenvalues": [
+          "-20493/8",
+          "42427/8",
+          "-22743/8",
+          "4845/8"
+        ],
+        "labels": 657800,
+        "max_queries_at_arity_27": 2,
+        "minimum_excess_calls_per_input": "5871/253",
+        "weight": 7
+      },
+      {
+        "D": 26,
+        "charged_axis_ratio": "26/209",
+        "charged_rank": 14950,
+        "eigenvalues": [
+          "-590843/128",
+          "429267/128",
+          "969",
+          "-6783/4",
+          "1071/2"
+        ],
+        "labels": 3124550,
+        "max_queries_at_arity_27": 2,
+        "minimum_excess_calls_per_input": "4859/209",
+        "weight": 9
+      },
+      {
+        "D": 26,
+        "charged_axis_ratio": "143/646",
+        "charged_rank": 65780,
+        "eigenvalues": [
+          "-220609/64",
+          "132107/64",
+          "79781/64",
+          "-56355/64",
+          "-1105/4",
+          "1001/4"
+        ],
+        "labels": 7726160,
+        "max_queries_at_arity_27": 2,
+        "minimum_excess_calls_per_input": "7572/323",
+        "weight": 11
+      },
+      {
+        "D": 26,
+        "charged_axis_ratio": "1859/3230",
+        "charged_rank": 230230,
+        "eigenvalues": [
+          "-338827/256",
+          "407303/256",
+          "9503/16",
+          "-31603/64",
+          "-13585/64",
+          "6435/64",
+          "429/8"
+        ],
+        "labels": 10400600,
+        "max_queries_at_arity_27": 2,
+        "minimum_excess_calls_per_input": "39004/1615",
+        "weight": 13
+      },
+      {
+        "D": 27,
+        "charged_axis_ratio": "81/325",
+        "charged_rank": 27,
+        "eigenvalues": [
+          "-975",
+          "150"
+        ],
+        "labels": 2925,
+        "max_queries_at_arity_27": 1,
+        "minimum_excess_calls_per_input": "8206/325",
+        "weight": 3
+      },
+      {
+        "D": 27,
+        "charged_axis_ratio": "27/230",
+        "charged_rank": 351,
+        "eigenvalues": [
+          "15985/2",
+          "-10879/4",
+          "1771/4"
+        ],
+        "labels": 80730,
+        "max_queries_at_arity_27": 1,
+        "minimum_excess_calls_per_input": "5777/230",
+        "weight": 5
+      },
+      {
+        "D": 27,
+        "charged_axis_ratio": "45/506",
+        "charged_rank": 2925,
+        "eigenvalues": [
+          "-6325",
+          "65527/8",
+          "-30723/8",
+          "5985/8"
+        ],
+        "labels": 888030,
+        "max_queries_at_arity_27": 1,
+        "minimum_excess_calls_per_input": "12695/506",
+        "weight": 7
+      },
+      {
+        "D": 27,
+        "charged_axis_ratio": "486/4807",
+        "charged_rank": 17550,
+        "eigenvalues": [
+          "-562419/64",
+          "477147/128",
+          "163761/64",
+          "-10659/4",
+          "2907/4"
+        ],
+        "labels": 4686825,
+        "max_queries_at_arity_27": 1,
+        "minimum_excess_calls_per_input": "120661/4807",
+        "weight": 9
+      },
+      {
+        "D": 27,
+        "charged_axis_ratio": "54/323",
+        "charged_rank": 80730,
+        "eigenvalues": [
+          "-13889/2",
+          "104975/64",
+          "172805/64",
+          "-64923/64",
+          "-663",
+          "1547/4"
+        ],
+        "labels": 13037895,
+        "max_queries_at_arity_27": 1,
+        "minimum_excess_calls_per_input": "8129/323",
+        "weight": 11
+      },
+      {
+        "D": 27,
+        "charged_axis_ratio": "1287/3230",
+        "charged_rank": 296010,
+        "eigenvalues": [
+          "-515831/128",
+          "407303/256",
+          "407303/256",
+          "-31603/64",
+          "-31603/64",
+          "6435/64",
+          "6435/64"
+        ],
+        "labels": 20058300,
+        "max_queries_at_arity_27": 1,
+        "minimum_excess_calls_per_input": "82037/3230",
+        "weight": 13
+      }
+    ],
+    "scope": "literal separate directional endpoint model; each paid axis enlarges available direction span by at most one, no alignment, persistence or cross-row transforms; arity ceiling chosen for native-scale binary benchmark only",
+    "triples_dense_rank_checks": [
+      {
+        "D": 4,
+        "all_overlap_two_neighbor_span": 3,
+        "charged_rank": 4,
+        "diagonal_before_division": 2,
+        "labels": 4
+      },
+      {
+        "D": 5,
+        "all_overlap_two_neighbor_span": 4,
+        "charged_rank": 5,
+        "diagonal_before_division": 2,
+        "labels": 10
+      },
+      {
+        "D": 6,
+        "all_overlap_two_neighbor_span": 5,
+        "charged_rank": 6,
+        "diagonal_before_division": 2,
+        "labels": 20
+      },
+      {
+        "D": 7,
+        "all_overlap_two_neighbor_span": 6,
+        "charged_rank": 7,
+        "diagonal_before_division": 2,
+        "labels": 35
+      },
+      {
+        "D": 8,
+        "all_overlap_two_neighbor_span": 7,
+        "charged_rank": 8,
+        "diagonal_before_division": 2,
+        "labels": 56
+      },
+      {
+        "D": 9,
+        "all_overlap_two_neighbor_span": 8,
+        "charged_rank": 8,
+        "diagonal_before_division": 2,
+        "labels": 84
+      },
+      {
+        "D": 10,
+        "all_overlap_two_neighbor_span": 9,
+        "charged_rank": 10,
+        "diagonal_before_division": 2,
+        "labels": 120
+      },
+      {
+        "D": 11,
+        "all_overlap_two_neighbor_span": 10,
+        "charged_rank": 11,
+        "diagonal_before_division": 2,
+        "labels": 165
+      },
+      {
+        "D": 12,
+        "all_overlap_two_neighbor_span": 11,
+        "charged_rank": 12,
+        "diagonal_before_division": 2,
+        "labels": 220
+      }
+    ]
+  },
+  "modulus": 2013265921,
+  "numpy": "2.3.5",
+  "paper": "3344da59991ed94f9ba711217b29c1d760badfa6",
+  "primitive": [
+    {
+      "entries": 8192,
+      "exact_output_entries": 8192,
+      "f": 1,
+      "field_operations": 393216,
+      "m": 2,
+      "seed": 20261204,
+      "sha256": "cc7369ef537342336e6661affb4bd291627d45051a928a3648d33169ad26c18c",
+      "stages": {
+        "entry": {
+          "additions": 16384,
+          "axis_fibers": 8192,
+          "child_calls": 128,
+          "multiplications": 8192,
+          "permuted_entries": 16384
+        },
+        "exit": {
+          "additions": 16384,
+          "axis_fibers": 8192,
+          "child_calls": 128,
+          "multiplications": 8192,
+          "permuted_entries": 16384
+        },
+        "forward": {
+          "zero_filled_entries": 8192
+        },
+        "forward/charged": {
+          "additions": 40960,
+          "axis_fibers": 8192,
+          "child_calls": 128,
+          "multiplications": 8192,
+          "permuted_entries": 49152
+        },
+        "forward/free": {
+          "additions": 40960,
+          "axis_fibers": 8192,
+          "child_calls": 128,
+          "multiplications": 16384,
+          "permuted_entries": 65536,
+          "zero_filled_entries": 8192
+        },
+        "forward/normalization": {
+          "multiplications": 8192
+        },
+        "forward_again": {
+          "zero_filled_entries": 8192
+        },
+        "forward_again/charged": {
+          "additions": 40960,
+          "axis_fibers": 8192,
+          "child_calls": 128,
+          "multiplications": 8192,
+          "permuted_entries": 49152
+        },
+        "forward_again/free": {
+          "additions": 40960,
+          "axis_fibers": 8192,
+          "child_calls": 128,
+          "multiplications": 16384,
+          "permuted_entries": 65536,
+          "zero_filled_entries": 8192
+        },
+        "forward_again/normalization": {
+          "multiplications": 8192
+        },
+        "reverse": {
+          "zero_filled_entries": 8192
+        },
+        "reverse/charged": {
+          "additions": 40960,
+          "axis_fibers": 8192,
+          "child_calls": 128,
+          "multiplications": 8192,
+          "permuted_entries": 49152
+        },
+        "reverse/free": {
+          "additions": 40960,
+          "axis_fibers": 8192,
+          "child_calls": 128,
+          "multiplications": 16384,
+          "permuted_entries": 65536,
+          "zero_filled_entries": 8192
+        },
+        "reverse/normalization": {
+          "multiplications": 8192
+        }
+      },
+      "total": {
+        "additions": 278528,
+        "axis_fibers": 65536,
+        "child_calls": 1024,
+        "multiplications": 114688,
+        "permuted_entries": 376832,
+        "zero_filled_entries": 49152
+      }
+    },
+    {
+      "entries": 1048576,
+      "exact_output_entries": 1048576,
+      "f": 2,
+      "field_operations": 67108864,
+      "m": 2,
+      "seed": 20261204,
+      "sha256": "3ddf95c1606550edeab1ce58ebb41f7680719c6ddef990f0a19bbe4f35ae698a",
+      "stages": {
+        "entry": {
+          "additions": 4194304,
+          "axis_fibers": 524288,
+          "child_calls": 128,
+          "multiplications": 1048576,
+          "permuted_entries": 2097152
+        },
+        "exit": {
+          "additions": 4194304,
+          "axis_fibers": 524288,
+          "child_calls": 128,
+          "multiplications": 1048576,
+          "permuted_entries": 2097152
+        },
+        "forward": {
+          "zero_filled_entries": 1048576
+        },
+        "forward/charged": {
+          "additions": 7340032,
+          "axis_fibers": 524288,
+          "child_calls": 128,
+          "multiplications": 1048576,
+          "permuted_entries": 6291456
+        },
+        "forward/free": {
+          "additions": 7340032,
+          "axis_fibers": 524288,
+          "child_calls": 128,
+          "multiplications": 2097152,
+          "permuted_entries": 8388608,
+          "zero_filled_entries": 1048576
+        },
+        "forward/normalization": {
+          "multiplications": 1048576
+        },
+        "forward_again": {
+          "zero_filled_entries": 1048576
+        },
+        "forward_again/charged": {
+          "additions": 7340032,
+          "axis_fibers": 524288,
+          "child_calls": 128,
+          "multiplications": 1048576,
+          "permuted_entries": 6291456
+        },
+        "forward_again/free": {
+          "additions": 7340032,
+          "axis_fibers": 524288,
+          "child_calls": 128,
+          "multiplications": 2097152,
+          "permuted_entries": 8388608,
+          "zero_filled_entries": 1048576
+        },
+        "forward_again/normalization": {
+          "multiplications": 1048576
+        },
+        "reverse": {
+          "zero_filled_entries": 1048576
+        },
+        "reverse/charged": {
+          "additions": 7340032,
+          "axis_fibers": 524288,
+          "child_calls": 128,
+          "multiplications": 1048576,
+          "permuted_entries": 6291456
+        },
+        "reverse/free": {
+          "additions": 7340032,
+          "axis_fibers": 524288,
+          "child_calls": 128,
+          "multiplications": 2097152,
+          "permuted_entries": 8388608,
+          "zero_filled_entries": 1048576
+        },
+        "reverse/normalization": {
+          "multiplications": 1048576
+        }
+      },
+      "total": {
+        "additions": 52428800,
+        "axis_fibers": 4194304,
+        "child_calls": 1024,
+        "multiplications": 14680064,
+        "permuted_entries": 48234496,
+        "zero_filled_entries": 6291456
+      }
+    }
+  ],
+  "projection_rank_certificate": {
+    "clique_sizes": {
+      "1": 32,
+      "2": 256,
+      "3": 640,
+      "4": 640,
+      "5": 192,
+      "6": 32
+    },
+    "minimum_weighted_projection_cost_D6": 32,
+    "rank_one_partition_cliques_checked_D6": 1792,
+    "scope": "all fitting XOR-convolution matrices and the declared canonical plane-alignment/group-channel circuit; separate orthogonal-clique partition result only, not arbitrary non-XOR matrices or general Fourier circuits",
+    "split_cases": [
+      {
+        "D": 6,
+        "affine_unit_coefficients_checked": 16,
+        "labels": 32,
+        "minimum_residual_charged_calls_per_query_lane": 32,
+        "plane_dimensions": [
+          2,
+          2
+        ]
+      },
+      {
+        "D": 8,
+        "affine_unit_coefficients_checked": 64,
+        "labels": 128,
+        "minimum_residual_charged_calls_per_query_lane": 128,
+        "plane_dimensions": [
+          2,
+          4
+        ]
+      },
+      {
+        "D": 8,
+        "affine_unit_coefficients_checked": 64,
+        "labels": 128,
+        "minimum_residual_charged_calls_per_query_lane": 128,
+        "plane_dimensions": [
+          4,
+          2
+        ]
+      },
+      {
+        "D": 10,
+        "affine_unit_coefficients_checked": 256,
+        "labels": 512,
+        "minimum_residual_charged_calls_per_query_lane": 512,
+        "plane_dimensions": [
+          4,
+          4
+        ]
+      },
+      {
+        "D": 10,
+        "affine_unit_coefficients_checked": 256,
+        "labels": 512,
+        "minimum_residual_charged_calls_per_query_lane": 512,
+        "plane_dimensions": [
+          2,
+          6
+        ]
+      }
+    ],
+    "support_masks_below_direct_all_rejected": 26333,
+    "support_masks_examined": 65536,
+    "support_masks_passing_necessary_conditions": 961
+  },
+  "runs": [
+    {
+      "arity": 12,
+      "direct_additions": 12582912,
+      "direct_child_calls": 3072,
+      "exact_output_entries": 1048576,
+      "exact_predictor_entries": 1048576,
+      "f": 1,
+      "field_operations": 161234944,
+      "m": 7,
+      "mode": "persistent",
+      "output_sha256": "116f00cca756becf7152a55673b03d9aac5fdbe685ec3748f05a05acb4c29900",
+      "predicted_child_calls": 7936,
+      "repair_child_calls": 1164,
+      "rows": 256,
+      "seed": 20261204,
+      "stages": {
+        "basis_entry": {
+          "additions": 2097152,
+          "axis_fibers": 1048576,
+          "child_calls": 512,
+          "multiplications": 1048576,
+          "permuted_entries": 2097152
+        },
+        "basis_exit": {
+          "additions": 2097152,
+          "axis_fibers": 1048576,
+          "child_calls": 512,
+          "multiplications": 1048576,
+          "permuted_entries": 2097152
+        },
+        "check": {
+          "additions": 3538944,
+          "axis_fibers": 786432,
+          "child_calls": 384,
+          "multiplications": 1572864
+        },
+        "output": {
+          "additions": 1048576,
+          "multiplications": 1048576
+        },
+        "pencil_1": {
+          "zero_filled_entries": 1048576
+        },
+        "pencil_1/charged": {
+          "additions": 18350080,
+          "axis_fibers": 3670016,
+          "child_calls": 1792,
+          "multiplications": 3670016,
+          "permuted_entries": 22020096
+        },
+        "pencil_1/free": {
+          "additions": 10485760,
+          "axis_fibers": 1048576,
+          "child_calls": 512,
+          "multiplications": 7340032,
+          "permuted_entries": 18874368,
+          "zero_filled_entries": 1048576
+        },
+        "pencil_1/normalization": {
+          "multiplications": 1048576
+        },
+        "pencil_2": {
+          "zero_filled_entries": 1048576
+        },
+        "pencil_2/charged": {
+          "additions": 18350080,
+          "axis_fibers": 3670016,
+          "child_calls": 1792,
+          "multiplications": 3670016,
+          "permuted_entries": 22020096
+        },
+        "pencil_2/free": {
+          "additions": 10485760,
+          "axis_fibers": 1048576,
+          "child_calls": 512,
+          "multiplications": 7340032,
+          "permuted_entries": 18874368,
+          "zero_filled_entries": 1048576
+        },
+        "pencil_2/normalization": {
+          "multiplications": 1048576
+        },
+        "pencil_3": {
+          "zero_filled_entries": 1048576
+        },
+        "pencil_3/charged": {
+          "additions": 18350080,
+          "axis_fibers": 3670016,
+          "child_calls": 1792,
+          "multiplications": 3670016,
+          "permuted_entries": 22020096
+        },
+        "pencil_3/free": {
+          "additions": 10485760,
+          "axis_fibers": 1048576,
+          "child_calls": 512,
+          "multiplications": 7340032,
+          "permuted_entries": 18874368,
+          "zero_filled_entries": 1048576
+        },
+        "pencil_3/normalization": {
+          "multiplications": 1048576
+        },
+        "predictor_combine": {
+          "additions": 1048576,
+          "multiplications": 2097152
+        },
+        "selector_entry": {
+          "additions": 2293760,
+          "axis_fibers": 229376,
+          "child_calls": 112,
+          "multiplications": 458752,
+          "permuted_entries": 2883584,
+          "zero_filled_entries": 1048576
+        },
+        "selector_exit_0": {
+          "additions": 2621440,
+          "axis_fibers": 262144,
+          "child_calls": 128,
+          "multiplications": 1048576,
+          "packed_fibers": 524288,
+          "packed_gather_scatter_entries": 2097152,
+          "padding_half_fibers": 0,
+          "permuted_entries": 2097152,
+          "zero_filled_entries": 524288
+        },
+        "selector_exit_1": {
+          "additions": 2621440,
+          "axis_fibers": 262144,
+          "child_calls": 128,
+          "multiplications": 1048576,
+          "packed_fibers": 524288,
+          "packed_gather_scatter_entries": 2097152,
+          "padding_half_fibers": 0,
+          "permuted_entries": 2097152,
+          "zero_filled_entries": 524288
+        },
+        "selector_exit_2": {
+          "additions": 2621440,
+          "axis_fibers": 262144,
+          "child_calls": 128,
+          "multiplications": 1048576,
+          "packed_fibers": 524288,
+          "packed_gather_scatter_entries": 2097152,
+          "padding_half_fibers": 0,
+          "permuted_entries": 2097152,
+          "zero_filled_entries": 524288
+        },
+        "selector_exit_3": {
+          "additions": 2621440,
+          "axis_fibers": 262144,
+          "child_calls": 128,
+          "multiplications": 1048576,
+          "packed_fibers": 524288,
+          "packed_gather_scatter_entries": 2097152,
+          "padding_half_fibers": 0,
+          "permuted_entries": 2097152,
+          "zero_filled_entries": 524288
+        },
+        "selector_exit_4": {
+          "additions": 1638400,
+          "axis_fibers": 163840,
+          "child_calls": 80,
+          "multiplications": 655360,
+          "packed_fibers": 327680,
+          "packed_gather_scatter_entries": 1310720,
+          "padding_half_fibers": 0,
+          "permuted_entries": 2097152,
+          "zero_filled_entries": 327680
+        },
+        "selector_exit_5": {
+          "additions": 983040,
+          "axis_fibers": 98304,
+          "child_calls": 48,
+          "multiplications": 393216,
+          "packed_fibers": 196608,
+          "packed_gather_scatter_entries": 786432,
+          "padding_half_fibers": 0,
+          "permuted_entries": 2097152,
+          "zero_filled_entries": 196608
+        },
+        "selector_exit_6": {
+          "additions": 573440,
+          "axis_fibers": 57344,
+          "child_calls": 28,
+          "multiplications": 229376,
+          "packed_fibers": 114688,
+          "packed_gather_scatter_entries": 458752,
+          "padding_half_fibers": 0,
+          "permuted_entries": 2097152,
+          "zero_filled_entries": 114688
+        }
+      },
+      "total": {
+        "additions": 112312320,
+        "axis_fibers": 18636800,
+        "child_calls": 9100,
+        "multiplications": 48922624,
+        "packed_fibers": 2736128,
+        "packed_gather_scatter_entries": 10944512,
+        "padding_half_fibers": 0,
+        "permuted_entries": 144441344,
+        "zero_filled_entries": 10076160
+      },
+      "uniform_sparse_inverse": [
+        {
+          "axis": 6,
+          "child_calls": 28,
+          "denominator": 128,
+          "row_equivalents_numerator": 3584
+        },
+        {
+          "axis": 5,
+          "child_calls": 48,
+          "denominator": 64,
+          "row_equivalents_numerator": 3072
+        },
+        {
+          "axis": 4,
+          "child_calls": 80,
+          "denominator": 32,
+          "row_equivalents_numerator": 2560
+        },
+        {
+          "axis": 3,
+          "child_calls": 128,
+          "denominator": 16,
+          "row_equivalents_numerator": 2048
+        },
+        {
+          "axis": 2,
+          "child_calls": 128,
+          "denominator": 8,
+          "row_equivalents_numerator": 1024
+        },
+        {
+          "axis": 1,
+          "child_calls": 128,
+          "denominator": 4,
+          "row_equivalents_numerator": 512
+        },
+        {
+          "axis": 0,
+          "child_calls": 128,
+          "denominator": 2,
+          "row_equivalents_numerator": 256
+        }
+      ]
+    },
+    {
+      "arity": 12,
+      "direct_additions": 12582912,
+      "direct_child_calls": 3072,
+      "exact_output_entries": 1048576,
+      "exact_predictor_entries": 1048576,
+      "f": 1,
+      "field_operations": 173817856,
+      "m": 7,
+      "mode": "closed",
+      "output_sha256": "116f00cca756becf7152a55673b03d9aac5fdbe685ec3748f05a05acb4c29900",
+      "predicted_child_calls": 9984,
+      "repair_child_calls": 1164,
+      "rows": 256,
+      "seed": 20261204,
+      "stages": {
+        "check": {
+          "additions": 3538944,
+          "axis_fibers": 786432,
+          "child_calls": 384,
+          "multiplications": 1572864
+        },
+        "output": {
+          "additions": 1048576,
+          "multiplications": 1048576
+        },
+        "pencil_1/entry": {
+          "additions": 2097152,
+          "axis_fibers": 1048576,
+          "child_calls": 512,
+          "multiplications": 1048576,
+          "permuted_entries": 2097152
+        },
+        "pencil_1/exit": {
+          "additions": 2097152,
+          "axis_fibers": 1048576,
+          "child_calls": 512,
+          "multiplications": 1048576,
+          "permuted_entries": 2097152
+        },
+        "pencil_1/middle": {
+          "zero_filled_entries": 1048576
+        },
+        "pencil_1/middle/charged": {
+          "additions": 18350080,
+          "axis_fibers": 3670016,
+          "child_calls": 1792,
+          "multiplications": 3670016,
+          "permuted_entries": 22020096
+        },
+        "pencil_1/middle/free": {
+          "additions": 10485760,
+          "axis_fibers": 1048576,
+          "child_calls": 512,
+          "multiplications": 7340032,
+          "permuted_entries": 18874368,
+          "zero_filled_entries": 1048576
+        },
+        "pencil_1/middle/normalization": {
+          "multiplications": 1048576
+        },
+        "pencil_2/entry": {
+          "additions": 2097152,
+          "axis_fibers": 1048576,
+          "child_calls": 512,
+          "multiplications": 1048576,
+          "permuted_entries": 2097152
+        },
+        "pencil_2/exit": {
+          "additions": 2097152,
+          "axis_fibers": 1048576,
+          "child_calls": 512,
+          "multiplications": 1048576,
+          "permuted_entries": 2097152
+        },
+        "pencil_2/middle": {
+          "zero_filled_entries": 1048576
+        },
+        "pencil_2/middle/charged": {
+          "additions": 18350080,
+          "axis_fibers": 3670016,
+          "child_calls": 1792,
+          "multiplications": 3670016,
+          "permuted_entries": 22020096
+        },
+        "pencil_2/middle/free": {
+          "additions": 10485760,
+          "axis_fibers": 1048576,
+          "child_calls": 512,
+          "multiplications": 7340032,
+          "permuted_entries": 18874368,
+          "zero_filled_entries": 1048576
+        },
+        "pencil_2/middle/normalization": {
+          "multiplications": 1048576
+        },
+        "pencil_3/entry": {
+          "additions": 2097152,
+          "axis_fibers": 1048576,
+          "child_calls": 512,
+          "multiplications": 1048576,
+          "permuted_entries": 2097152
+        },
+        "pencil_3/exit": {
+          "additions": 2097152,
+          "axis_fibers": 1048576,
+          "child_calls": 512,
+          "multiplications": 1048576,
+          "permuted_entries": 2097152
+        },
+        "pencil_3/middle": {
+          "zero_filled_entries": 1048576
+        },
+        "pencil_3/middle/charged": {
+          "additions": 18350080,
+          "axis_fibers": 3670016,
+          "child_calls": 1792,
+          "multiplications": 3670016,
+          "permuted_entries": 22020096
+        },
+        "pencil_3/middle/free": {
+          "additions": 10485760,
+          "axis_fibers": 1048576,
+          "child_calls": 512,
+          "multiplications": 7340032,
+          "permuted_entries": 18874368,
+          "zero_filled_entries": 1048576
+        },
+        "pencil_3/middle/normalization": {
+          "multiplications": 1048576
+        },
+        "predictor_combine": {
+          "additions": 1048576,
+          "multiplications": 2097152
+        },
+        "selector_entry": {
+          "additions": 2293760,
+          "axis_fibers": 229376,
+          "child_calls": 112,
+          "multiplications": 458752,
+          "permuted_entries": 2883584,
+          "zero_filled_entries": 1048576
+        },
+        "selector_exit_0": {
+          "additions": 2621440,
+          "axis_fibers": 262144,
+          "child_calls": 128,
+          "multiplications": 1048576,
+          "packed_fibers": 524288,
+          "packed_gather_scatter_entries": 2097152,
+          "padding_half_fibers": 0,
+          "permuted_entries": 2097152,
+          "zero_filled_entries": 524288
+        },
+        "selector_exit_1": {
+          "additions": 2621440,
+          "axis_fibers": 262144,
+          "child_calls": 128,
+          "multiplications": 1048576,
+          "packed_fibers": 524288,
+          "packed_gather_scatter_entries": 2097152,
+          "padding_half_fibers": 0,
+          "permuted_entries": 2097152,
+          "zero_filled_entries": 524288
+        },
+        "selector_exit_2": {
+          "additions": 2621440,
+          "axis_fibers": 262144,
+          "child_calls": 128,
+          "multiplications": 1048576,
+          "packed_fibers": 524288,
+          "packed_gather_scatter_entries": 2097152,
+          "padding_half_fibers": 0,
+          "permuted_entries": 2097152,
+          "zero_filled_entries": 524288
+        },
+        "selector_exit_3": {
+          "additions": 2621440,
+          "axis_fibers": 262144,
+          "child_calls": 128,
+          "multiplications": 1048576,
+          "packed_fibers": 524288,
+          "packed_gather_scatter_entries": 2097152,
+          "padding_half_fibers": 0,
+          "permuted_entries": 2097152,
+          "zero_filled_entries": 524288
+        },
+        "selector_exit_4": {
+          "additions": 1638400,
+          "axis_fibers": 163840,
+          "child_calls": 80,
+          "multiplications": 655360,
+          "packed_fibers": 327680,
+          "packed_gather_scatter_entries": 1310720,
+          "padding_half_fibers": 0,
+          "permuted_entries": 2097152,
+          "zero_filled_entries": 327680
+        },
+        "selector_exit_5": {
+          "additions": 983040,
+          "axis_fibers": 98304,
+          "child_calls": 48,
+          "multiplications": 393216,
+          "packed_fibers": 196608,
+          "packed_gather_scatter_entries": 786432,
+          "padding_half_fibers": 0,
+          "permuted_entries": 2097152,
+          "zero_filled_entries": 196608
+        },
+        "selector_exit_6": {
+          "additions": 573440,
+          "axis_fibers": 57344,
+          "child_calls": 28,
+          "multiplications": 229376,
+          "packed_fibers": 114688,
+          "packed_gather_scatter_entries": 458752,
+          "padding_half_fibers": 0,
+          "permuted_entries": 2097152,
+          "zero_filled_entries": 114688
+        }
+      },
+      "total": {
+        "additions": 120700928,
+        "axis_fibers": 22831104,
+        "child_calls": 11148,
+        "multiplications": 53116928,
+        "packed_fibers": 2736128,
+        "packed_gather_scatter_entries": 10944512,
+        "padding_half_fibers": 0,
+        "permuted_entries": 152829952,
+        "zero_filled_entries": 10076160
+      },
+      "uniform_sparse_inverse": [
+        {
+          "axis": 6,
+          "child_calls": 28,
+          "denominator": 128,
+          "row_equivalents_numerator": 3584
+        },
+        {
+          "axis": 5,
+          "child_calls": 48,
+          "denominator": 64,
+          "row_equivalents_numerator": 3072
+        },
+        {
+          "axis": 4,
+          "child_calls": 80,
+          "denominator": 32,
+          "row_equivalents_numerator": 2560
+        },
+        {
+          "axis": 3,
+          "child_calls": 128,
+          "denominator": 16,
+          "row_equivalents_numerator": 2048
+        },
+        {
+          "axis": 2,
+          "child_calls": 128,
+          "denominator": 8,
+          "row_equivalents_numerator": 1024
+        },
+        {
+          "axis": 1,
+          "child_calls": 128,
+          "denominator": 4,
+          "row_equivalents_numerator": 512
+        },
+        {
+          "axis": 0,
+          "child_calls": 128,
+          "denominator": 2,
+          "row_equivalents_numerator": 256
+        }
+      ]
+    },
+    {
+      "arity": 12,
+      "direct_additions": 12582912,
+      "direct_child_calls": 3072,
+      "exact_output_entries": 1048576,
+      "exact_predictor_entries": 1048576,
+      "f": 1,
+      "field_operations": 113000448,
+      "m": 7,
+      "mode": "ordinary",
+      "output_sha256": "116f00cca756becf7152a55673b03d9aac5fdbe685ec3748f05a05acb4c29900",
+      "predicted_child_calls": 5120,
+      "repair_child_calls": 1164,
+      "rows": 256,
+      "seed": 20261204,
+      "stages": {
+        "check": {
+          "additions": 3538944,
+          "axis_fibers": 786432,
+          "child_calls": 384,
+          "multiplications": 1572864
+        },
+        "ordinary_predictor": {
+          "additions": 39845888,
+          "axis_fibers": 10485760,
+          "child_calls": 5120,
+          "multiplications": 44040192
+        },
+        "output": {
+          "additions": 1048576,
+          "multiplications": 1048576
+        },
+        "selector_entry": {
+          "additions": 2293760,
+          "axis_fibers": 229376,
+          "child_calls": 112,
+          "multiplications": 458752,
+          "permuted_entries": 2883584,
+          "zero_filled_entries": 1048576
+        },
+        "selector_exit_0": {
+          "additions": 2621440,
+          "axis_fibers": 262144,
+          "child_calls": 128,
+          "multiplications": 1048576,
+          "packed_fibers": 524288,
+          "packed_gather_scatter_entries": 2097152,
+          "padding_half_fibers": 0,
+          "permuted_entries": 2097152,
+          "zero_filled_entries": 524288
+        },
+        "selector_exit_1": {
+          "additions": 2621440,
+          "axis_fibers": 262144,
+          "child_calls": 128,
+          "multiplications": 1048576,
+          "packed_fibers": 524288,
+          "packed_gather_scatter_entries": 2097152,
+          "padding_half_fibers": 0,
+          "permuted_entries": 2097152,
+          "zero_filled_entries": 524288
+        },
+        "selector_exit_2": {
+          "additions": 2621440,
+          "axis_fibers": 262144,
+          "child_calls": 128,
+          "multiplications": 1048576,
+          "packed_fibers": 524288,
+          "packed_gather_scatter_entries": 2097152,
+          "padding_half_fibers": 0,
+          "permuted_entries": 2097152,
+          "zero_filled_entries": 524288
+        },
+        "selector_exit_3": {
+          "additions": 2621440,
+          "axis_fibers": 262144,
+          "child_calls": 128,
+          "multiplications": 1048576,
+          "packed_fibers": 524288,
+          "packed_gather_scatter_entries": 2097152,
+          "padding_half_fibers": 0,
+          "permuted_entries": 2097152,
+          "zero_filled_entries": 524288
+        },
+        "selector_exit_4": {
+          "additions": 1638400,
+          "axis_fibers": 163840,
+          "child_calls": 80,
+          "multiplications": 655360,
+          "packed_fibers": 327680,
+          "packed_gather_scatter_entries": 1310720,
+          "padding_half_fibers": 0,
+          "permuted_entries": 2097152,
+          "zero_filled_entries": 327680
+        },
+        "selector_exit_5": {
+          "additions": 983040,
+          "axis_fibers": 98304,
+          "child_calls": 48,
+          "multiplications": 393216,
+          "packed_fibers": 196608,
+          "packed_gather_scatter_entries": 786432,
+          "padding_half_fibers": 0,
+          "permuted_entries": 2097152,
+          "zero_filled_entries": 196608
+        },
+        "selector_exit_6": {
+          "additions": 573440,
+          "axis_fibers": 57344,
+          "child_calls": 28,
+          "multiplications": 229376,
+          "packed_fibers": 114688,
+          "packed_gather_scatter_entries": 458752,
+          "padding_half_fibers": 0,
+          "permuted_entries": 2097152,
+          "zero_filled_entries": 114688
+        }
+      },
+      "total": {
+        "additions": 60407808,
+        "axis_fibers": 12869632,
+        "child_calls": 6284,
+        "multiplications": 52592640,
+        "packed_fibers": 2736128,
+        "packed_gather_scatter_entries": 10944512,
+        "padding_half_fibers": 0,
+        "permuted_entries": 17563648,
+        "zero_filled_entries": 3784704
+      },
+      "uniform_sparse_inverse": [
+        {
+          "axis": 6,
+          "child_calls": 28,
+          "denominator": 128,
+          "row_equivalents_numerator": 3584
+        },
+        {
+          "axis": 5,
+          "child_calls": 48,
+          "denominator": 64,
+          "row_equivalents_numerator": 3072
+        },
+        {
+          "axis": 4,
+          "child_calls": 80,
+          "denominator": 32,
+          "row_equivalents_numerator": 2560
+        },
+        {
+          "axis": 3,
+          "child_calls": 128,
+          "denominator": 16,
+          "row_equivalents_numerator": 2048
+        },
+        {
+          "axis": 2,
+          "child_calls": 128,
+          "denominator": 8,
+          "row_equivalents_numerator": 1024
+        },
+        {
+          "axis": 1,
+          "child_calls": 128,
+          "denominator": 4,
+          "row_equivalents_numerator": 512
+        },
+        {
+          "axis": 0,
+          "child_calls": 128,
+          "denominator": 2,
+          "row_equivalents_numerator": 256
+        }
+      ]
+    },
+    {
+      "arity": 12,
+      "direct_additions": 12582912,
+      "direct_child_calls": 3072,
+      "exact_output_entries": 1048576,
+      "exact_predictor_entries": 1048576,
+      "f": 1,
+      "field_operations": 161234944,
+      "m": 7,
+      "mode": "persistent",
+      "output_sha256": "f683b39983d8bfba5439b91a992bde77936d658e36818d7e5e0347164ae7be12",
+      "predicted_child_calls": 7936,
+      "repair_child_calls": 1164,
+      "rows": 256,
+      "seed": 20261205,
+      "stages": {
+        "basis_entry": {
+          "additions": 2097152,
+          "axis_fibers": 1048576,
+          "child_calls": 512,
+          "multiplications": 1048576,
+          "permuted_entries": 2097152
+        },
+        "basis_exit": {
+          "additions": 2097152,
+          "axis_fibers": 1048576,
+          "child_calls": 512,
+          "multiplications": 1048576,
+          "permuted_entries": 2097152
+        },
+        "check": {
+          "additions": 3538944,
+          "axis_fibers": 786432,
+          "child_calls": 384,
+          "multiplications": 1572864
+        },
+        "output": {
+          "additions": 1048576,
+          "multiplications": 1048576
+        },
+        "pencil_1": {
+          "zero_filled_entries": 1048576
+        },
+        "pencil_1/charged": {
+          "additions": 18350080,
+          "axis_fibers": 3670016,
+          "child_calls": 1792,
+          "multiplications": 3670016,
+          "permuted_entries": 22020096
+        },
+        "pencil_1/free": {
+          "additions": 10485760,
+          "axis_fibers": 1048576,
+          "child_calls": 512,
+          "multiplications": 7340032,
+          "permuted_entries": 18874368,
+          "zero_filled_entries": 1048576
+        },
+        "pencil_1/normalization": {
+          "multiplications": 1048576
+        },
+        "pencil_2": {
+          "zero_filled_entries": 1048576
+        },
+        "pencil_2/charged": {
+          "additions": 18350080,
+          "axis_fibers": 3670016,
+          "child_calls": 1792,
+          "multiplications": 3670016,
+          "permuted_entries": 22020096
+        },
+        "pencil_2/free": {
+          "additions": 10485760,
+          "axis_fibers": 1048576,
+          "child_calls": 512,
+          "multiplications": 7340032,
+          "permuted_entries": 18874368,
+          "zero_filled_entries": 1048576
+        },
+        "pencil_2/normalization": {
+          "multiplications": 1048576
+        },
+        "pencil_3": {
+          "zero_filled_entries": 1048576
+        },
+        "pencil_3/charged": {
+          "additions": 18350080,
+          "axis_fibers": 3670016,
+          "child_calls": 1792,
+          "multiplications": 3670016,
+          "permuted_entries": 22020096
+        },
+        "pencil_3/free": {
+          "additions": 10485760,
+          "axis_fibers": 1048576,
+          "child_calls": 512,
+          "multiplications": 7340032,
+          "permuted_entries": 18874368,
+          "zero_filled_entries": 1048576
+        },
+        "pencil_3/normalization": {
+          "multiplications": 1048576
+        },
+        "predictor_combine": {
+          "additions": 1048576,
+          "multiplications": 2097152
+        },
+        "selector_entry": {
+          "additions": 2293760,
+          "axis_fibers": 229376,
+          "child_calls": 112,
+          "multiplications": 458752,
+          "permuted_entries": 2883584,
+          "zero_filled_entries": 1048576
+        },
+        "selector_exit_0": {
+          "additions": 2621440,
+          "axis_fibers": 262144,
+          "child_calls": 128,
+          "multiplications": 1048576,
+          "packed_fibers": 524288,
+          "packed_gather_scatter_entries": 2097152,
+          "padding_half_fibers": 0,
+          "permuted_entries": 2097152,
+          "zero_filled_entries": 524288
+        },
+        "selector_exit_1": {
+          "additions": 2621440,
+          "axis_fibers": 262144,
+          "child_calls": 128,
+          "multiplications": 1048576,
+          "packed_fibers": 524288,
+          "packed_gather_scatter_entries": 2097152,
+          "padding_half_fibers": 0,
+          "permuted_entries": 2097152,
+          "zero_filled_entries": 524288
+        },
+        "selector_exit_2": {
+          "additions": 2621440,
+          "axis_fibers": 262144,
+          "child_calls": 128,
+          "multiplications": 1048576,
+          "packed_fibers": 524288,
+          "packed_gather_scatter_entries": 2097152,
+          "padding_half_fibers": 0,
+          "permuted_entries": 2097152,
+          "zero_filled_entries": 524288
+        },
+        "selector_exit_3": {
+          "additions": 2621440,
+          "axis_fibers": 262144,
+          "child_calls": 128,
+          "multiplications": 1048576,
+          "packed_fibers": 524288,
+          "packed_gather_scatter_entries": 2097152,
+          "padding_half_fibers": 0,
+          "permuted_entries": 2097152,
+          "zero_filled_entries": 524288
+        },
+        "selector_exit_4": {
+          "additions": 1638400,
+          "axis_fibers": 163840,
+          "child_calls": 80,
+          "multiplications": 655360,
+          "packed_fibers": 327680,
+          "packed_gather_scatter_entries": 1310720,
+          "padding_half_fibers": 0,
+          "permuted_entries": 2097152,
+          "zero_filled_entries": 327680
+        },
+        "selector_exit_5": {
+          "additions": 983040,
+          "axis_fibers": 98304,
+          "child_calls": 48,
+          "multiplications": 393216,
+          "packed_fibers": 196608,
+          "packed_gather_scatter_entries": 786432,
+          "padding_half_fibers": 0,
+          "permuted_entries": 2097152,
+          "zero_filled_entries": 196608
+        },
+        "selector_exit_6": {
+          "additions": 573440,
+          "axis_fibers": 57344,
+          "child_calls": 28,
+          "multiplications": 229376,
+          "packed_fibers": 114688,
+          "packed_gather_scatter_entries": 458752,
+          "padding_half_fibers": 0,
+          "permuted_entries": 2097152,
+          "zero_filled_entries": 114688
+        }
+      },
+      "total": {
+        "additions": 112312320,
+        "axis_fibers": 18636800,
+        "child_calls": 9100,
+        "multiplications": 48922624,
+        "packed_fibers": 2736128,
+        "packed_gather_scatter_entries": 10944512,
+        "padding_half_fibers": 0,
+        "permuted_entries": 144441344,
+        "zero_filled_entries": 10076160
+      },
+      "uniform_sparse_inverse": [
+        {
+          "axis": 6,
+          "child_calls": 28,
+          "denominator": 128,
+          "row_equivalents_numerator": 3584
+        },
+        {
+          "axis": 5,
+          "child_calls": 48,
+          "denominator": 64,
+          "row_equivalents_numerator": 3072
+        },
+        {
+          "axis": 4,
+          "child_calls": 80,
+          "denominator": 32,
+          "row_equivalents_numerator": 2560
+        },
+        {
+          "axis": 3,
+          "child_calls": 128,
+          "denominator": 16,
+          "row_equivalents_numerator": 2048
+        },
+        {
+          "axis": 2,
+          "child_calls": 128,
+          "denominator": 8,
+          "row_equivalents_numerator": 1024
+        },
+        {
+          "axis": 1,
+          "child_calls": 128,
+          "denominator": 4,
+          "row_equivalents_numerator": 512
+        },
+        {
+          "axis": 0,
+          "child_calls": 128,
+          "denominator": 2,
+          "row_equivalents_numerator": 256
+        }
+      ]
+    }
+  ],
+  "schema": "finite-fourier-lab/persistent-pencil-v1",
+  "scope": "Exact synthetic width-one complete arrays and bounded width-two pencil composition; no timing or prover, saving recursion, or cyclic transform. Named movements exclude complete physical traffic. Setup and independent reference work excluded from application ledger.",
+  "script_sha256": "f440a3f5837c5acbaa91f8f20ff372ba435a9f226539ae24f138e54f5d527afe",
+  "sparse_primitives": [
+    {
+      "axis": 0,
+      "child_calls": 1,
+      "entries": 48,
+      "f": 1,
+      "live_slices": 4,
+      "output_sha256": "33a92871ac3c79de2475ad6e4cac194637d56d164b0371421f6d0c7535a42181"
+    },
+    {
+      "axis": 1,
+      "child_calls": 1,
+      "entries": 48,
+      "f": 1,
+      "live_slices": 4,
+      "output_sha256": "f3e7934f0cc810719739f1628a61d42dc900f5b30502acd5711abfe5c5a3139c"
+    },
+    {
+      "axis": 2,
+      "child_calls": 1,
+      "entries": 48,
+      "f": 1,
+      "live_slices": 4,
+      "output_sha256": "488c53eaee16475befea7eb15c046aa44d7eed4f13bedf40cfedb983ca7e4255"
+    },
+    {
+      "axis": 0,
+      "child_calls": 2,
+      "entries": 384,
+      "f": 2,
+      "live_slices": 34,
+      "output_sha256": "f83f094cfba76780658f1fbac1cc219181a19baed49e697083624986a77dd0c3"
+    },
+    {
+      "axis": 1,
+      "child_calls": 1,
+      "entries": 384,
+      "f": 2,
+      "live_slices": 31,
+      "output_sha256": "2cf8aa7e3b62b80a2693c45420696c1eac923b3f394c3475e848c006070a8b36"
+    },
+    {
+      "axis": 2,
+      "child_calls": 2,
+      "entries": 384,
+      "f": 2,
+      "live_slices": 36,
+      "output_sha256": "8e36ae5aa8074afe330735d06ee41e1c866b629e51f091a57545970e1187a35c"
+    },
+    {
+      "axis": 0,
+      "child_calls": 2,
+      "entries": 3072,
+      "f": 3,
+      "live_slices": 241,
+      "output_sha256": "0c5e954cbe8d87f7d3732cd43eebb6b96cd48e4682b3fede80c9c1a9cac80dd2"
+    },
+    {
+      "axis": 1,
+      "child_calls": 2,
+      "entries": 3072,
+      "f": 3,
+      "live_slices": 229,
+      "output_sha256": "5092491410096ebea184e72987c5c0d826627d4e59f95b15fbd2510d43c81e6f"
+    },
+    {
+      "axis": 2,
+      "child_calls": 2,
+      "entries": 3072,
+      "f": 3,
+      "live_slices": 236,
+      "output_sha256": "52ecdc3c638d487f9429013d623a9043cd2c928ae5d83f109cb3ceb25a0b115f"
+    },
+    {
+      "axis": 0,
+      "child_calls": 3,
+      "entries": 24576,
+      "f": 4,
+      "live_slices": 1175,
+      "output_sha256": "6fca9fb517ebf67718cf69af4082f34fcbf6b99501c6fe70fbdcea66ceab4602"
+    },
+    {
+      "axis": 1,
+      "child_calls": 3,
+      "entries": 24576,
+      "f": 4,
+      "live_slices": 1172,
+      "output_sha256": "b801598398209c35c9680b2f7f274b229683714204999098e5d6db577d956cd3"
+    },
+    {
+      "axis": 2,
+      "child_calls": 3,
+      "entries": 24576,
+      "f": 4,
+      "live_slices": 1158,
+      "output_sha256": "938413fd89dc07b5050bb066dbee02c8f713759dd8e1e68c605d60d0ab053b32"
+    }
+  ]
+}
