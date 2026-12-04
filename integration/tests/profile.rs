@@ -3,7 +3,8 @@ use std::process::Command;
 
 #[test]
 fn profiles_verify_complete_proofs_and_account_for_elapsed_time() {
-    for schedule in ["native", "shared-powers"] {
+    let mut proof_bytes = None;
+    for schedule in ["native", "shared-powers", "linear-passes"] {
         let output = Command::new(env!("CARGO_BIN_EXE_stark-profile"))
             .args([
                 "--log",
@@ -30,6 +31,9 @@ fn profiles_verify_complete_proofs_and_account_for_elapsed_time() {
         assert_eq!(report["config"]["schedule"], schedule);
         assert_eq!(report["exact_seal_match"], true);
         assert_eq!(report["verified_all_samples"], true);
+        let size = report["proof_bytes"].as_u64().unwrap();
+        assert!(size > 0);
+        assert_eq!(*proof_bytes.get_or_insert(size), size);
         let samples = report["samples"].as_array().unwrap();
         assert_eq!(samples.len(), 1);
         let sample = &samples[0];
@@ -53,8 +57,8 @@ fn profiles_verify_complete_proofs_and_account_for_elapsed_time() {
                 && phase["output_length_per_polynomial"] == 4096
                 && phase["expand_bits"] == 2
         }));
-        assert!(phases
-            .iter()
-            .any(|phase| phase["method"] == "batch_evaluate_any"));
+        for method in ["batch_evaluate_any", "mix_poly_coeffs", "fri_fold"] {
+            assert!(phases.iter().any(|phase| phase["method"] == method));
+        }
     }
 }

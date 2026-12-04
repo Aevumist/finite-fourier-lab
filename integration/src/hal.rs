@@ -1,4 +1,7 @@
 //! A CPU HAL with explicit conventional transform and point-evaluation candidates.
+#[path = "linear.rs"]
+mod linear;
+
 use finite_fourier_lab::{NativeNtt, Radix4Ntt, TransformError};
 use rayon::prelude::*;
 use risc0_zkp::{
@@ -27,6 +30,9 @@ pub enum CandidateSchedule {
     Fused,
     CosetOnly,
     SharedPowers,
+    ParallelMix,
+    FriPowers,
+    LinearPasses,
 }
 
 impl CandidateSchedule {
@@ -36,7 +42,17 @@ impl CandidateSchedule {
             Self::Fused => "Delegating CpuHal with cached Radix4Ntt fused native transforms and cached bit-reversed powers of three; all other HAL operations unchanged",
             Self::CosetOnly => "Delegating CpuHal with cached bit-reversed powers of three only; native transforms and every other HAL operation use the unmodified CpuHal implementation",
             Self::SharedPowers => "Cached NativeNtt transforms and coset factors with conventional shared powers for equal-point evaluation and Horner fallback; local table uses 16n temporary bytes, not retained across calls; not the paper's saving recursion",
+            Self::ParallelMix => "Shared-powers HAL with conventional coefficient-tiled polynomial mixing; unchanged upstream FRI fold; not the paper's saving recursion",
+            Self::FriPowers => "Shared-powers HAL with conventional shared FRI challenge powers and parallel output chunks; unchanged upstream polynomial mixing; not the paper's saving recursion",
+            Self::LinearPasses => "Shared-powers HAL with conventional coefficient-tiled polynomial mixing and shared FRI challenge powers with parallel output chunks; not the paper's saving recursion",
         }
+    }
+
+    fn uses_shared_powers(self) -> bool {
+        matches!(
+            self,
+            Self::SharedPowers | Self::ParallelMix | Self::FriPowers | Self::LinearPasses
+        )
     }
 }
 
@@ -49,8 +65,11 @@ impl FromStr for CandidateSchedule {
             "fused" => Ok(Self::Fused),
             "coset-only" => Ok(Self::CosetOnly),
             "shared-powers" => Ok(Self::SharedPowers),
+            "parallel-mix" => Ok(Self::ParallelMix),
+            "fri-powers" => Ok(Self::FriPowers),
+            "linear-passes" => Ok(Self::LinearPasses),
             _ => Err(
-                "schedule must be native, fused, or coset-only; experimental option: shared-powers",
+                "schedule must be native, fused, or coset-only; experimental options: shared-powers, parallel-mix, fri-powers, linear-passes",
             ),
         }
     }
@@ -64,9 +83,11 @@ enum NttPlan {
 impl NttPlan {
     fn new(schedule: CandidateSchedule, n: usize) -> Result<Self, TransformError> {
         match schedule {
-            CandidateSchedule::Native | CandidateSchedule::SharedPowers => {
-                NativeNtt::new(n).map(Self::Native)
-            }
+            CandidateSchedule::Native
+            | CandidateSchedule::SharedPowers
+            | CandidateSchedule::ParallelMix
+            | CandidateSchedule::FriPowers
+            | CandidateSchedule::LinearPasses => NativeNtt::new(n).map(Self::Native),
             CandidateSchedule::Fused => Radix4Ntt::new(n).map(Self::Fused),
             CandidateSchedule::CosetOnly => unreachable!("coset-only delegates all transforms"),
         }
@@ -257,7 +278,7 @@ impl Hal for PlannedCpuHal {
         xs: &CpuBuffer<Fp4>,
         out: &CpuBuffer<Fp4>,
     ) {
-        if self.schedule != CandidateSchedule::SharedPowers {
+        if !self.schedule.uses_shared_powers() {
             self.base
                 .batch_evaluate_any(coeffs, poly_count, which, xs, out);
             return;
@@ -322,6 +343,49 @@ impl Hal for PlannedCpuHal {
         }
     }
 
+    #[allow(clippy::too_many_arguments)]
+    fn mix_poly_coeffs(
+        &self,
+        out: &CpuBuffer<Fp4>,
+        mix_start: &Fp4,
+        mix: &Fp4,
+        input: &CpuBuffer<Fp>,
+        combos: &CpuBuffer<u32>,
+        input_size: usize,
+        count: usize,
+    ) {
+        if matches!(
+            self.schedule,
+            CandidateSchedule::ParallelMix | CandidateSchedule::LinearPasses
+        ) {
+            let combos = combos.as_slice();
+            let input = input.as_slice();
+            linear::mix_poly_coeffs(
+                &mut out.as_slice_mut(),
+                mix_start,
+                mix,
+                &input,
+                &combos,
+                input_size,
+                count,
+            );
+        } else {
+            self.base
+                .mix_poly_coeffs(out, mix_start, mix, input, combos, input_size, count);
+        }
+    }
+
+    fn fri_fold(&self, output: &CpuBuffer<Fp>, input: &CpuBuffer<Fp>, mix: &Fp4) {
+        if matches!(
+            self.schedule,
+            CandidateSchedule::FriPowers | CandidateSchedule::LinearPasses
+        ) {
+            linear::fri_fold(&mut output.as_slice_mut(), &input.as_slice(), mix);
+        } else {
+            self.base.fri_fold(output, input, mix);
+        }
+    }
+
     delegate! {
         fn has_unified_memory() -> bool;
         fn get_hash_suite() -> &HashSuite<BabyBear>;
@@ -334,13 +398,11 @@ impl Hal for PlannedCpuHal {
         fn copy_from_extelem(name: &'static str, values: &[Fp4]) -> CpuBuffer<Fp4>;
         fn copy_from_u32(name: &'static str, values: &[u32]) -> CpuBuffer<u32>;
         fn batch_bit_reverse(io: &CpuBuffer<Fp>, count: usize);
-        fn mix_poly_coeffs(out: &CpuBuffer<Fp4>, mix_start: &Fp4, mix: &Fp4, input: &CpuBuffer<Fp>, combos: &CpuBuffer<u32>, input_size: usize, count: usize);
         fn eltwise_add_elem(output: &CpuBuffer<Fp>, input1: &CpuBuffer<Fp>, input2: &CpuBuffer<Fp>);
         fn eltwise_sum_extelem(output: &CpuBuffer<Fp>, input: &CpuBuffer<Fp4>);
         fn eltwise_copy_elem(output: &CpuBuffer<Fp>, input: &CpuBuffer<Fp>);
         fn eltwise_copy_elem_slice(into: &CpuBuffer<Fp>, from: &[Fp], from_rows: usize, from_cols: usize, from_offset: usize, from_stride: usize, into_offset: usize, into_stride: usize);
         fn eltwise_zeroize_elem(elems: &CpuBuffer<Fp>);
-        fn fri_fold(output: &CpuBuffer<Fp>, input: &CpuBuffer<Fp>, mix: &Fp4);
         fn hash_rows(output: &CpuBuffer<Digest>, matrix: &CpuBuffer<Fp>);
         fn hash_fold(io: &CpuBuffer<Digest>, input_size: usize, output_size: usize);
         fn gather_sample(dst: &CpuBuffer<Fp>, src: &CpuBuffer<Fp>, idx: usize, size: usize, stride: usize);
@@ -462,6 +524,49 @@ mod tests {
             }));
             assert!(result.is_err());
             assert_eq!(&*out.as_slice(), original.as_slice());
+        }
+    }
+
+    #[test]
+    fn linear_schedules_preserve_complete_proofs_and_rejections() {
+        use crate::circuit::{expected_code_root, prove, verify_seal, Witness};
+
+        for threads in [1, 4] {
+            ThreadPoolBuilder::new()
+                .num_threads(threads)
+                .build()
+                .unwrap()
+                .install(|| {
+                    let suite = Sha256HashSuite::<BabyBear>::new_suite();
+                    let baseline = CpuHal::new(suite.clone());
+                    let witness = Witness::new(10, 20261203);
+                    let expected_root = expected_code_root(&suite, &witness);
+                    let expected = prove(&baseline, &witness);
+                    verify_seal(&suite, &expected, 10, &expected_root).unwrap();
+                    let mut invalid = Witness::new(10, 20261204);
+                    let wrong_root = expected_code_root(&suite, &invalid);
+                    invalid.products[19] += Fp::ONE;
+                    let invalid_seal = prove(&baseline, &invalid);
+                    for schedule in [
+                        CandidateSchedule::ParallelMix,
+                        CandidateSchedule::FriPowers,
+                        CandidateSchedule::LinearPasses,
+                    ] {
+                        let candidate = PlannedCpuHal::new(suite.clone(), schedule);
+                        let seal = prove(&candidate, &witness);
+                        assert_eq!(seal, expected, "{schedule:?}, threads={threads}");
+                        verify_seal(&suite, &seal, 10, &expected_root).unwrap();
+                        assert!(verify_seal(&suite, &seal, 11, &expected_root).is_err());
+                        assert!(verify_seal(&suite, &seal, 10, &wrong_root).is_err());
+                        let mut corrupt = seal;
+                        let last = corrupt.len() - 1;
+                        corrupt[last] ^= 1;
+                        assert!(verify_seal(&suite, &corrupt, 10, &expected_root).is_err());
+                        let rejected = prove(&candidate, &invalid);
+                        assert_eq!(rejected, invalid_seal, "invalid witness: {schedule:?}");
+                        assert!(verify_seal(&suite, &rejected, 10, &wrong_root).is_err());
+                    }
+                });
         }
     }
 }

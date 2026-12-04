@@ -30,6 +30,7 @@ type Result<T> = std::result::Result<T, Box<dyn Error + Send + Sync>>;
 enum ReferenceKind {
     Upstream,
     Native,
+    SharedPowers,
 }
 
 impl FromStr for ReferenceKind {
@@ -39,7 +40,8 @@ impl FromStr for ReferenceKind {
         match value {
             "upstream" => Ok(Self::Upstream),
             "native" => Ok(Self::Native),
-            _ => Err("reference must be upstream or native"),
+            "shared-powers" => Ok(Self::SharedPowers),
+            _ => Err("reference must be upstream or native; additional reference: shared-powers"),
         }
     }
 }
@@ -49,6 +51,7 @@ impl FromStr for ReferenceKind {
 enum ReferenceHal {
     Upstream(CpuHal<BabyBear>),
     Native(PlannedCpuHal),
+    SharedPowers(PlannedCpuHal),
 }
 
 impl ReferenceHal {
@@ -58,13 +61,16 @@ impl ReferenceHal {
             ReferenceKind::Native => {
                 Self::Native(PlannedCpuHal::new(suite, CandidateSchedule::Native))
             }
+            ReferenceKind::SharedPowers => {
+                Self::SharedPowers(PlannedCpuHal::new(suite, CandidateSchedule::SharedPowers))
+            }
         }
     }
 
     fn prove(&self, witness: &Witness) -> Vec<u32> {
         match self {
             Self::Upstream(hal) => prove(hal, witness),
-            Self::Native(hal) => prove(hal, witness),
+            Self::Native(hal) | Self::SharedPowers(hal) => prove(hal, witness),
         }
     }
 
@@ -72,6 +78,7 @@ impl ReferenceHal {
         match self {
             Self::Upstream(_) => "Unmodified CpuHal<BabyBear>, SHA-256, same fixed Rayon pool and exact synthetic witness",
             Self::Native(_) => CandidateSchedule::Native.description(),
+            Self::SharedPowers(_) => CandidateSchedule::SharedPowers.description(),
         }
     }
 }
@@ -154,7 +161,7 @@ fn parse() -> Result<Option<Config>> {
     let mut args = env::args().skip(1);
     while let Some(flag) = args.next() {
         if flag == "--help" || flag == "-h" {
-            println!("finite-fourier-stark [--log 13] [--repeats 3] [--threads 2] [--seed 20261203] [--schedule native|fused|coset-only|shared-powers] [--reference upstream|native] [--output results/run.json]\n\nReal synthetic core STARK generation and verification using pinned RISC Zero; not a zkVM receipt, Groth16 proof, or production-security claim. All inputs are public deterministic fixtures. The default candidate schedule is native and the default reference is the original upstream CpuHal. Use native as the reference to measure incremental gains over the existing optimized implementation. Every seal is checked against an independent upstream proof regardless of the timed reference. Use a release build for timing.");
+            println!("finite-fourier-stark [--log 13] [--repeats 3] [--threads 2] [--seed 20261203] [--schedule native|fused|coset-only|shared-powers|parallel-mix|fri-powers|linear-passes] [--reference upstream|native|shared-powers] [--output results/run.json]\n\nReal synthetic core STARK generation and verification using pinned RISC Zero; not a zkVM receipt, Groth16 proof, or production-security claim. All inputs are public deterministic fixtures. The default candidate schedule is native and the default reference is the original upstream CpuHal. Use native or shared-powers as the reference to measure incremental gains over the corresponding optimized implementation. Every seal is checked against an independent upstream proof regardless of the timed reference. Use a release build for timing.");
             return Ok(None);
         }
         let value = args
@@ -214,7 +221,9 @@ fn benchmark(config: Config) -> Result<Report> {
     verify_seal(&suite, &expected_seal, config.log_n, &expected_root)?;
     let baseline = match config.reference {
         ReferenceKind::Upstream => ReferenceHal::Upstream(upstream),
-        ReferenceKind::Native => ReferenceHal::new(config.reference, suite.clone()),
+        ReferenceKind::Native | ReferenceKind::SharedPowers => {
+            ReferenceHal::new(config.reference, suite.clone())
+        }
     };
     let verify_output = |seal: &[u32]| -> Result<u64> {
         let start = Instant::now();
@@ -229,7 +238,7 @@ fn benchmark(config: Config) -> Result<Report> {
     // One complete verified proof warms each backend; candidate caches are
     // populated only by actual production HAL calls made during proving.
     // The upstream oracle proof above already warmed the upstream reference.
-    if config.reference == ReferenceKind::Native {
+    if config.reference != ReferenceKind::Upstream {
         verify_output(&baseline.prove(&witness))?;
     }
     verify_output(&prove(&candidate, &witness))?;

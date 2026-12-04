@@ -62,6 +62,7 @@ fn check_report(
     let baseline_label = match reference {
         "upstream" => "Unmodified CpuHal<BabyBear>",
         "native" => "cached NativeNtt radix-2",
+        "shared-powers" => "conventional shared powers",
         _ => panic!("unexpected reference"),
     };
     assert!(report["baseline"]
@@ -157,12 +158,25 @@ fn verified_reports_cover_all_schedules_and_only_public_metadata() {
     ));
     fs::create_dir(&directory).unwrap();
     let mut proof_bytes = None;
-    for (schedule, label) in [
+    let schedules = [
         ("native", "NativeNtt radix-2"),
         ("fused", "Radix4Ntt fused"),
         ("coset-only", "cached bit-reversed powers of three only"),
         ("shared-powers", "conventional shared powers"),
-    ] {
+        (
+            "parallel-mix",
+            "coefficient-tiled polynomial mixing; unchanged upstream FRI fold",
+        ),
+        (
+            "fri-powers",
+            "shared FRI challenge powers and parallel output chunks; unchanged upstream polynomial mixing",
+        ),
+        (
+            "linear-passes",
+            "coefficient-tiled polynomial mixing and shared FRI challenge powers",
+        ),
+    ];
+    for &(schedule, label) in &schedules {
         let path = directory.join(format!("{schedule}.json"));
         let mut process = command();
         // Omitting the flag also checks that native is the default schedule.
@@ -185,26 +199,30 @@ fn verified_reports_cover_all_schedules_and_only_public_metadata() {
             assert_eq!(report["candidate_cache_payload_bytes"], 4 * (1 << 10));
         }
     }
-    let native_reference_path = directory.join("native-reference.json");
-    let native_reference = command()
-        .args(["--reference", "native", "--schedule", "fused", "--output"])
-        .arg(&native_reference_path)
-        .output()
-        .unwrap();
-    assert!(
-        native_reference.status.success(),
-        "native reference: {}",
-        String::from_utf8_lossy(&native_reference.stderr)
-    );
-    assert!(native_reference.stdout.is_empty());
-    let native_reference_report = check_report(
-        &fs::read(&native_reference_path).unwrap(),
-        &native_reference_path,
-        "fused",
-        "Radix4Ntt fused",
-        "native",
-    );
-    assert_eq!(native_reference_report["proof_bytes"].as_u64(), proof_bytes);
+    for (reference, schedule, label) in [
+        ("native", "fused", "Radix4Ntt fused"),
+        (
+            "shared-powers",
+            "linear-passes",
+            "coefficient-tiled polynomial mixing and shared FRI challenge powers",
+        ),
+    ] {
+        let path = directory.join(format!("{reference}-reference.json"));
+        let output = command()
+            .args(["--reference", reference, "--schedule", schedule, "--output"])
+            .arg(&path)
+            .output()
+            .unwrap();
+        assert!(
+            output.status.success(),
+            "{reference} reference: {}",
+            String::from_utf8_lossy(&output.stderr)
+        );
+        assert!(output.stdout.is_empty());
+        let report = check_report(&fs::read(&path).unwrap(), &path, schedule, label, reference);
+        assert_eq!(report["proof_bytes"].as_u64(), proof_bytes);
+        fs::remove_file(path).unwrap();
+    }
     let path = directory.join("native.json");
     let original = fs::read(&path).unwrap();
     let second = command().arg("--output").arg(&path).output().unwrap();
@@ -219,10 +237,9 @@ fn verified_reports_cover_all_schedules_and_only_public_metadata() {
     assert!(!missing.status.success());
     assert!(String::from_utf8_lossy(&missing.stderr)
         .contains("output parent must be an existing directory"));
-    for schedule in ["native", "fused", "coset-only", "shared-powers"] {
+    for (schedule, _) in schedules {
         fs::remove_file(directory.join(format!("{schedule}.json"))).unwrap();
     }
-    fs::remove_file(native_reference_path).unwrap();
     fs::remove_dir(directory).unwrap();
 }
 

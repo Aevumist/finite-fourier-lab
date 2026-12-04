@@ -265,7 +265,7 @@ fn parse() -> Result<Option<Config>> {
     let mut args = env::args().skip(1);
     while let Some(flag) = args.next() {
         if flag == "--help" || flag == "-h" {
-            println!("stark-profile [--log 13] [--repeats 3] [--threads 2] [--seed 20261203] [--schedule native|fused|coset-only|shared-powers] [--output results/profile.json]\n\nLocate costs of the selected HAL in the public synthetic core STARK. Records method-level inclusive wall times, call counts, NTT dimensions, and whole-proof residual. All seals must exactly match an independent upstream proof and pass its verifier. Instrumentation affects elapsed times; use finite-fourier-stark for paired performance measurements.");
+            println!("stark-profile [--log 13] [--repeats 3] [--threads 2] [--seed 20261203] [--schedule native|fused|coset-only|shared-powers|parallel-mix|fri-powers|linear-passes] [--output results/profile.json]\n\nLocate costs of the selected HAL in the public synthetic core STARK. Records method-level inclusive wall times, call counts, NTT dimensions, and whole-proof residual. All seals must exactly match an independent upstream proof and pass its verifier. Instrumentation affects elapsed times; use finite-fourier-stark for paired performance measurements.");
             return Ok(None);
         }
         let value = args
