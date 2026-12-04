@@ -1,0 +1,1793 @@
+{
+  "base": "f2c1e3095cf7a879971729a9980bc97e6f1d165aadd6bbdf3523cf9832f7c190",
+  "cubic_rank_certificate": {
+    "characters": [
+      0,
+      3,
+      5,
+      9,
+      17,
+      33,
+      65
+    ],
+    "matrix_error_rank_sum_strictly_greater_than": "7*W",
+    "max_rank_lower_bound_for_batch": {
+      "16": 2,
+      "24": 3,
+      "32": 4,
+      "40": 5,
+      "48": 6,
+      "56": 7,
+      "64": 8,
+      "8": 1
+    },
+    "quotient_patterns": 64,
+    "row_dot_values": [
+      -5,
+      -3,
+      -1,
+      1,
+      3,
+      5,
+      7
+    ],
+    "scalar_exception_pairs_lower_bound": 8,
+    "scope": "odd total-degree-at-most-three matrix predictors in seven independent signs; no address-dependent coefficient or spectral-table gates"
+  },
+  "modulus": 2013265921,
+  "numpy": "2.3.5",
+  "paper": "3344da59991ed94f9ba711217b29c1d760badfa6",
+  "primitive_basis_vectors_per_width": {
+    "1": 4,
+    "2": 16,
+    "3": 64
+  },
+  "runs": [
+    {
+      "checks": 1,
+      "dense_application_counts": {
+        "additions": 3686400,
+        "axis_fibers": 999424,
+        "child_calls": 122,
+        "multiplications": 1409024,
+        "negations": 195584,
+        "orbit_butterflies": 434176,
+        "packed_fibers": 0,
+        "packed_gather_scatter_entries": 0,
+        "padding_fibers": 0,
+        "permuted_entries": 262144,
+        "zero_filled_entries": 442368
+      },
+      "dense_correction_exact": true,
+      "dense_field_ops": 5291008,
+      "direct_child_calls": 112,
+      "direct_field_additions": 1835008,
+      "exact_output_entries": 131072,
+      "exceptions_histogram": {
+        "1": 128
+      },
+      "m": 7,
+      "output_sha256": "aae5b517fc50a9650be31570bff0e7009705eaf53246f85dea30207b48c72123",
+      "packed_application_counts": {
+        "additions": 3536512,
+        "axis_fibers": 950272,
+        "child_calls": 116,
+        "multiplications": 1254272,
+        "negations": 195584,
+        "orbit_butterflies": 408384,
+        "packed_fibers": 13952,
+        "packed_gather_scatter_entries": 55808,
+        "padding_fibers": 2432,
+        "permuted_entries": 262144,
+        "zero_filled_entries": 475136
+      },
+      "packed_field_ops": 4986368,
+      "packed_inverse": [
+        {
+          "active_fibers": 13952,
+          "axis": 6,
+          "capacity": 8192,
+          "child_calls": 2
+        }
+      ],
+      "plan_setup": {
+        "distinct_exception_sets": 8,
+        "independent_basis_checks_excluded": true,
+        "integer_control_tables_excluded": true,
+        "vandermonde_setup": {
+          "inversions": 8,
+          "multiplications": 16
+        }
+      },
+      "row_entries": 16384,
+      "rows": 8,
+      "seed": 20261204,
+      "selected_pairs": 6,
+      "shift_basis": [
+        7,
+        25,
+        42
+      ],
+      "stage_counts": {
+        "check_rows": {
+          "additions": 262144,
+          "multiplications": 262144,
+          "zero_filled_entries": 32768
+        },
+        "check_spectral_entry": {
+          "additions": 49152,
+          "axis_fibers": 16384,
+          "child_calls": 2,
+          "orbit_butterflies": 8192
+        },
+        "dense_decoder_inverse_control": {
+          "additions": 196608,
+          "axis_fibers": 65536,
+          "child_calls": 8,
+          "multiplications": 196608,
+          "orbit_butterflies": 32768
+        },
+        "final_output": {
+          "additions": 1310720,
+          "axis_fibers": 393216,
+          "child_calls": 48,
+          "multiplications": 524288,
+          "negations": 65024,
+          "orbit_butterflies": 196608,
+          "permuted_entries": 131072
+        },
+        "packed_decoder_inverse": {
+          "additions": 46720,
+          "axis_fibers": 16384,
+          "child_calls": 2,
+          "multiplications": 41856,
+          "orbit_butterflies": 6976,
+          "packed_fibers": 13952,
+          "packed_gather_scatter_entries": 55808,
+          "padding_fibers": 2432,
+          "zero_filled_entries": 32768
+        },
+        "predictor": {
+          "additions": 655360,
+          "axis_fibers": 131072,
+          "child_calls": 16,
+          "multiplications": 393216,
+          "negations": 65536,
+          "permuted_entries": 131072,
+          "zero_filled_entries": 262144
+        },
+        "selected_basis_entry": {
+          "additions": 1179648,
+          "axis_fibers": 393216,
+          "child_calls": 48,
+          "negations": 65024,
+          "orbit_butterflies": 196608
+        },
+        "spectral_decoder": {
+          "additions": 32768,
+          "multiplications": 32768,
+          "zero_filled_entries": 147456
+        }
+      },
+      "strict_saving": false,
+      "support_budget_widths": {
+        "1": [
+          {
+            "active_row_equivalents_numerator": "6976",
+            "axis": 6,
+            "child_calls": 2,
+            "denominator": "4096"
+          }
+        ],
+        "16": [
+          {
+            "active_row_equivalents_numerator": "10984928036926691336457419715422712380581591072238234238976",
+            "axis": 6,
+            "child_calls": 2,
+            "denominator": "6277101735386680763835789423207666416102355444464034512896"
+          }
+        ],
+        "2": [
+          {
+            "active_row_equivalents_numerator": "29310976",
+            "axis": 6,
+            "child_calls": 2,
+            "denominator": "16777216"
+          }
+        ],
+        "3": [
+          {
+            "active_row_equivalents_numerator": "120246501376",
+            "axis": 6,
+            "child_calls": 2,
+            "denominator": "68719476736"
+          }
+        ],
+        "8": [
+          {
+            "active_row_equivalents_numerator": "138649284386127532733419749376",
+            "axis": 6,
+            "child_calls": 2,
+            "denominator": "79228162514264337593543950336"
+          }
+        ]
+      },
+      "uniform_support_budget": [
+        {
+          "axis": 6,
+          "ceiling": 2,
+          "lower": "109/64",
+          "power_coefficients": [
+            "7/4",
+            "0",
+            "0",
+            "0",
+            "-3/4",
+            "0",
+            "0"
+          ],
+          "upper": "7/4"
+        }
+      ],
+      "unresolved_pairs": 1
+    },
+    {
+      "checks": 1,
+      "dense_application_counts": {
+        "additions": 4063232,
+        "axis_fibers": 1081344,
+        "child_calls": 132,
+        "multiplications": 1802240,
+        "negations": 261120,
+        "orbit_butterflies": 409600,
+        "packed_fibers": 0,
+        "packed_gather_scatter_entries": 0,
+        "padding_fibers": 0,
+        "permuted_entries": 393216,
+        "zero_filled_entries": 442368
+      },
+      "dense_correction_exact": true,
+      "dense_field_ops": 6126592,
+      "direct_child_calls": 112,
+      "direct_field_additions": 1835008,
+      "exact_output_entries": 131072,
+      "exceptions_histogram": {
+        "1": 128
+      },
+      "m": 7,
+      "output_sha256": "aae5b517fc50a9650be31570bff0e7009705eaf53246f85dea30207b48c72123",
+      "packed_application_counts": {
+        "additions": 3789952,
+        "axis_fibers": 991232,
+        "child_calls": 121,
+        "multiplications": 1626240,
+        "negations": 261120,
+        "orbit_butterflies": 363072,
+        "packed_fibers": 38016,
+        "packed_gather_scatter_entries": 152064,
+        "padding_fibers": 2944,
+        "permuted_entries": 393216,
+        "zero_filled_entries": 524288
+      },
+      "packed_field_ops": 5677312,
+      "packed_inverse": [
+        {
+          "active_fibers": 13952,
+          "axis": 6,
+          "capacity": 8192,
+          "child_calls": 2
+        },
+        {
+          "active_fibers": 24064,
+          "axis": 5,
+          "capacity": 8192,
+          "child_calls": 3
+        }
+      ],
+      "plan_setup": {
+        "distinct_exception_sets": 8,
+        "independent_basis_checks_excluded": true,
+        "integer_control_tables_excluded": true,
+        "vandermonde_setup": {
+          "inversions": 8,
+          "multiplications": 16
+        }
+      },
+      "row_entries": 16384,
+      "rows": 8,
+      "seed": 20261204,
+      "selected_pairs": 5,
+      "shift_basis": [
+        7,
+        25,
+        42
+      ],
+      "stage_counts": {
+        "check_rows": {
+          "additions": 262144,
+          "multiplications": 262144,
+          "zero_filled_entries": 32768
+        },
+        "check_spectral_entry": {
+          "additions": 98304,
+          "axis_fibers": 32768,
+          "child_calls": 4,
+          "orbit_butterflies": 16384
+        },
+        "dense_decoder_inverse_control": {
+          "additions": 393216,
+          "axis_fibers": 131072,
+          "child_calls": 16,
+          "multiplications": 262144,
+          "orbit_butterflies": 65536
+        },
+        "final_output": {
+          "additions": 1114112,
+          "axis_fibers": 327680,
+          "child_calls": 40,
+          "multiplications": 458752,
+          "negations": 65024,
+          "orbit_butterflies": 163840,
+          "permuted_entries": 131072
+        },
+        "packed_decoder_inverse": {
+          "additions": 119936,
+          "axis_fibers": 40960,
+          "child_calls": 5,
+          "multiplications": 86144,
+          "orbit_butterflies": 19008,
+          "packed_fibers": 38016,
+          "packed_gather_scatter_entries": 152064,
+          "padding_fibers": 2944,
+          "zero_filled_entries": 81920
+        },
+        "predictor": {
+          "additions": 1179648,
+          "axis_fibers": 262144,
+          "child_calls": 32,
+          "multiplications": 786432,
+          "negations": 131072,
+          "permuted_entries": 262144,
+          "zero_filled_entries": 262144
+        },
+        "selected_basis_entry": {
+          "additions": 983040,
+          "axis_fibers": 327680,
+          "child_calls": 40,
+          "negations": 65024,
+          "orbit_butterflies": 163840
+        },
+        "spectral_decoder": {
+          "additions": 32768,
+          "multiplications": 32768,
+          "zero_filled_entries": 147456
+        }
+      },
+      "strict_saving": false,
+      "support_budget_widths": {
+        "1": [
+          {
+            "active_row_equivalents_numerator": "6976",
+            "axis": 6,
+            "child_calls": 2,
+            "denominator": "4096"
+          },
+          {
+            "active_row_equivalents_numerator": "3008",
+            "axis": 5,
+            "child_calls": 3,
+            "denominator": "1024"
+          }
+        ],
+        "16": [
+          {
+            "active_row_equivalents_numerator": "10984928036926691336457419715422712380581591072238234238976",
+            "axis": 6,
+            "child_calls": 2,
+            "denominator": "6277101735386680763835789423207666416102355444464034512896"
+          },
+          {
+            "active_row_equivalents_numerator": "4384504911992708754531826335634584721374253678592",
+            "axis": 5,
+            "child_calls": 3,
+            "denominator": "1461501637330902918203684832716283019655932542976"
+          }
+        ],
+        "2": [
+          {
+            "active_row_equivalents_numerator": "29310976",
+            "axis": 6,
+            "child_calls": 2,
+            "denominator": "16777216"
+          },
+          {
+            "active_row_equivalents_numerator": "3141632",
+            "axis": 5,
+            "child_calls": 3,
+            "denominator": "1048576"
+          }
+        ],
+        "3": [
+          {
+            "active_row_equivalents_numerator": "120246501376",
+            "axis": 6,
+            "child_calls": 2,
+            "denominator": "68719476736"
+          },
+          {
+            "active_row_equivalents_numerator": "3220963328",
+            "axis": 5,
+            "child_calls": 3,
+            "denominator": "1073741824"
+          }
+        ],
+        "8": [
+          {
+            "active_row_equivalents_numerator": "138649284386127532733419749376",
+            "axis": 6,
+            "child_calls": 2,
+            "denominator": "79228162514264337593543950336"
+          },
+          {
+            "active_row_equivalents_numerator": "3626777458562412547407872",
+            "axis": 5,
+            "child_calls": 3,
+            "denominator": "1208925819614629174706176"
+          }
+        ]
+      },
+      "uniform_support_budget": [
+        {
+          "axis": 6,
+          "ceiling": 2,
+          "lower": "109/64",
+          "power_coefficients": [
+            "7/4",
+            "0",
+            "0",
+            "0",
+            "-3/4",
+            "0",
+            "0"
+          ],
+          "upper": "7/4"
+        },
+        {
+          "axis": 5,
+          "ceiling": 3,
+          "lower": "47/16",
+          "power_coefficients": [
+            "3",
+            "0",
+            "0",
+            "0",
+            "-1",
+            "0"
+          ],
+          "upper": "3"
+        }
+      ],
+      "unresolved_pairs": 2
+    },
+    {
+      "checks": 1,
+      "dense_application_counts": {
+        "additions": 4964352,
+        "axis_fibers": 1294336,
+        "child_calls": 158,
+        "multiplications": 2588672,
+        "negations": 392192,
+        "orbit_butterflies": 385024,
+        "packed_fibers": 0,
+        "packed_gather_scatter_entries": 0,
+        "padding_fibers": 0,
+        "permuted_entries": 655360,
+        "zero_filled_entries": 442368
+      },
+      "dense_correction_exact": true,
+      "dense_field_ops": 7945216,
+      "direct_child_calls": 112,
+      "direct_field_additions": 1835008,
+      "exact_output_entries": 131072,
+      "exceptions_histogram": {
+        "1": 128
+      },
+      "m": 7,
+      "output_sha256": "aae5b517fc50a9650be31570bff0e7009705eaf53246f85dea30207b48c72123",
+      "packed_application_counts": {
+        "additions": 4617344,
+        "axis_fibers": 1179648,
+        "child_calls": 144,
+        "multiplications": 2421888,
+        "negations": 392192,
+        "orbit_butterflies": 326208,
+        "packed_fibers": 78976,
+        "packed_gather_scatter_entries": 315904,
+        "padding_fibers": 2944,
+        "permuted_entries": 655360,
+        "zero_filled_entries": 606208
+      },
+      "packed_field_ops": 7431424,
+      "packed_inverse": [
+        {
+          "active_fibers": 13952,
+          "axis": 6,
+          "capacity": 8192,
+          "child_calls": 2
+        },
+        {
+          "active_fibers": 24064,
+          "axis": 5,
+          "capacity": 8192,
+          "child_calls": 3
+        },
+        {
+          "active_fibers": 40960,
+          "axis": 4,
+          "capacity": 8192,
+          "child_calls": 5
+        }
+      ],
+      "plan_setup": {
+        "distinct_exception_sets": 8,
+        "independent_basis_checks_excluded": true,
+        "integer_control_tables_excluded": true,
+        "vandermonde_setup": {
+          "inversions": 8,
+          "multiplications": 16
+        }
+      },
+      "row_entries": 16384,
+      "rows": 8,
+      "seed": 20261204,
+      "selected_pairs": 4,
+      "shift_basis": [
+        7,
+        25,
+        42
+      ],
+      "stage_counts": {
+        "check_rows": {
+          "additions": 262144,
+          "multiplications": 262144,
+          "zero_filled_entries": 32768
+        },
+        "check_spectral_entry": {
+          "additions": 147456,
+          "axis_fibers": 49152,
+          "child_calls": 6,
+          "orbit_butterflies": 24576
+        },
+        "dense_decoder_inverse_control": {
+          "additions": 589824,
+          "axis_fibers": 196608,
+          "child_calls": 24,
+          "multiplications": 327680,
+          "orbit_butterflies": 98304
+        },
+        "final_output": {
+          "additions": 917504,
+          "axis_fibers": 262144,
+          "child_calls": 32,
+          "multiplications": 393216,
+          "negations": 65024,
+          "orbit_butterflies": 131072,
+          "permuted_entries": 131072
+        },
+        "packed_decoder_inverse": {
+          "additions": 242816,
+          "axis_fibers": 81920,
+          "child_calls": 10,
+          "multiplications": 160896,
+          "orbit_butterflies": 39488,
+          "packed_fibers": 78976,
+          "packed_gather_scatter_entries": 315904,
+          "padding_fibers": 2944,
+          "zero_filled_entries": 163840
+        },
+        "predictor": {
+          "additions": 2228224,
+          "axis_fibers": 524288,
+          "child_calls": 64,
+          "multiplications": 1572864,
+          "negations": 262144,
+          "permuted_entries": 524288,
+          "zero_filled_entries": 262144
+        },
+        "selected_basis_entry": {
+          "additions": 786432,
+          "axis_fibers": 262144,
+          "child_calls": 32,
+          "negations": 65024,
+          "orbit_butterflies": 131072
+        },
+        "spectral_decoder": {
+          "additions": 32768,
+          "multiplications": 32768,
+          "zero_filled_entries": 147456
+        }
+      },
+      "strict_saving": false,
+      "support_budget_widths": {
+        "1": [
+          {
+            "active_row_equivalents_numerator": "6976",
+            "axis": 6,
+            "child_calls": 2,
+            "denominator": "4096"
+          },
+          {
+            "active_row_equivalents_numerator": "3008",
+            "axis": 5,
+            "child_calls": 3,
+            "denominator": "1024"
+          },
+          {
+            "active_row_equivalents_numerator": "1280",
+            "axis": 4,
+            "child_calls": 5,
+            "denominator": "256"
+          }
+        ],
+        "16": [
+          {
+            "active_row_equivalents_numerator": "10984928036926691336457419715422712380581591072238234238976",
+            "axis": 6,
+            "child_calls": 2,
+            "denominator": "6277101735386680763835789423207666416102355444464034512896"
+          },
+          {
+            "active_row_equivalents_numerator": "4384504911992708754531826335634584721374253678592",
+            "axis": 5,
+            "child_calls": 3,
+            "denominator": "1461501637330902918203684832716283019655932542976"
+          },
+          {
+            "active_row_equivalents_numerator": "1701411834604692317316873037158841057280",
+            "axis": 4,
+            "child_calls": 5,
+            "denominator": "340282366920938463463374607431768211456"
+          }
+        ],
+        "2": [
+          {
+            "active_row_equivalents_numerator": "29310976",
+            "axis": 6,
+            "child_calls": 2,
+            "denominator": "16777216"
+          },
+          {
+            "active_row_equivalents_numerator": "3141632",
+            "axis": 5,
+            "child_calls": 3,
+            "denominator": "1048576"
+          },
+          {
+            "active_row_equivalents_numerator": "327680",
+            "axis": 4,
+            "child_calls": 5,
+            "denominator": "65536"
+          }
+        ],
+        "3": [
+          {
+            "active_row_equivalents_numerator": "120246501376",
+            "axis": 6,
+            "child_calls": 2,
+            "denominator": "68719476736"
+          },
+          {
+            "active_row_equivalents_numerator": "3220963328",
+            "axis": 5,
+            "child_calls": 3,
+            "denominator": "1073741824"
+          },
+          {
+            "active_row_equivalents_numerator": "83886080",
+            "axis": 4,
+            "child_calls": 5,
+            "denominator": "16777216"
+          }
+        ],
+        "8": [
+          {
+            "active_row_equivalents_numerator": "138649284386127532733419749376",
+            "axis": 6,
+            "child_calls": 2,
+            "denominator": "79228162514264337593543950336"
+          },
+          {
+            "active_row_equivalents_numerator": "3626777458562412547407872",
+            "axis": 5,
+            "child_calls": 3,
+            "denominator": "1208925819614629174706176"
+          },
+          {
+            "active_row_equivalents_numerator": "92233720368547758080",
+            "axis": 4,
+            "child_calls": 5,
+            "denominator": "18446744073709551616"
+          }
+        ]
+      },
+      "uniform_support_budget": [
+        {
+          "axis": 6,
+          "ceiling": 2,
+          "lower": "109/64",
+          "power_coefficients": [
+            "7/4",
+            "0",
+            "0",
+            "0",
+            "-3/4",
+            "0",
+            "0"
+          ],
+          "upper": "7/4"
+        },
+        {
+          "axis": 5,
+          "ceiling": 3,
+          "lower": "47/16",
+          "power_coefficients": [
+            "3",
+            "0",
+            "0",
+            "0",
+            "-1",
+            "0"
+          ],
+          "upper": "3"
+        },
+        {
+          "axis": 4,
+          "ceiling": 5,
+          "lower": "5",
+          "power_coefficients": [
+            "5",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          "upper": "5"
+        }
+      ],
+      "unresolved_pairs": 3
+    },
+    {
+      "checks": 3,
+      "dense_application_counts": {
+        "additions": 162574336,
+        "axis_fibers": 40632320,
+        "child_calls": 310,
+        "multiplications": 67940352,
+        "negations": 6283264,
+        "orbit_butterflies": 18219008,
+        "packed_fibers": 0,
+        "packed_gather_scatter_entries": 0,
+        "padding_fibers": 0,
+        "permuted_entries": 8388608,
+        "zero_filled_entries": 14887936
+      },
+      "dense_correction_exact": true,
+      "dense_field_ops": 236797952,
+      "direct_child_calls": 288,
+      "direct_field_additions": 75497472,
+      "exact_output_entries": 4194304,
+      "exceptions_histogram": {
+        "1": 32,
+        "3": 480
+      },
+      "m": 9,
+      "output_sha256": "c8d0fff35a1ee1ac07d1d7be0d17cd22371cb31a2820c9519cc1342b4acddc5c",
+      "packed_application_counts": {
+        "additions": 158184960,
+        "axis_fibers": 39190528,
+        "child_calls": 299,
+        "multiplications": 63422976,
+        "negations": 6283264,
+        "orbit_butterflies": 17466112,
+        "packed_fibers": 591360,
+        "packed_gather_scatter_entries": 2365440,
+        "padding_fibers": 64000,
+        "permuted_entries": 8388608,
+        "zero_filled_entries": 16198656
+      },
+      "packed_field_ops": 227891200,
+      "packed_inverse": [
+        {
+          "active_fibers": 591360,
+          "axis": 8,
+          "capacity": 131072,
+          "child_calls": 5
+        }
+      ],
+      "plan_setup": {
+        "distinct_exception_sets": 256,
+        "independent_basis_checks_excluded": true,
+        "integer_control_tables_excluded": true,
+        "vandermonde_setup": {
+          "additions": 8640,
+          "inversions": 736,
+          "multiplications": 13024
+        }
+      },
+      "row_entries": 262144,
+      "rows": 16,
+      "seed": 20261204,
+      "selected_pairs": 8,
+      "shift_basis": [
+        167,
+        98,
+        202,
+        54
+      ],
+      "stage_counts": {
+        "check_rows": {
+          "additions": 25165824,
+          "multiplications": 25165824,
+          "zero_filled_entries": 1572864
+        },
+        "check_spectral_entry": {
+          "additions": 2359296,
+          "axis_fibers": 786432,
+          "child_calls": 6,
+          "orbit_butterflies": 393216
+        },
+        "dense_decoder_inverse_control": {
+          "additions": 6291456,
+          "axis_fibers": 2097152,
+          "child_calls": 16,
+          "multiplications": 6291456,
+          "orbit_butterflies": 1048576
+        },
+        "final_output": {
+          "additions": 54525952,
+          "axis_fibers": 16777216,
+          "child_calls": 128,
+          "multiplications": 20971520,
+          "negations": 2093056,
+          "orbit_butterflies": 8388608,
+          "permuted_entries": 4194304
+        },
+        "packed_decoder_inverse": {
+          "additions": 1902080,
+          "axis_fibers": 655360,
+          "child_calls": 5,
+          "multiplications": 1774080,
+          "orbit_butterflies": 295680,
+          "packed_fibers": 591360,
+          "packed_gather_scatter_entries": 2365440,
+          "padding_fibers": 64000,
+          "zero_filled_entries": 1310720
+        },
+        "predictor": {
+          "additions": 20971520,
+          "axis_fibers": 4194304,
+          "child_calls": 32,
+          "multiplications": 12582912,
+          "negations": 2097152,
+          "permuted_entries": 4194304,
+          "zero_filled_entries": 8388608
+        },
+        "selected_basis_entry": {
+          "additions": 50331648,
+          "axis_fibers": 16777216,
+          "child_calls": 128,
+          "negations": 2093056,
+          "orbit_butterflies": 8388608
+        },
+        "spectral_decoder": {
+          "additions": 2928640,
+          "multiplications": 2928640,
+          "zero_filled_entries": 4926464
+        }
+      },
+      "strict_saving": false,
+      "support_budget_widths": {
+        "1": [
+          {
+            "active_row_equivalents_numerator": "295680",
+            "axis": 8,
+            "child_calls": 5,
+            "denominator": "65536"
+          }
+        ],
+        "16": [
+          {
+            "active_row_equivalents_numerator": "535538412722587403822246239911696922798514299639624155360478480333142143008768",
+            "axis": 8,
+            "child_calls": 5,
+            "denominator": "115792089237316195423570985008687907853269984665640564039457584007913129639936"
+          }
+        ],
+        "2": [
+          {
+            "active_row_equivalents_numerator": "19833028608",
+            "axis": 8,
+            "child_calls": 5,
+            "denominator": "4294967296"
+          }
+        ],
+        "3": [
+          {
+            "active_row_equivalents_numerator": "1301693186703360",
+            "axis": 8,
+            "child_calls": 5,
+            "denominator": "281474976710656"
+          }
+        ],
+        "8": [
+          {
+            "active_row_equivalents_numerator": "1573805946860787891035316830041326747648",
+            "axis": 8,
+            "child_calls": 5,
+            "denominator": "340282366920938463463374607431768211456"
+          }
+        ]
+      },
+      "uniform_support_budget": [
+        {
+          "axis": 8,
+          "ceiling": 5,
+          "lower": "577/128",
+          "power_coefficients": [
+            "37/8",
+            "0",
+            "0",
+            "0",
+            "-15/8",
+            "0",
+            "1/4",
+            "0",
+            "0"
+          ],
+          "upper": "1185/256"
+        }
+      ],
+      "unresolved_pairs": 1
+    },
+    {
+      "checks": 3,
+      "dense_application_counts": {
+        "additions": 175419392,
+        "axis_fibers": 43515904,
+        "child_calls": 332,
+        "multiplications": 80523264,
+        "negations": 8380416,
+        "orbit_butterflies": 17563648,
+        "packed_fibers": 0,
+        "packed_gather_scatter_entries": 0,
+        "padding_fibers": 0,
+        "permuted_entries": 12582912,
+        "zero_filled_entries": 14887936
+      },
+      "dense_correction_exact": true,
+      "dense_field_ops": 264323072,
+      "direct_child_calls": 288,
+      "direct_field_additions": 75497472,
+      "exact_output_entries": 4194304,
+      "exceptions_histogram": {
+        "1": 32,
+        "3": 480
+      },
+      "m": 9,
+      "output_sha256": "c8d0fff35a1ee1ac07d1d7be0d17cd22371cb31a2820c9519cc1342b4acddc5c",
+      "packed_application_counts": {
+        "additions": 167776256,
+        "axis_fibers": 41025536,
+        "child_calls": 313,
+        "multiplications": 75547648,
+        "negations": 8380416,
+        "orbit_butterflies": 16232448,
+        "packed_fibers": 1531904,
+        "packed_gather_scatter_entries": 6127616,
+        "padding_fibers": 172032,
+        "permuted_entries": 12582912,
+        "zero_filled_entries": 18295808
+      },
+      "packed_field_ops": 251704320,
+      "packed_inverse": [
+        {
+          "active_fibers": 591360,
+          "axis": 8,
+          "capacity": 131072,
+          "child_calls": 5
+        },
+        {
+          "active_fibers": 940544,
+          "axis": 7,
+          "capacity": 131072,
+          "child_calls": 8
+        }
+      ],
+      "plan_setup": {
+        "distinct_exception_sets": 256,
+        "independent_basis_checks_excluded": true,
+        "integer_control_tables_excluded": true,
+        "vandermonde_setup": {
+          "additions": 8640,
+          "inversions": 736,
+          "multiplications": 13024
+        }
+      },
+      "row_entries": 262144,
+      "rows": 16,
+      "seed": 20261204,
+      "selected_pairs": 7,
+      "shift_basis": [
+        167,
+        98,
+        202,
+        54
+      ],
+      "stage_counts": {
+        "check_rows": {
+          "additions": 25165824,
+          "multiplications": 25165824,
+          "zero_filled_entries": 1572864
+        },
+        "check_spectral_entry": {
+          "additions": 4718592,
+          "axis_fibers": 1572864,
+          "child_calls": 12,
+          "orbit_butterflies": 786432
+        },
+        "dense_decoder_inverse_control": {
+          "additions": 12582912,
+          "axis_fibers": 4194304,
+          "child_calls": 32,
+          "multiplications": 8388608,
+          "orbit_butterflies": 2097152
+        },
+        "final_output": {
+          "additions": 48234496,
+          "axis_fibers": 14680064,
+          "child_calls": 112,
+          "multiplications": 18874368,
+          "negations": 2093056,
+          "orbit_butterflies": 7340032,
+          "permuted_entries": 4194304
+        },
+        "packed_decoder_inverse": {
+          "additions": 4939776,
+          "axis_fibers": 1703936,
+          "child_calls": 13,
+          "multiplications": 3412992,
+          "orbit_butterflies": 765952,
+          "packed_fibers": 1531904,
+          "packed_gather_scatter_entries": 6127616,
+          "padding_fibers": 172032,
+          "zero_filled_entries": 3407872
+        },
+        "predictor": {
+          "additions": 37748736,
+          "axis_fibers": 8388608,
+          "child_calls": 64,
+          "multiplications": 25165824,
+          "negations": 4194304,
+          "permuted_entries": 8388608,
+          "zero_filled_entries": 8388608
+        },
+        "selected_basis_entry": {
+          "additions": 44040192,
+          "axis_fibers": 14680064,
+          "child_calls": 112,
+          "negations": 2093056,
+          "orbit_butterflies": 7340032
+        },
+        "spectral_decoder": {
+          "additions": 2928640,
+          "multiplications": 2928640,
+          "zero_filled_entries": 4926464
+        }
+      },
+      "strict_saving": false,
+      "support_budget_widths": {
+        "1": [
+          {
+            "active_row_equivalents_numerator": "295680",
+            "axis": 8,
+            "child_calls": 5,
+            "denominator": "65536"
+          },
+          {
+            "active_row_equivalents_numerator": "117568",
+            "axis": 7,
+            "child_calls": 8,
+            "denominator": "16384"
+          }
+        ],
+        "16": [
+          {
+            "active_row_equivalents_numerator": "535538412722587403822246239911696922798514299639624155360478480333142143008768",
+            "axis": 8,
+            "child_calls": 5,
+            "denominator": "115792089237316195423570985008687907853269984665640564039457584007913129639936"
+          },
+          {
+            "active_row_equivalents_numerator": "195459613336842138509143606925321320965214942893673944217806985756672",
+            "axis": 7,
+            "child_calls": 8,
+            "denominator": "26959946667150639794667015087019630673637144422540572481103610249216"
+          }
+        ],
+        "2": [
+          {
+            "active_row_equivalents_numerator": "19833028608",
+            "axis": 8,
+            "child_calls": 5,
+            "denominator": "4294967296"
+          },
+          {
+            "active_row_equivalents_numerator": "1944666112",
+            "axis": 7,
+            "child_calls": 8,
+            "denominator": "268435456"
+          }
+        ],
+        "3": [
+          {
+            "active_row_equivalents_numerator": "1301693186703360",
+            "axis": 8,
+            "child_calls": 5,
+            "denominator": "281474976710656"
+          },
+          {
+            "active_row_equivalents_numerator": "31884247564288",
+            "axis": 7,
+            "child_calls": 8,
+            "denominator": "4398046511104"
+          }
+        ],
+        "8": [
+          {
+            "active_row_equivalents_numerator": "1573805946860787891035316830041326747648",
+            "axis": 8,
+            "child_calls": 5,
+            "denominator": "340282366920938463463374607431768211456"
+          },
+          {
+            "active_row_equivalents_numerator": "37644152222564134635854246761725952",
+            "axis": 7,
+            "child_calls": 8,
+            "denominator": "5192296858534827628530496329220096"
+          }
+        ]
+      },
+      "uniform_support_budget": [
+        {
+          "axis": 8,
+          "ceiling": 5,
+          "lower": "577/128",
+          "power_coefficients": [
+            "37/8",
+            "0",
+            "0",
+            "0",
+            "-15/8",
+            "0",
+            "1/4",
+            "0",
+            "0"
+          ],
+          "upper": "1185/256"
+        },
+        {
+          "axis": 7,
+          "ceiling": 8,
+          "lower": "229/32",
+          "power_coefficients": [
+            "29/4",
+            "0",
+            "0",
+            "0",
+            "-3/2",
+            "0",
+            "5/4",
+            "0"
+          ],
+          "upper": "1861/256"
+        }
+      ],
+      "unresolved_pairs": 2
+    },
+    {
+      "checks": 3,
+      "dense_application_counts": {
+        "additions": 205041664,
+        "axis_fibers": 50593792,
+        "child_calls": 386,
+        "multiplications": 105689088,
+        "negations": 12574720,
+        "orbit_butterflies": 16908288,
+        "packed_fibers": 0,
+        "packed_gather_scatter_entries": 0,
+        "padding_fibers": 0,
+        "permuted_entries": 20971520,
+        "zero_filled_entries": 14887936
+      },
+      "dense_correction_exact": true,
+      "dense_field_ops": 323305472,
+      "direct_child_calls": 288,
+      "direct_field_additions": 75497472,
+      "exact_output_entries": 4194304,
+      "exceptions_histogram": {
+        "1": 32,
+        "3": 480
+      },
+      "m": 9,
+      "output_sha256": "c8d0fff35a1ee1ac07d1d7be0d17cd22371cb31a2820c9519cc1342b4acddc5c",
+      "packed_application_counts": {
+        "additions": 195704832,
+        "axis_fibers": 47579136,
+        "child_calls": 363,
+        "multiplications": 101091328,
+        "negations": 12574720,
+        "orbit_butterflies": 15254528,
+        "packed_fibers": 2983936,
+        "packed_gather_scatter_entries": 11935744,
+        "padding_fibers": 292864,
+        "permuted_entries": 20971520,
+        "zero_filled_entries": 21441536
+      },
+      "packed_field_ops": 309370880,
+      "packed_inverse": [
+        {
+          "active_fibers": 591360,
+          "axis": 8,
+          "capacity": 131072,
+          "child_calls": 5
+        },
+        {
+          "active_fibers": 940544,
+          "axis": 7,
+          "capacity": 131072,
+          "child_calls": 8
+        },
+        {
+          "active_fibers": 1452032,
+          "axis": 6,
+          "capacity": 131072,
+          "child_calls": 12
+        }
+      ],
+      "plan_setup": {
+        "distinct_exception_sets": 256,
+        "independent_basis_checks_excluded": true,
+        "integer_control_tables_excluded": true,
+        "vandermonde_setup": {
+          "additions": 8640,
+          "inversions": 736,
+          "multiplications": 13024
+        }
+      },
+      "row_entries": 262144,
+      "rows": 16,
+      "seed": 20261204,
+      "selected_pairs": 6,
+      "shift_basis": [
+        167,
+        98,
+        202,
+        54
+      ],
+      "stage_counts": {
+        "check_rows": {
+          "additions": 25165824,
+          "multiplications": 25165824,
+          "zero_filled_entries": 1572864
+        },
+        "check_spectral_entry": {
+          "additions": 7077888,
+          "axis_fibers": 2359296,
+          "child_calls": 18,
+          "orbit_butterflies": 1179648
+        },
+        "dense_decoder_inverse_control": {
+          "additions": 18874368,
+          "axis_fibers": 6291456,
+          "child_calls": 48,
+          "multiplications": 10485760,
+          "orbit_butterflies": 3145728
+        },
+        "final_output": {
+          "additions": 41943040,
+          "axis_fibers": 12582912,
+          "child_calls": 96,
+          "multiplications": 16777216,
+          "negations": 2093056,
+          "orbit_butterflies": 6291456,
+          "permuted_entries": 4194304
+        },
+        "packed_decoder_inverse": {
+          "additions": 9537536,
+          "axis_fibers": 3276800,
+          "child_calls": 25,
+          "multiplications": 5888000,
+          "orbit_butterflies": 1491968,
+          "packed_fibers": 2983936,
+          "packed_gather_scatter_entries": 11935744,
+          "padding_fibers": 292864,
+          "zero_filled_entries": 6553600
+        },
+        "predictor": {
+          "additions": 71303168,
+          "axis_fibers": 16777216,
+          "child_calls": 128,
+          "multiplications": 50331648,
+          "negations": 8388608,
+          "permuted_entries": 16777216,
+          "zero_filled_entries": 8388608
+        },
+        "selected_basis_entry": {
+          "additions": 37748736,
+          "axis_fibers": 12582912,
+          "child_calls": 96,
+          "negations": 2093056,
+          "orbit_butterflies": 6291456
+        },
+        "spectral_decoder": {
+          "additions": 2928640,
+          "multiplications": 2928640,
+          "zero_filled_entries": 4926464
+        }
+      },
+      "strict_saving": false,
+      "support_budget_widths": {
+        "1": [
+          {
+            "active_row_equivalents_numerator": "295680",
+            "axis": 8,
+            "child_calls": 5,
+            "denominator": "65536"
+          },
+          {
+            "active_row_equivalents_numerator": "117568",
+            "axis": 7,
+            "child_calls": 8,
+            "denominator": "16384"
+          },
+          {
+            "active_row_equivalents_numerator": "45376",
+            "axis": 6,
+            "child_calls": 12,
+            "denominator": "4096"
+          }
+        ],
+        "16": [
+          {
+            "active_row_equivalents_numerator": "535538412722587403822246239911696922798514299639624155360478480333142143008768",
+            "axis": 8,
+            "child_calls": 5,
+            "denominator": "115792089237316195423570985008687907853269984665640564039457584007913129639936"
+          },
+          {
+            "active_row_equivalents_numerator": "195459613336842138509143606925321320965214942893673944217806985756672",
+            "axis": 7,
+            "child_calls": 8,
+            "denominator": "26959946667150639794667015087019630673637144422540572481103610249216"
+          },
+          {
+            "active_row_equivalents_numerator": "69048119089253488402193683655680471389697231577072099393536",
+            "axis": 6,
+            "child_calls": 12,
+            "denominator": "6277101735386680763835789423207666416102355444464034512896"
+          }
+        ],
+        "2": [
+          {
+            "active_row_equivalents_numerator": "19833028608",
+            "axis": 8,
+            "child_calls": 5,
+            "denominator": "4294967296"
+          },
+          {
+            "active_row_equivalents_numerator": "1944666112",
+            "axis": 7,
+            "child_calls": 8,
+            "denominator": "268435456"
+          },
+          {
+            "active_row_equivalents_numerator": "184569856",
+            "axis": 6,
+            "child_calls": 12,
+            "denominator": "16777216"
+          }
+        ],
+        "3": [
+          {
+            "active_row_equivalents_numerator": "1301693186703360",
+            "axis": 8,
+            "child_calls": 5,
+            "denominator": "281474976710656"
+          },
+          {
+            "active_row_equivalents_numerator": "31884247564288",
+            "axis": 7,
+            "child_calls": 8,
+            "denominator": "4398046511104"
+          },
+          {
+            "active_row_equivalents_numerator": "755915554816",
+            "axis": 6,
+            "child_calls": 12,
+            "denominator": "68719476736"
+          }
+        ],
+        "8": [
+          {
+            "active_row_equivalents_numerator": "1573805946860787891035316830041326747648",
+            "axis": 8,
+            "child_calls": 5,
+            "denominator": "340282366920938463463374607431768211456"
+          },
+          {
+            "active_row_equivalents_numerator": "37644152222564134635854246761725952",
+            "axis": 7,
+            "child_calls": 8,
+            "denominator": "5192296858534827628530496329220096"
+          },
+          {
+            "active_row_equivalents_numerator": "871509787656909120903867006976",
+            "axis": 6,
+            "child_calls": 12,
+            "denominator": "79228162514264337593543950336"
+          }
+        ]
+      },
+      "uniform_support_budget": [
+        {
+          "axis": 8,
+          "ceiling": 5,
+          "lower": "577/128",
+          "power_coefficients": [
+            "37/8",
+            "0",
+            "0",
+            "0",
+            "-15/8",
+            "0",
+            "1/4",
+            "0",
+            "0"
+          ],
+          "upper": "1185/256"
+        },
+        {
+          "axis": 7,
+          "ceiling": 8,
+          "lower": "229/32",
+          "power_coefficients": [
+            "29/4",
+            "0",
+            "0",
+            "0",
+            "-3/2",
+            "0",
+            "5/4",
+            "0"
+          ],
+          "upper": "1861/256"
+        },
+        {
+          "axis": 6,
+          "ceiling": 12,
+          "lower": "11",
+          "power_coefficients": [
+            "11",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "5"
+          ],
+          "upper": "709/64"
+        }
+      ],
+      "unresolved_pairs": 3
+    },
+    {
+      "checks": 3,
+      "dense_application_counts": {
+        "additions": 205041664,
+        "axis_fibers": 50593792,
+        "child_calls": 386,
+        "multiplications": 105689088,
+        "negations": 12574720,
+        "orbit_butterflies": 16908288,
+        "packed_fibers": 0,
+        "packed_gather_scatter_entries": 0,
+        "padding_fibers": 0,
+        "permuted_entries": 20971520,
+        "zero_filled_entries": 14887936
+      },
+      "dense_correction_exact": true,
+      "dense_field_ops": 323305472,
+      "direct_child_calls": 288,
+      "direct_field_additions": 75497472,
+      "exact_output_entries": 4194304,
+      "exceptions_histogram": {
+        "1": 32,
+        "3": 480
+      },
+      "m": 9,
+      "output_sha256": "bfe76e4cca77092b1ecad6e535c9c71900ed786294ca9fdb580a3eb5228ced15",
+      "packed_application_counts": {
+        "additions": 195704832,
+        "axis_fibers": 47579136,
+        "child_calls": 363,
+        "multiplications": 101091328,
+        "negations": 12574720,
+        "orbit_butterflies": 15254528,
+        "packed_fibers": 2983936,
+        "packed_gather_scatter_entries": 11935744,
+        "padding_fibers": 292864,
+        "permuted_entries": 20971520,
+        "zero_filled_entries": 21441536
+      },
+      "packed_field_ops": 309370880,
+      "packed_inverse": [
+        {
+          "active_fibers": 591360,
+          "axis": 8,
+          "capacity": 131072,
+          "child_calls": 5
+        },
+        {
+          "active_fibers": 940544,
+          "axis": 7,
+          "capacity": 131072,
+          "child_calls": 8
+        },
+        {
+          "active_fibers": 1452032,
+          "axis": 6,
+          "capacity": 131072,
+          "child_calls": 12
+        }
+      ],
+      "plan_setup": {
+        "distinct_exception_sets": 256,
+        "independent_basis_checks_excluded": true,
+        "integer_control_tables_excluded": true,
+        "vandermonde_setup": {
+          "additions": 8640,
+          "inversions": 736,
+          "multiplications": 13024
+        }
+      },
+      "row_entries": 262144,
+      "rows": 16,
+      "seed": 20261205,
+      "selected_pairs": 6,
+      "shift_basis": [
+        167,
+        98,
+        202,
+        54
+      ],
+      "stage_counts": {
+        "check_rows": {
+          "additions": 25165824,
+          "multiplications": 25165824,
+          "zero_filled_entries": 1572864
+        },
+        "check_spectral_entry": {
+          "additions": 7077888,
+          "axis_fibers": 2359296,
+          "child_calls": 18,
+          "orbit_butterflies": 1179648
+        },
+        "dense_decoder_inverse_control": {
+          "additions": 18874368,
+          "axis_fibers": 6291456,
+          "child_calls": 48,
+          "multiplications": 10485760,
+          "orbit_butterflies": 3145728
+        },
+        "final_output": {
+          "additions": 41943040,
+          "axis_fibers": 12582912,
+          "child_calls": 96,
+          "multiplications": 16777216,
+          "negations": 2093056,
+          "orbit_butterflies": 6291456,
+          "permuted_entries": 4194304
+        },
+        "packed_decoder_inverse": {
+          "additions": 9537536,
+          "axis_fibers": 3276800,
+          "child_calls": 25,
+          "multiplications": 5888000,
+          "orbit_butterflies": 1491968,
+          "packed_fibers": 2983936,
+          "packed_gather_scatter_entries": 11935744,
+          "padding_fibers": 292864,
+          "zero_filled_entries": 6553600
+        },
+        "predictor": {
+          "additions": 71303168,
+          "axis_fibers": 16777216,
+          "child_calls": 128,
+          "multiplications": 50331648,
+          "negations": 8388608,
+          "permuted_entries": 16777216,
+          "zero_filled_entries": 8388608
+        },
+        "selected_basis_entry": {
+          "additions": 37748736,
+          "axis_fibers": 12582912,
+          "child_calls": 96,
+          "negations": 2093056,
+          "orbit_butterflies": 6291456
+        },
+        "spectral_decoder": {
+          "additions": 2928640,
+          "multiplications": 2928640,
+          "zero_filled_entries": 4926464
+        }
+      },
+      "strict_saving": false,
+      "support_budget_widths": {
+        "1": [
+          {
+            "active_row_equivalents_numerator": "295680",
+            "axis": 8,
+            "child_calls": 5,
+            "denominator": "65536"
+          },
+          {
+            "active_row_equivalents_numerator": "117568",
+            "axis": 7,
+            "child_calls": 8,
+            "denominator": "16384"
+          },
+          {
+            "active_row_equivalents_numerator": "45376",
+            "axis": 6,
+            "child_calls": 12,
+            "denominator": "4096"
+          }
+        ],
+        "16": [
+          {
+            "active_row_equivalents_numerator": "535538412722587403822246239911696922798514299639624155360478480333142143008768",
+            "axis": 8,
+            "child_calls": 5,
+            "denominator": "115792089237316195423570985008687907853269984665640564039457584007913129639936"
+          },
+          {
+            "active_row_equivalents_numerator": "195459613336842138509143606925321320965214942893673944217806985756672",
+            "axis": 7,
+            "child_calls": 8,
+            "denominator": "26959946667150639794667015087019630673637144422540572481103610249216"
+          },
+          {
+            "active_row_equivalents_numerator": "69048119089253488402193683655680471389697231577072099393536",
+            "axis": 6,
+            "child_calls": 12,
+            "denominator": "6277101735386680763835789423207666416102355444464034512896"
+          }
+        ],
+        "2": [
+          {
+            "active_row_equivalents_numerator": "19833028608",
+            "axis": 8,
+            "child_calls": 5,
+            "denominator": "4294967296"
+          },
+          {
+            "active_row_equivalents_numerator": "1944666112",
+            "axis": 7,
+            "child_calls": 8,
+            "denominator": "268435456"
+          },
+          {
+            "active_row_equivalents_numerator": "184569856",
+            "axis": 6,
+            "child_calls": 12,
+            "denominator": "16777216"
+          }
+        ],
+        "3": [
+          {
+            "active_row_equivalents_numerator": "1301693186703360",
+            "axis": 8,
+            "child_calls": 5,
+            "denominator": "281474976710656"
+          },
+          {
+            "active_row_equivalents_numerator": "31884247564288",
+            "axis": 7,
+            "child_calls": 8,
+            "denominator": "4398046511104"
+          },
+          {
+            "active_row_equivalents_numerator": "755915554816",
+            "axis": 6,
+            "child_calls": 12,
+            "denominator": "68719476736"
+          }
+        ],
+        "8": [
+          {
+            "active_row_equivalents_numerator": "1573805946860787891035316830041326747648",
+            "axis": 8,
+            "child_calls": 5,
+            "denominator": "340282366920938463463374607431768211456"
+          },
+          {
+            "active_row_equivalents_numerator": "37644152222564134635854246761725952",
+            "axis": 7,
+            "child_calls": 8,
+            "denominator": "5192296858534827628530496329220096"
+          },
+          {
+            "active_row_equivalents_numerator": "871509787656909120903867006976",
+            "axis": 6,
+            "child_calls": 12,
+            "denominator": "79228162514264337593543950336"
+          }
+        ]
+      },
+      "uniform_support_budget": [
+        {
+          "axis": 8,
+          "ceiling": 5,
+          "lower": "577/128",
+          "power_coefficients": [
+            "37/8",
+            "0",
+            "0",
+            "0",
+            "-15/8",
+            "0",
+            "1/4",
+            "0",
+            "0"
+          ],
+          "upper": "1185/256"
+        },
+        {
+          "axis": 7,
+          "ceiling": 8,
+          "lower": "229/32",
+          "power_coefficients": [
+            "29/4",
+            "0",
+            "0",
+            "0",
+            "-3/2",
+            "0",
+            "5/4",
+            "0"
+          ],
+          "upper": "1861/256"
+        },
+        {
+          "axis": 6,
+          "ceiling": 12,
+          "lower": "11",
+          "power_coefficients": [
+            "11",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "5"
+          ],
+          "upper": "709/64"
+        }
+      ],
+      "unresolved_pairs": 3
+    }
+  ],
+  "schema": "finite-fourier-lab/packed-repair-v1",
+  "scope": "Complete synthetic Walsh arrays at width one; primitive oracles at widths one through three; no timing, recursion, cyclic NTT or prover claim. Vandermonde setup arithmetic is recorded separately; integer planning and independent verification are excluded from application arithmetic. Movement counters are named packing/permutation/zero-fill only, not complete traffic or peak RSS.",
+  "script_sha256": "9cb9544b29b11fa2754876fa3efbb5458f775627baf8e0e033adcd7c096794a9"
+}
