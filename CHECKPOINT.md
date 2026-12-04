@@ -50,6 +50,26 @@ An executable template with a strict saving for every required child width,
 its recursion, and a sufficiently cheap fixed-convolution implementation are
 still needed before a paper-derived complete-proof speedup can be measured.
 
+## Restricted shared-cache rank and cut bound
+
+The [exact 32-label certificate](docs/shared-cache-obstruction.md) gives a
+rank--cut obstruction for one auxiliary bilinear source/destination cache per
+label with monomial middle transfers and reciprocal free-edge support.
+Bipartite off-diagonal support forces charged rank at least 16 of 32;
+under the unchanged ordinary charged-kernel cost model this costs at least
+18 child-axis calls per original input versus 16 direct, even before repair.
+For the explicit rank-seven charged matrix, the 256-edge orthogonality
+graph has an exact maximum cut of 160, leaving at least 96 undirected edges
+outside any symmetric bidirectional one-cache subset.
+
+An [exact directed three-cycle](results/shared-cache-certificate.json) verifies
+that asymmetric routing escapes the bipartite premise but still fails the
+small charged-call budget. The [standard-library checker](scripts/shared_cache_certificate.py)
+is deterministic, with no large Fourier arrays or timing. These are
+restricted-model results and do not establish a saving template, cyclic
+accelerator or proof-time improvement. Joint address routing, asymmetric
+edges, multiple caches and fused charged kernels remain separate work.
+
 ## Latest completed linear-kernel confirmation
 
 The explicit `linear-passes` schedule combines coefficient tiling and shared

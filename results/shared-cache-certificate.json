@@ -1,0 +1,71 @@
+{
+  "directed_three_cycle_counterexample": {
+    "charged_axis_calls_per_input": "12",
+    "charged_rank": 2,
+    "direct_axis_calls_per_input": 10,
+    "directed_edges": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        0
+      ]
+    ],
+    "directions": 3,
+    "labels": 3,
+    "one_cache_equalities_checked": 3,
+    "strict_saving": false
+  },
+  "field_modulus": 2013265921,
+  "pinned_paper_revision": "3344da59991ed94f9ba711217b29c1d760badfa6",
+  "public_base_commit": "06821999714c6d3ea58698b7f2e1de95001b08c1e9068056e0b330666f07c745",
+  "reciprocal_geometry": {
+    "charged_axis_calls_per_input_lower_bound": "18",
+    "charged_rank_of_I_minus_P_plus_A_over_two": 7,
+    "direct_axis_calls_per_input": 16,
+    "directions": 6,
+    "free_edges_undirected": 256,
+    "labels": 32,
+    "maximum_bipartite_subgraph_edges_exact": 160,
+    "maximum_cut_witness_positive_labels": [
+      8,
+      13,
+      16,
+      19,
+      26,
+      28,
+      32,
+      38,
+      41,
+      42,
+      49,
+      52,
+      56,
+      59,
+      61,
+      62
+    ],
+    "minimum_adjacency_eigenvalue": -4,
+    "minimum_edges_outside_one_bipartite_cache": 96,
+    "one_cache_full_support_rank_lower_bound": 16,
+    "quadratic_cut_witness": "x0+x1+x2+x0x1+x0x2+x0x3+x0x4+x1x3+x2x4 mod 2",
+    "query_count": 3
+  },
+  "schema": "paper-shared-cache-certificate/v1",
+  "scope": [
+    "The bipartite necessity requires reciprocal supported edges.",
+    "The rank-half bound assumes all supported off-diagonal transfers satisfy the one-cache monomial model.",
+    "The maxcut bound applies to symmetric both-direction cheap-edge subsets of the explicit rank-seven geometry.",
+    "Different directed routing, multiple caches, fused intermediates, and nonmonomial middle circuits are not excluded.",
+    "Edge counts are not field-operation or timing lower bounds for arbitrary joint computations.",
+    "No saving recursion, fast convolution, prover execution or proof-time improvement is claimed."
+  ],
+  "script_sha256": "793e601f6501646fc27c9daa74e0e828a45cf1a7a96ec25e4398261bc84caca7",
+  "status": "restricted_no_go_not_a_saving_template"
+}
