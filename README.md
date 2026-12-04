@@ -20,7 +20,9 @@ schedule uses conventional coefficient tiling and FRI power reuse; Native
 remains the default. The dataset is newly generated after exact core-source
 recovery, with all raw samples and current provenance retained.
 
-**Latest paper-derived construction:** [conditional eigenspaces and packed multi-check repair](experiments/packed-repair/README.md) reduce the seven-query candidate to 116 child calls (direct 112), and execute a compact nine-query three-check batch at 299 calls (direct 288). Exact output and sparse inverse checks pass; uniform positive-width budgets and an odd cubic predictor rank bound are proved. No strict saving or proof-time improvement follows.
+**Latest paper-derived construction:** [syndrome predictors and joint rank budget](experiments/syndrome-predictor/README.md) give a seven-term constant-defect cubic and a separately conditioned packed schedule with 112 child calls, equal to direct. Exact array reproduction and a restricted-model rank-conservation proof explain why the common-eigenbasis prediction/repair approach cannot save calls. No strict saving or proof-time improvement follows.
+
+**Earlier packed-repair construction:** [conditional eigenspaces and packed multi-check repair](experiments/packed-repair/README.md) reduce the seven-query candidate to 116 child calls (direct 112), and execute a compact nine-query three-check batch at 299 calls (direct 288). Exact output and sparse inverse checks pass; uniform positive-width budgets and an odd cubic predictor rank bound are proved. No strict saving or proof-time improvement follows.
 
 **Earlier shift-frequency construction:** the [shift-frequency rank-one inverse](experiments/balanced-multicache/shift-frequency-fusion.md) executes the complete routed program with 3,704 child calls versus the previous 4,912 and direct 2,048. Two full synthetic batches and independent cross-term oracles match exactly. A matching bound rejects the declared three-query separate-endpoint schedule; the seven-query inverse has a spectral certificate only. No strict saving or proving-time improvement follows.
 

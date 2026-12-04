@@ -1,0 +1,548 @@
+{
+  "base": "e7ed3e0fe8d47df2cb0a26a364ed5b0c619eee8d604b8a6ffcb958fc373547c0",
+  "companion_sha256": "9cb9544b29b11fa2754876fa3efbb5458f775627baf8e0e033adcd7c096794a9",
+  "conditional_rank_certificate": {
+    "forward_check_rank": 2,
+    "full_transfer_matrices": 128,
+    "inverse_check_rank": 2,
+    "rank_tuple_histogram": {
+      "6,1,1,2": 64
+    },
+    "rank_tuple_order": [
+      "predictor_K_coefficient",
+      "error_plus",
+      "error_minus",
+      "error_difference"
+    ],
+    "scope": "exact saturation for this one-unresolved-pair conditional predictor; general closed-visit bound is the rank telescoping proof in README",
+    "spectator_patterns": 64,
+    "unresolved_child_calls": 16
+  },
+  "modulus": 2013265921,
+  "numpy": "2.3.5",
+  "paper": "3344da59991ed94f9ba711217b29c1d760badfa6",
+  "runs": [
+    {
+      "application_counts": {
+        "additions": 3686400,
+        "axis_fibers": 1261568,
+        "child_calls": 154,
+        "multiplications": 1523712,
+        "negations": 130048,
+        "permuted_entries": 1392640
+      },
+      "child_calls": 154,
+      "direct_child_calls": 112,
+      "direct_field_additions": 1835008,
+      "exact_output_entries": 131072,
+      "field_operations": 5340160,
+      "named_field_payload_upper_bound_entries": 1146880,
+      "output_sha256": "aae5b517fc50a9650be31570bff0e7009705eaf53246f85dea30207b48c72123",
+      "predictor_oracle_entries": 131072,
+      "predictor_pair_calls": 56,
+      "repair_is_not_independent_original_transform": true,
+      "repair_tree_edges": [
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          0,
+          3,
+          8
+        ],
+        [
+          0,
+          5,
+          32
+        ],
+        [
+          2,
+          3,
+          10
+        ],
+        [
+          10,
+          5,
+          42
+        ],
+        [
+          8,
+          0,
+          9
+        ],
+        [
+          9,
+          4,
+          25
+        ],
+        [
+          8,
+          2,
+          12
+        ],
+        [
+          12,
+          6,
+          76
+        ],
+        [
+          2,
+          0,
+          3
+        ],
+        [
+          3,
+          2,
+          7
+        ],
+        [
+          2,
+          4,
+          18
+        ],
+        [
+          18,
+          6,
+          82
+        ],
+        [
+          32,
+          0,
+          33
+        ],
+        [
+          33,
+          6,
+          97
+        ],
+        [
+          32,
+          2,
+          36
+        ],
+        [
+          36,
+          4,
+          52
+        ],
+        [
+          42,
+          0,
+          43
+        ],
+        [
+          43,
+          2,
+          47
+        ],
+        [
+          47,
+          4,
+          63
+        ],
+        [
+          63,
+          6,
+          127
+        ]
+      ],
+      "repair_tree_pair_calls": 21,
+      "row_entries": 16384,
+      "rows": 8,
+      "seed": 20261204,
+      "setup_field_inversions": 3,
+      "setup_normalization_power_multiplications": 4,
+      "stage_counts": {
+        "factorized_predictor": {
+          "additions": 2080768,
+          "axis_fibers": 917504,
+          "child_calls": 112,
+          "multiplications": 917504,
+          "permuted_entries": 917504
+        },
+        "row_frequency_entry": {
+          "additions": 393216
+        },
+        "row_frequency_exit": {
+          "additions": 393216,
+          "multiplications": 131072
+        },
+        "shared_repair_tree": {
+          "additions": 819200,
+          "axis_fibers": 344064,
+          "child_calls": 42,
+          "multiplications": 344064,
+          "permuted_entries": 344064
+        },
+        "wrapper": {
+          "multiplications": 131072,
+          "negations": 130048,
+          "permuted_entries": 131072
+        }
+      },
+      "strategy": "Fano_cubic_factorized",
+      "strict_saving": false
+    },
+    {
+      "application_counts": {
+        "additions": 3686400,
+        "axis_fibers": 1261568,
+        "child_calls": 154,
+        "multiplications": 1523712,
+        "negations": 130048,
+        "permuted_entries": 1392640
+      },
+      "child_calls": 154,
+      "direct_child_calls": 112,
+      "direct_field_additions": 1835008,
+      "exact_output_entries": 131072,
+      "field_operations": 5340160,
+      "named_field_payload_upper_bound_entries": 1146880,
+      "output_sha256": "95d6e6109d8efa265c6ab5f5aa17d9c5a54b65738573b17b5ac4cdf3d9b4cf3c",
+      "predictor_oracle_entries": 131072,
+      "predictor_pair_calls": 56,
+      "repair_is_not_independent_original_transform": true,
+      "repair_tree_edges": [
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          0,
+          3,
+          8
+        ],
+        [
+          0,
+          5,
+          32
+        ],
+        [
+          2,
+          3,
+          10
+        ],
+        [
+          10,
+          5,
+          42
+        ],
+        [
+          8,
+          0,
+          9
+        ],
+        [
+          9,
+          4,
+          25
+        ],
+        [
+          8,
+          2,
+          12
+        ],
+        [
+          12,
+          6,
+          76
+        ],
+        [
+          2,
+          0,
+          3
+        ],
+        [
+          3,
+          2,
+          7
+        ],
+        [
+          2,
+          4,
+          18
+        ],
+        [
+          18,
+          6,
+          82
+        ],
+        [
+          32,
+          0,
+          33
+        ],
+        [
+          33,
+          6,
+          97
+        ],
+        [
+          32,
+          2,
+          36
+        ],
+        [
+          36,
+          4,
+          52
+        ],
+        [
+          42,
+          0,
+          43
+        ],
+        [
+          43,
+          2,
+          47
+        ],
+        [
+          47,
+          4,
+          63
+        ],
+        [
+          63,
+          6,
+          127
+        ]
+      ],
+      "repair_tree_pair_calls": 21,
+      "row_entries": 16384,
+      "rows": 8,
+      "seed": 20261205,
+      "setup_field_inversions": 3,
+      "setup_normalization_power_multiplications": 4,
+      "stage_counts": {
+        "factorized_predictor": {
+          "additions": 2080768,
+          "axis_fibers": 917504,
+          "child_calls": 112,
+          "multiplications": 917504,
+          "permuted_entries": 917504
+        },
+        "row_frequency_entry": {
+          "additions": 393216
+        },
+        "row_frequency_exit": {
+          "additions": 393216,
+          "multiplications": 131072
+        },
+        "shared_repair_tree": {
+          "additions": 819200,
+          "axis_fibers": 344064,
+          "child_calls": 42,
+          "multiplications": 344064,
+          "permuted_entries": 344064
+        },
+        "wrapper": {
+          "multiplications": 131072,
+          "negations": 130048,
+          "permuted_entries": 131072
+        }
+      },
+      "strategy": "Fano_cubic_factorized",
+      "strict_saving": false
+    },
+    {
+      "application_counts": {
+        "additions": 2752512,
+        "axis_fibers": 917504,
+        "child_calls": 112,
+        "multiplications": 688128,
+        "negations": 210944,
+        "orbit_butterflies": 393216,
+        "packed_gather_scatter_entries": 196608,
+        "permuted_entries": 262144
+      },
+      "check_and_repair_child_calls": 4,
+      "child_calls": 112,
+      "conditional_oracle_entries": 131072,
+      "direct_child_calls": 112,
+      "direct_field_additions": 1835008,
+      "exact_output_entries": 131072,
+      "field_operations": 3651584,
+      "no_padding": true,
+      "output_sha256": "aae5b517fc50a9650be31570bff0e7009705eaf53246f85dea30207b48c72123",
+      "packed_check_input_entries": 32768,
+      "packed_predictor_input_entries": 98304,
+      "possible_exception_rows_per_spectator": 2,
+      "predictor_child_calls": 12,
+      "predictor_note": "Conditional defect -2, not the global cubic coefficient -8; requires selected spectator eigenbasis.",
+      "row_entries": 16384,
+      "rows": 8,
+      "seed": 20261204,
+      "setup_field_inversions": 2,
+      "setup_normalization_power_multiplications": 0,
+      "stage_counts": {
+        "joint_check_repair": {
+          "additions": 196608,
+          "axis_fibers": 32768,
+          "child_calls": 4,
+          "multiplications": 65536,
+          "negations": 16128,
+          "permuted_entries": 32768
+        },
+        "packed_predictor": {
+          "additions": 196608,
+          "axis_fibers": 98304,
+          "child_calls": 12,
+          "multiplications": 98304,
+          "negations": 64768,
+          "packed_gather_scatter_entries": 196608,
+          "permuted_entries": 98304
+        },
+        "selected_basis_entry": {
+          "additions": 1179648,
+          "axis_fibers": 393216,
+          "child_calls": 48,
+          "negations": 65024,
+          "orbit_butterflies": 196608
+        },
+        "selected_basis_exit": {
+          "additions": 1179648,
+          "axis_fibers": 393216,
+          "child_calls": 48,
+          "multiplications": 524288,
+          "negations": 65024,
+          "orbit_butterflies": 196608,
+          "permuted_entries": 131072
+        }
+      },
+      "strategy": "conditional_rank_deficit_fused_check",
+      "strict_saving": false
+    },
+    {
+      "application_counts": {
+        "additions": 2752512,
+        "axis_fibers": 917504,
+        "child_calls": 112,
+        "multiplications": 688128,
+        "negations": 210944,
+        "orbit_butterflies": 393216,
+        "packed_gather_scatter_entries": 196608,
+        "permuted_entries": 262144
+      },
+      "check_and_repair_child_calls": 4,
+      "child_calls": 112,
+      "conditional_oracle_entries": 131072,
+      "direct_child_calls": 112,
+      "direct_field_additions": 1835008,
+      "exact_output_entries": 131072,
+      "field_operations": 3651584,
+      "no_padding": true,
+      "output_sha256": "95d6e6109d8efa265c6ab5f5aa17d9c5a54b65738573b17b5ac4cdf3d9b4cf3c",
+      "packed_check_input_entries": 32768,
+      "packed_predictor_input_entries": 98304,
+      "possible_exception_rows_per_spectator": 2,
+      "predictor_child_calls": 12,
+      "predictor_note": "Conditional defect -2, not the global cubic coefficient -8; requires selected spectator eigenbasis.",
+      "row_entries": 16384,
+      "rows": 8,
+      "seed": 20261205,
+      "setup_field_inversions": 2,
+      "setup_normalization_power_multiplications": 0,
+      "stage_counts": {
+        "joint_check_repair": {
+          "additions": 196608,
+          "axis_fibers": 32768,
+          "child_calls": 4,
+          "multiplications": 65536,
+          "negations": 16128,
+          "permuted_entries": 32768
+        },
+        "packed_predictor": {
+          "additions": 196608,
+          "axis_fibers": 98304,
+          "child_calls": 12,
+          "multiplications": 98304,
+          "negations": 64768,
+          "packed_gather_scatter_entries": 196608,
+          "permuted_entries": 98304
+        },
+        "selected_basis_entry": {
+          "additions": 1179648,
+          "axis_fibers": 393216,
+          "child_calls": 48,
+          "negations": 65024,
+          "orbit_butterflies": 196608
+        },
+        "selected_basis_exit": {
+          "additions": 1179648,
+          "axis_fibers": 393216,
+          "child_calls": 48,
+          "multiplications": 524288,
+          "negations": 65024,
+          "orbit_butterflies": 196608,
+          "permuted_entries": 131072
+        }
+      },
+      "strategy": "conditional_rank_deficit_fused_check",
+      "strict_saving": false
+    }
+  ],
+  "schema": "finite-fourier-lab/syndrome-predictor-v1",
+  "scope": "Full independent Walsh arrays at width one; small packed core widths 1..4; exact logical application operations and named movements; no timing, RSS, cyclic NTT, saving recursion or prover qualification.",
+  "script_sha256": "de207cb09c5c622d1f4549b11b926c9ad09e0f4a5e8db0ae53e299b567227d7c",
+  "spectral_certificates": {
+    "Fano_line_masks": [
+      42,
+      25,
+      76,
+      7,
+      82,
+      97,
+      52
+    ],
+    "character_code_degree_lower_bound": 3,
+    "degree_bound_scope": "distinct binary character masks, constant diagonal-one rank-one error; choose(R,2)*(m-d) <= m*floor(R^2/4)",
+    "exception_ratio_histogram": {
+      "-7": 128,
+      "1": 896
+    },
+    "pairwise_distance_sum": 112,
+    "pattern_row_basis_checks": 1024,
+    "predictor_monomials": 7,
+    "previous_symmetric_cubic_monomials": 42,
+    "simplex_masks": [
+      0,
+      85,
+      102,
+      51,
+      120,
+      45,
+      30,
+      75
+    ]
+  },
+  "width_checks": {
+    "1": {
+      "check_repair_child_calls": 4,
+      "packed_core_exact_entries": 128,
+      "pair_basis_vectors": 4,
+      "predictor_child_calls": 12
+    },
+    "2": {
+      "check_repair_child_calls": 4,
+      "packed_core_exact_entries": 2048,
+      "pair_basis_vectors": 16,
+      "predictor_child_calls": 12
+    },
+    "3": {
+      "check_repair_child_calls": 4,
+      "packed_core_exact_entries": 32768,
+      "pair_basis_vectors": 64,
+      "predictor_child_calls": 12
+    },
+    "4": {
+      "check_repair_child_calls": 4,
+      "packed_core_exact_entries": 524288,
+      "pair_basis_vectors": 0,
+      "predictor_child_calls": 12
+    }
+  }
+}
