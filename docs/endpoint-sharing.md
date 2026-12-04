@@ -18,6 +18,14 @@ changes that check budget; the stated `12+r` bound must not be carried over
 unchanged. The rank certificate and auxiliary-preprocessing obstruction do
 not depend on how many checks are retained.
 
+The [new one-check certificate](paper-one-check-geometry.md) now completes
+that fresh comparison. It gives an explicit rank-seven charged matrix and
+shows that every endpoint is active if a fitting rank-five matrix exists.
+With the declared separate endpoints, one ordinary check and five-pair
+correction, the rank-five floor is 129/8 calls per input, above the direct 16.
+The older two-check calculation below remains historical; rank-five and
+rank-six matrix feasibility itself is still unresolved.
+
 ## A charged rank must pay for its active endpoints
 
 Let N labels have nonzero norm-one directions d_v in F2^D. A charged matrix B

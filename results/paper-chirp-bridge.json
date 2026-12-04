@@ -1,0 +1,373 @@
+{
+  "status": "exact_single_fixed_product_reduction_no_speed_claim",
+  "provenance": {
+    "script_sha256": "9f4da8e127b5b5cef257b22ac66c0ab286b7d8df5b8c3d6e3396f9b0892b7622",
+    "repository_revision_at_run": "678ba0e4ae94bf04e09585bb331f9c718fb45833bd899e896df487dc53dffa3d",
+    "paper_revision": "3344da59991ed94f9ba711217b29c1d760badfa6",
+    "paper_primitive_source": "https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/preprints/The-logarithmic-exponent-of-finite-Fourier-transforms-November-24-2026/build/packing.tex#L400-L412",
+    "field_modulus": 2013265921
+  },
+  "method_origin": "classical chirp identity, independently derived",
+  "fast_paper_fixed_convolution_implemented": false,
+  "arithmetic_comparator": {
+    "name": "repository cached NativeNtt forward application",
+    "source": "src/radix4.rs, NativeNtt::forward_dit",
+    "precomputed_twiddle_table": true,
+    "unit_twiddle_multiplications_skipped": true,
+    "unmodified_CpuHal_operation_schedule": false,
+    "scope": "Application field operations only; table setup and upstream cur updates are not counted"
+  },
+  "native_root_chain": {
+    "source": "risc0-core 3.0.2, RootsOfUnity::ROU_FWD",
+    "entries_checked": 28,
+    "top_root": 137,
+    "maximum_log_n": 27,
+    "forward_roots": [
+      1,
+      2013265920,
+      284861408,
+      1801542727,
+      567209306,
+      740045640,
+      918899846,
+      1881002012,
+      1453957774,
+      65325759,
+      1538055801,
+      515192888,
+      483885487,
+      157393079,
+      1695124103,
+      2005211659,
+      1540072241,
+      88064245,
+      1542985445,
+      1269900459,
+      1461624142,
+      825701067,
+      682402162,
+      1311873874,
+      1164520853,
+      352275361,
+      18769,
+      137
+    ]
+  },
+  "native_full_transform_oracles": [
+    {
+      "bits": 0,
+      "basis_vectors": 1,
+      "additional_synthetic_vectors": 3,
+      "native_forward_and_normalized_inverse": "exact"
+    },
+    {
+      "bits": 1,
+      "basis_vectors": 2,
+      "additional_synthetic_vectors": 3,
+      "native_forward_and_normalized_inverse": "exact"
+    },
+    {
+      "bits": 2,
+      "basis_vectors": 4,
+      "additional_synthetic_vectors": 3,
+      "native_forward_and_normalized_inverse": "exact"
+    },
+    {
+      "bits": 3,
+      "basis_vectors": 8,
+      "additional_synthetic_vectors": 3,
+      "native_forward_and_normalized_inverse": "exact"
+    },
+    {
+      "bits": 4,
+      "basis_vectors": 16,
+      "additional_synthetic_vectors": 3,
+      "native_forward_and_normalized_inverse": "exact"
+    },
+    {
+      "bits": 5,
+      "basis_vectors": 32,
+      "additional_synthetic_vectors": 3,
+      "native_forward_and_normalized_inverse": "exact"
+    },
+    {
+      "bits": 6,
+      "basis_vectors": 64,
+      "additional_synthetic_vectors": 3,
+      "native_forward_and_normalized_inverse": "exact"
+    }
+  ],
+  "native_expansion_oracles": [
+    {
+      "input_bits": 0,
+      "expand_bits": 1,
+      "basis_vectors": 1,
+      "exact": true
+    },
+    {
+      "input_bits": 0,
+      "expand_bits": 2,
+      "basis_vectors": 1,
+      "exact": true
+    },
+    {
+      "input_bits": 1,
+      "expand_bits": 1,
+      "basis_vectors": 2,
+      "exact": true
+    },
+    {
+      "input_bits": 1,
+      "expand_bits": 2,
+      "basis_vectors": 2,
+      "exact": true
+    },
+    {
+      "input_bits": 2,
+      "expand_bits": 1,
+      "basis_vectors": 4,
+      "exact": true
+    },
+    {
+      "input_bits": 2,
+      "expand_bits": 2,
+      "basis_vectors": 4,
+      "exact": true
+    },
+    {
+      "input_bits": 3,
+      "expand_bits": 1,
+      "basis_vectors": 8,
+      "exact": true
+    },
+    {
+      "input_bits": 3,
+      "expand_bits": 2,
+      "basis_vectors": 8,
+      "exact": true
+    },
+    {
+      "input_bits": 4,
+      "expand_bits": 1,
+      "basis_vectors": 16,
+      "exact": true
+    },
+    {
+      "input_bits": 4,
+      "expand_bits": 2,
+      "basis_vectors": 16,
+      "exact": true
+    },
+    {
+      "input_bits": 5,
+      "expand_bits": 1,
+      "basis_vectors": 32,
+      "exact": true
+    },
+    {
+      "input_bits": 5,
+      "expand_bits": 2,
+      "basis_vectors": 32,
+      "exact": true
+    }
+  ],
+  "signed_exponent_identity_pairs": 1089,
+  "negative_periodicity_checks": 135,
+  "edge_forward_ledgers": [
+    {
+      "scope": "forward_application_only",
+      "input_length": 1,
+      "output_length": 1,
+      "native_additions": 0,
+      "native_multiplications": 0,
+      "identity_without_product": true,
+      "fixed_product_calls": 0,
+      "fixed_ordinary_product_operand_lengths": [],
+      "ordinary_product_output_length": 0,
+      "input_diagonal_multiplications": 0,
+      "output_diagonal_multiplications": 0,
+      "fold_subtractions": 0,
+      "extra_application_operations": 0,
+      "strict_upper_bound_for_product_operations": 0,
+      "additional_twice_output_length_root_required": false,
+      "setup_copies_indexing_memory_traffic_included": false
+    },
+    {
+      "scope": "forward_application_only",
+      "input_length": 1,
+      "output_length": 2,
+      "native_additions": 0,
+      "native_multiplications": 0,
+      "identity_without_product": false,
+      "fixed_product_calls": 1,
+      "fixed_ordinary_product_operand_lengths": [
+        1,
+        2
+      ],
+      "ordinary_product_output_length": 2,
+      "input_diagonal_multiplications": 0,
+      "output_diagonal_multiplications": 0,
+      "fold_subtractions": 0,
+      "extra_application_operations": 0,
+      "strict_upper_bound_for_product_operations": 0,
+      "additional_twice_output_length_root_required": false,
+      "setup_copies_indexing_memory_traffic_included": false
+    },
+    {
+      "scope": "forward_application_only",
+      "input_length": 1,
+      "output_length": 4,
+      "native_additions": 0,
+      "native_multiplications": 0,
+      "identity_without_product": false,
+      "fixed_product_calls": 1,
+      "fixed_ordinary_product_operand_lengths": [
+        1,
+        4
+      ],
+      "ordinary_product_output_length": 4,
+      "input_diagonal_multiplications": 0,
+      "output_diagonal_multiplications": 2,
+      "fold_subtractions": 0,
+      "extra_application_operations": 2,
+      "strict_upper_bound_for_product_operations": -2,
+      "additional_twice_output_length_root_required": false,
+      "setup_copies_indexing_memory_traffic_included": false
+    }
+  ],
+  "forward_ledgers": [
+    {
+      "scope": "forward_application_only",
+      "input_length": 8192,
+      "output_length": 8192,
+      "native_additions": 106496,
+      "native_multiplications": 45057,
+      "identity_without_product": false,
+      "fixed_product_calls": 1,
+      "fixed_ordinary_product_operand_lengths": [
+        8192,
+        8192
+      ],
+      "ordinary_product_output_length": 16383,
+      "input_diagonal_multiplications": 8191,
+      "output_diagonal_multiplications": 8190,
+      "fold_subtractions": 8191,
+      "extra_application_operations": 24572,
+      "strict_upper_bound_for_product_operations": 126981,
+      "additional_twice_output_length_root_required": false,
+      "setup_copies_indexing_memory_traffic_included": false
+    },
+    {
+      "scope": "forward_application_only",
+      "input_length": 8192,
+      "output_length": 32768,
+      "native_additions": 425984,
+      "native_multiplications": 204801,
+      "identity_without_product": false,
+      "fixed_product_calls": 1,
+      "fixed_ordinary_product_operand_lengths": [
+        8192,
+        32768
+      ],
+      "ordinary_product_output_length": 40959,
+      "input_diagonal_multiplications": 8191,
+      "output_diagonal_multiplications": 32766,
+      "fold_subtractions": 8191,
+      "extra_application_operations": 49148,
+      "strict_upper_bound_for_product_operations": 581637,
+      "additional_twice_output_length_root_required": false,
+      "setup_copies_indexing_memory_traffic_included": false
+    },
+    {
+      "scope": "forward_application_only",
+      "input_length": 65536,
+      "output_length": 65536,
+      "native_additions": 1048576,
+      "native_multiplications": 458753,
+      "identity_without_product": false,
+      "fixed_product_calls": 1,
+      "fixed_ordinary_product_operand_lengths": [
+        65536,
+        65536
+      ],
+      "ordinary_product_output_length": 131071,
+      "input_diagonal_multiplications": 65535,
+      "output_diagonal_multiplications": 65534,
+      "fold_subtractions": 65535,
+      "extra_application_operations": 196604,
+      "strict_upper_bound_for_product_operations": 1310725,
+      "additional_twice_output_length_root_required": false,
+      "setup_copies_indexing_memory_traffic_included": false
+    },
+    {
+      "scope": "forward_application_only",
+      "input_length": 65536,
+      "output_length": 262144,
+      "native_additions": 4194304,
+      "native_multiplications": 2031617,
+      "identity_without_product": false,
+      "fixed_product_calls": 1,
+      "fixed_ordinary_product_operand_lengths": [
+        65536,
+        262144
+      ],
+      "ordinary_product_output_length": 327679,
+      "input_diagonal_multiplications": 65535,
+      "output_diagonal_multiplications": 262142,
+      "fold_subtractions": 65535,
+      "extra_application_operations": 393212,
+      "strict_upper_bound_for_product_operations": 5832709,
+      "additional_twice_output_length_root_required": false,
+      "setup_copies_indexing_memory_traffic_included": false
+    },
+    {
+      "scope": "forward_application_only",
+      "input_length": 262144,
+      "output_length": 262144,
+      "native_additions": 4718592,
+      "native_multiplications": 2097153,
+      "identity_without_product": false,
+      "fixed_product_calls": 1,
+      "fixed_ordinary_product_operand_lengths": [
+        262144,
+        262144
+      ],
+      "ordinary_product_output_length": 524287,
+      "input_diagonal_multiplications": 262143,
+      "output_diagonal_multiplications": 262142,
+      "fold_subtractions": 262143,
+      "extra_application_operations": 786428,
+      "strict_upper_bound_for_product_operations": 6029317,
+      "additional_twice_output_length_root_required": false,
+      "setup_copies_indexing_memory_traffic_included": false
+    },
+    {
+      "scope": "forward_application_only",
+      "input_length": 262144,
+      "output_length": 1048576,
+      "native_additions": 18874368,
+      "native_multiplications": 9175041,
+      "identity_without_product": false,
+      "fixed_product_calls": 1,
+      "fixed_ordinary_product_operand_lengths": [
+        262144,
+        1048576
+      ],
+      "ordinary_product_output_length": 1310719,
+      "input_diagonal_multiplications": 262143,
+      "output_diagonal_multiplications": 1048574,
+      "fold_subtractions": 262143,
+      "extra_application_operations": 1572860,
+      "strict_upper_bound_for_product_operations": 26476549,
+      "additional_twice_output_length_root_required": false,
+      "setup_copies_indexing_memory_traffic_included": false
+    }
+  ],
+  "limitations": [
+    "Quadratic ordinary-product oracle, not the paper saving recursion",
+    "Forward ledger excludes inverse normalization; inverse correctness is checked separately",
+    "No timing, complete-proof acceleration or proof-size claim",
+    "Ledger excludes setup, copies, indexing and memory traffic",
+    "Fixed convolution is not supplied by a fast Walsh transform alone"
+  ]
+}

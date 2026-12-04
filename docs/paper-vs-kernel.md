@@ -1,9 +1,13 @@
 # The paper's saving and the measured NTT control
 
 The later [routed five-query experiment](routed-template.md) now executes
-prediction, full Hermite repair and shared endpoints in one complete template.
+prediction, one-check repair and shared endpoints in one complete template.
 It is correct but fails the finite saving inequality. The full saving recursion
-and cyclic convolution bridge described below remain unimplemented.
+and fast convolution primitive described below remain unimplemented. A newer
+[single-fixed-product bridge](paper-chirp-bridge.md) now gives an exact native
+cyclic/expanded-evaluation interface for a future fast primitive, and a
+[Hamming-compressed repair](paper-hamming-repair.md) reduces one finite batch's
+row requirement. Neither supplies a strict saving or proof-time result.
 
 The initial Newton–Toeplitz experiment measures one classical realization of a
 factorization used in the paper. It does not implement the construction that

@@ -20,7 +20,19 @@ schedule uses conventional coefficient tiling and FRI power reuse; Native
 remains the default. The dataset is newly generated after exact core-source
 recovery, with all raw samples and current provenance retained.
 
-**Current finite-template result:** three [exact five-query implementations](docs/routed-template.md)
+**Latest finite-construction work:** the [seven-query Hamming repair](docs/paper-hamming-repair.md)
+reduces the independent input batch from 64 rows to eight at the same row
+shape. Two complete programs exactly recover all 131,072 Walsh outputs; the
+partial-basis program still needs 122 child-axis calls against 112 direct.
+A [single-fixed-product bridge](docs/paper-chirp-bridge.md) also reduces native
+cyclic evaluation to one ordinary fixed convolution, with explicit native
+ordering and finite cost thresholds. The paper's fast convolution primitive
+is still missing. A [new one-check geometry certificate](docs/paper-one-check-geometry.md)
+closes a previously unresolved cost comparison for the declared 32-label
+schedule. These are exact constructions and scoped costs, with no new runtime
+or complete-proof speedup claim.
+
+**Executed five-query controls:** three [exact implementations](docs/routed-template.md)
 use one-check first-order repair and fused whole correction. The default
 common-partial-basis control needs **808 shorter-axis calls and 9,046,016 field operations**, including
 both basis boundaries. The ordinary symmetric comparator needs 1,488 calls and
@@ -82,6 +94,8 @@ for the missing steps and a reproducible, bounded parameter screen.
   exact arithmetic/storage accounting, and a separate strict recursion-budget checker.
 - Exact cyclic-bridge, odd-prime and binary-carry certificates with explicitly
   scoped cost models and reproducible JSON reports.
+- A complete Hamming-compressed seven-query repair experiment, a one-product
+  native cyclic bridge certificate, and a one-check geometry cost certificate.
 - Dense-DFT, basis-vector, larger differential, convolution, and input-validation tests.
 - A serial-batch benchmark with raw samples, setup cost, warm/cold application
   timings, logical buffer sizes, and a radix-2 operation-count model.

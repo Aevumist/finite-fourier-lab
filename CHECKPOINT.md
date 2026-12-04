@@ -1,4 +1,42 @@
-# Experiment status: linear kernels measured; paper saving gate not met
+# Experiment status: compressed repair executed; paper saving gate not met
+
+## Latest finite-construction work
+
+The [seven-query Hamming specialization](docs/paper-hamming-repair.md) uses
+eight independent shift rows instead of the full complementary batch of 64.
+Its exceptional sets partition all 128 query-sign patterns, and an exact
+one-check repair handles both exceptional predictor values. This reduces the
+required independent input batch eightfold at the same row shape; it is not
+an eightfold runtime or peak-memory result.
+
+Both complete ordinary-coordinate programs match all 131,072 output entries
+of eight independent 16,384-point Walsh transforms. The partial-basis program
+executes **122 child-axis calls**: 80 basis boundaries, 32 predictor calls,
+four check calls and six selector calls. Direct transforms use **112**.
+The ordinary comparator uses 330. These differ in batch and arity from the
+older 808-versus-768 five-query control and must not be compared as absolute
+costs for the same job. No new strict-saving template is admitted.
+
+Two additional results make the remaining task more precise:
+
+- A [single-fixed-product chirp bridge](docs/paper-chirp-bridge.md) expresses
+  native cyclic evaluation, including fourfold expansion, with one fixed
+  ordinary product, a negative fold and diagonals. It preserves the locked
+  root and ordering without requiring a doubled-order root. This classical
+  reduction supplies a single-product consumer interface for a future paper-derived
+  fixed-convolution circuit; the certificate uses a quadratic product oracle.
+- The [32-label one-check comparison](docs/paper-one-check-geometry.md)
+  constructs a rank-seven charged matrix and closes the remaining rank-five
+  cost allowance for the declared separate-endpoint schedule: its optimistic
+  floor is 2,064 calls against 2,048 direct calls. Joint address mixing and
+  fusion remain outside that rejection.
+
+The executable scripts and raw certificates accompany each note. They report
+exact finite arithmetic, not elapsed-time samples. No prover runtime, proof
+format, dependency, existing timing dataset or performance claim changed.
+An executable template with a strict saving for every required child width,
+its recursion, and a sufficiently cheap fixed-convolution implementation are
+still needed before a paper-derived complete-proof speedup can be measured.
 
 ## Latest completed linear-kernel confirmation
 

@@ -1,0 +1,264 @@
+{
+  "arity_A": 14,
+  "child_width_f": 1,
+  "field_modulus": 2013265921,
+  "independent_input_field_entries": 131072,
+  "independent_input_rows": 8,
+  "paper_repair_source": "https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/preprints/The-logarithmic-exponent-of-finite-Fourier-transforms-November-24-2026/build/repair.tex",
+  "paper_revision": "3344da59991ed94f9ba711217b29c1d760badfa6",
+  "primitive_checks": {
+    "basis_vector_cases": 20,
+    "child_widths": [
+      1,
+      2
+    ],
+    "pair_and_conjugation_checks_passed": true
+  },
+  "provenance_note": "HEAD records generation context; the script hash identifies the executed bytes, including before their commit.",
+  "queries_m": 7,
+  "repository_head_at_generation": "678ba0e4ae94bf04e09585bb331f9c718fb45833bd899e896df487dc53dffa3d",
+  "results": [
+    {
+      "application_and_setup_field_operations": 7097859,
+      "direct_axis_calls": 112,
+      "output_sha256_le_u32": "799fa7b79a8a0ae1e0768967a29bdcf3dfb2058836e12170b7728ec58c2222bc",
+      "setup_field_multiplications": 1,
+      "setup_field_negations": 2,
+      "stages": {
+        "check_buffer_initialization": {
+          "array_reads": 0,
+          "array_writes": 32768,
+          "axis_additions": 0,
+          "axis_calls": 0,
+          "constant_multiplications": 0,
+          "negations": 0,
+          "other_additions": 0,
+          "pair_calls": 0,
+          "permutation_kernel_calls": 0,
+          "permutation_writes": 0,
+          "zero_filled_entries": 32768
+        },
+        "grouped_selector_and_repair": {
+          "array_reads": 1687552,
+          "array_writes": 1376256,
+          "axis_additions": 98304,
+          "axis_calls": 6,
+          "constant_multiplications": 180224,
+          "negations": 12288,
+          "other_additions": 884736,
+          "pair_calls": 3,
+          "permutation_kernel_calls": 0,
+          "permutation_writes": 491520,
+          "zero_filled_entries": 180224
+        },
+        "one_full_F_check_and_residual": {
+          "array_reads": 245760,
+          "array_writes": 344064,
+          "axis_additions": 65536,
+          "axis_calls": 4,
+          "constant_multiplications": 32768,
+          "negations": 8192,
+          "other_additions": 16384,
+          "pair_calls": 2,
+          "permutation_kernel_calls": 5,
+          "permutation_writes": 114688,
+          "zero_filled_entries": 114688
+        },
+        "prediction_and_check_sums": {
+          "array_reads": 8945664,
+          "array_writes": 8323072,
+          "axis_additions": 524288,
+          "axis_calls": 32,
+          "constant_multiplications": 262144,
+          "negations": 131072,
+          "other_additions": 3375104,
+          "pair_calls": 16,
+          "permutation_kernel_calls": 104,
+          "permutation_writes": 1966080,
+          "zero_filled_entries": 2752512
+        },
+        "wrappers_and_basis_boundaries": {
+          "array_reads": 1572864,
+          "array_writes": 1703936,
+          "axis_additions": 1310720,
+          "axis_calls": 80,
+          "constant_multiplications": 131072,
+          "negations": 65024,
+          "other_additions": 0,
+          "pair_calls": 0,
+          "permutation_kernel_calls": 0,
+          "permutation_writes": 131072,
+          "zero_filled_entries": 131072
+        }
+      },
+      "strategy": "partial",
+      "strict_call_saving": false,
+      "totals": {
+        "allocated_field_entries": 3211264,
+        "array_reads": 12451840,
+        "array_writes": 11780096,
+        "axis_additions": 1998848,
+        "axis_calls": 122,
+        "constant_multiplications": 606208,
+        "field_operations": 7097856,
+        "negations": 216576,
+        "other_additions": 4276224,
+        "pair_calls": 21,
+        "peak_live_field_entries_including_input_and_output": 458752,
+        "peak_live_field_payload_bytes": 1835008,
+        "permutation_kernel_calls": 109,
+        "permutation_writes": 2703360,
+        "retained_input_and_output_field_entries": 262144,
+        "zero_filled_entries": 3211264
+      },
+      "verified_output_entries": 131072
+    },
+    {
+      "application_and_setup_field_operations": 13454854,
+      "direct_axis_calls": 112,
+      "output_sha256_le_u32": "799fa7b79a8a0ae1e0768967a29bdcf3dfb2058836e12170b7728ec58c2222bc",
+      "setup_field_multiplications": 4,
+      "setup_field_negations": 2,
+      "stages": {
+        "check_buffer_initialization": {
+          "array_reads": 0,
+          "array_writes": 32768,
+          "axis_additions": 0,
+          "axis_calls": 0,
+          "constant_multiplications": 0,
+          "negations": 0,
+          "other_additions": 0,
+          "pair_calls": 0,
+          "permutation_kernel_calls": 0,
+          "permutation_writes": 0,
+          "zero_filled_entries": 32768
+        },
+        "grouped_selector_and_repair": {
+          "array_reads": 3981312,
+          "array_writes": 4243456,
+          "axis_additions": 1245184,
+          "axis_calls": 76,
+          "constant_multiplications": 753664,
+          "negations": 155648,
+          "other_additions": 884736,
+          "pair_calls": 38,
+          "permutation_kernel_calls": 0,
+          "permutation_writes": 622592,
+          "zero_filled_entries": 753664
+        },
+        "one_full_F_check_and_residual": {
+          "array_reads": 491520,
+          "array_writes": 589824,
+          "axis_additions": 229376,
+          "axis_calls": 14,
+          "constant_multiplications": 114688,
+          "negations": 28672,
+          "other_additions": 16384,
+          "pair_calls": 7,
+          "permutation_kernel_calls": 0,
+          "permutation_writes": 114688,
+          "zero_filled_entries": 114688
+        },
+        "prediction_and_check_sums": {
+          "array_reads": 14057472,
+          "array_writes": 13434880,
+          "axis_additions": 3932160,
+          "axis_calls": 240,
+          "constant_multiplications": 1966080,
+          "negations": 557056,
+          "other_additions": 3375104,
+          "pair_calls": 120,
+          "permutation_kernel_calls": 0,
+          "permutation_writes": 1966080,
+          "zero_filled_entries": 2752512
+        },
+        "wrappers_and_basis_boundaries": {
+          "array_reads": 262144,
+          "array_writes": 393216,
+          "axis_additions": 0,
+          "axis_calls": 0,
+          "constant_multiplications": 131072,
+          "negations": 65024,
+          "other_additions": 0,
+          "pair_calls": 0,
+          "permutation_kernel_calls": 0,
+          "permutation_writes": 131072,
+          "zero_filled_entries": 131072
+        }
+      },
+      "strategy": "ordinary",
+      "strict_call_saving": false,
+      "totals": {
+        "allocated_field_entries": 3784704,
+        "array_reads": 18792448,
+        "array_writes": 18694144,
+        "axis_additions": 5406720,
+        "axis_calls": 330,
+        "constant_multiplications": 2965504,
+        "field_operations": 13454848,
+        "negations": 806400,
+        "other_additions": 4276224,
+        "pair_calls": 165,
+        "peak_live_field_entries_including_input_and_output": 868352,
+        "peak_live_field_payload_bytes": 3473408,
+        "permutation_kernel_calls": 0,
+        "permutation_writes": 2834432,
+        "retained_input_and_output_field_entries": 262144,
+        "zero_filled_entries": 3784704
+      },
+      "verified_output_entries": 131072
+    }
+  ],
+  "row_length": 16384,
+  "scalar_checks": {
+    "exact_bad_rows_at_every_pattern": 1,
+    "exceptional_multiplier_ratios": {
+      "-15": 112,
+      "49": 16
+    },
+    "maximum_bad_rows": 1,
+    "proof_of_optimal_one_error_batch": "Each representative is bad on 16 of 128 patterns; disjoint bad sets imply R<=8, attained here.",
+    "representatives_per_pattern": 8,
+    "selector_entries_checked": 1024,
+    "sign_patterns": 128
+  },
+  "schema": "finite-fourier-hamming-repair/v1",
+  "scope": {
+    "claimed_proof_speedup": false,
+    "complete_ordinary_coordinate_execution": true,
+    "cyclic_ntt": false,
+    "full_candidate_widths_executed": [
+      1
+    ],
+    "input_batch_reduction_vs_all_complementary_shifts": 8,
+    "paper_shared_rectangle_program": false,
+    "peak_memory_reduction_claim": false,
+    "proof_timing": false,
+    "saving_recursion": false,
+    "spectral_oracle_inside_candidate": false,
+    "wall_time_reduction_claim": false,
+    "width_parametric_identity": true
+  },
+  "script_sha256": "2c66ceb1ca0f894ddf6bfb0a3801512125bd99ac35a26a3a5f8da3e2b5994c3e",
+  "seed": 20261204,
+  "setup": {
+    "fixed_integer_control": "Seven Hamming character classes and two length-7 basis selections; no spectral array or dense matrix is stored.",
+    "integer_control_excluded_from_field_arithmetic": "Hamming-class construction, address bit operations, allocation bookkeeping, loop control and integer-to-field constants are not field operations; no wall-time equivalence is assumed.",
+    "runtime_field_constants": "Width normalization and final scaling use an explicitly counted binary powering program once per plan; their negative constants cost two additional setup negations. Fixed inverses of two and sixteen are exact precomputed integer constants."
+  },
+  "shift_basis": [
+    7,
+    25,
+    42
+  ],
+  "shift_representatives": [
+    0,
+    7,
+    25,
+    30,
+    42,
+    45,
+    51,
+    52
+  ]
+}

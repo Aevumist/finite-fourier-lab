@@ -1,0 +1,859 @@
+{
+  "schema": "one-check-geometry-v1",
+  "field": 2013265921,
+  "provenance": {
+    "script_sha256": "0129f6137e5cb38365daba7709d50c0b800b3334d0488456cb397b290e1725f1",
+    "repository_revision_at_run": "678ba0e4ae94bf04e09585bb331f9c718fb45833bd899e896df487dc53dffa3d",
+    "paper_revision": "3344da59991ed94f9ba711217b29c1d760badfa6"
+  },
+  "sources": {
+    "prime_tensor_and_routing": "https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/preprints/The-logarithmic-exponent-of-finite-Fourier-transforms-November-24-2026/build/kernel.tex",
+    "prediction_and_repair": "https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/preprints/The-logarithmic-exponent-of-finite-Fourier-transforms-November-24-2026/build/repair.tex",
+    "prior_rank_certificate": "docs/endpoint-sharing.md"
+  },
+  "status": "explicit rank-seven charged matrix and scoped one-check schedule rejection; no admitted saving template",
+  "charged_geometry": {
+    "labels": [
+      1,
+      2,
+      4,
+      7,
+      8,
+      11,
+      13,
+      14,
+      16,
+      19,
+      21,
+      22,
+      25,
+      26,
+      28,
+      31,
+      32,
+      35,
+      37,
+      38,
+      41,
+      42,
+      44,
+      47,
+      49,
+      50,
+      52,
+      55,
+      56,
+      59,
+      61,
+      62
+    ],
+    "definitions": {
+      "P_complement": "P[v,w] = 1 iff v xor w = 63",
+      "A_orthogonal": "A[v,w] = 1 iff dot_F2(v,w) = 0",
+      "K": "K[v,w] = (-1)^dot_F2(v,w)",
+      "J": "all-ones matrix"
+    },
+    "integer_identities_checked": [
+      "P^2 = I",
+      "K^2 = 32(I-P)",
+      "KP = PK = -K",
+      "KJ = JK = 0",
+      "trace(K) = -32",
+      "2A = J+K",
+      "(2B_plus)^2 = 8(2B_plus)+4J",
+      "(2B_plus)J = 16J"
+    ],
+    "variants": [
+      {
+        "B_formula": "I - P_complement + A_orthogonal/2",
+        "rank_over_babybear": 7,
+        "eigenvalue_multiplicities_of_twice_B": {
+          "0": 25,
+          "8": 6,
+          "16": 1
+        },
+        "matrix_entries_checked": 1024,
+        "diagonal_and_forbidden_zeros_verified": true,
+        "active_source_labels": 32,
+        "active_destination_labels": 32
+      },
+      {
+        "B_formula": "I - P_complement - A_orthogonal/2",
+        "rank_over_babybear": 11,
+        "eigenvalue_multiplicities_of_twice_B": {
+          "0": 21,
+          "8": 10,
+          "-16": 1
+        },
+        "matrix_entries_checked": 1024,
+        "diagonal_and_forbidden_zeros_verified": true,
+        "active_source_labels": 32,
+        "active_destination_labels": 32
+      }
+    ],
+    "fitting_minimum_rank_known_interval": [
+      5,
+      7
+    ],
+    "rank_five_or_six_feasibility_resolved": false
+  },
+  "active_endpoint_certificate": {
+    "disjoint_rank_five_certificates": [
+      {
+        "anchor_labels": [
+          1,
+          7,
+          25,
+          31
+        ],
+        "nonanchor_labels": [
+          2,
+          8,
+          14,
+          22,
+          11,
+          19,
+          21
+        ],
+        "nonanchor_supports_against_anchors": [
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "forbidden_pairs_used_by_proof": [
+          [
+            2,
+            14
+          ],
+          [
+            2,
+            22
+          ],
+          [
+            22,
+            11
+          ],
+          [
+            14,
+            21
+          ],
+          [
+            11,
+            21
+          ],
+          [
+            2,
+            11
+          ],
+          [
+            2,
+            19
+          ],
+          [
+            11,
+            8
+          ],
+          [
+            19,
+            14
+          ],
+          [
+            8,
+            14
+          ]
+        ],
+        "all_graph_premises_verified": true,
+        "proven_rank_lower_bound": 5
+      },
+      {
+        "anchor_labels": [
+          62,
+          56,
+          38,
+          32
+        ],
+        "nonanchor_labels": [
+          61,
+          55,
+          49,
+          41,
+          52,
+          44,
+          42
+        ],
+        "nonanchor_supports_against_anchors": [
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "forbidden_pairs_used_by_proof": [
+          [
+            61,
+            49
+          ],
+          [
+            61,
+            41
+          ],
+          [
+            41,
+            52
+          ],
+          [
+            49,
+            42
+          ],
+          [
+            52,
+            42
+          ],
+          [
+            61,
+            52
+          ],
+          [
+            61,
+            44
+          ],
+          [
+            52,
+            55
+          ],
+          [
+            44,
+            49
+          ],
+          [
+            55,
+            49
+          ]
+        ],
+        "all_graph_premises_verified": true,
+        "proven_rank_lower_bound": 5
+      }
+    ],
+    "complement_preserves_all_binary_dot_products": true,
+    "single_label_deletions_checked": [
+      {
+        "deleted_label": 1,
+        "retained_certificate_indices": [
+          1
+        ]
+      },
+      {
+        "deleted_label": 2,
+        "retained_certificate_indices": [
+          1
+        ]
+      },
+      {
+        "deleted_label": 4,
+        "retained_certificate_indices": [
+          0,
+          1
+        ]
+      },
+      {
+        "deleted_label": 7,
+        "retained_certificate_indices": [
+          1
+        ]
+      },
+      {
+        "deleted_label": 8,
+        "retained_certificate_indices": [
+          1
+        ]
+      },
+      {
+        "deleted_label": 11,
+        "retained_certificate_indices": [
+          1
+        ]
+      },
+      {
+        "deleted_label": 13,
+        "retained_certificate_indices": [
+          0,
+          1
+        ]
+      },
+      {
+        "deleted_label": 14,
+        "retained_certificate_indices": [
+          1
+        ]
+      },
+      {
+        "deleted_label": 16,
+        "retained_certificate_indices": [
+          0,
+          1
+        ]
+      },
+      {
+        "deleted_label": 19,
+        "retained_certificate_indices": [
+          1
+        ]
+      },
+      {
+        "deleted_label": 21,
+        "retained_certificate_indices": [
+          1
+        ]
+      },
+      {
+        "deleted_label": 22,
+        "retained_certificate_indices": [
+          1
+        ]
+      },
+      {
+        "deleted_label": 25,
+        "retained_certificate_indices": [
+          1
+        ]
+      },
+      {
+        "deleted_label": 26,
+        "retained_certificate_indices": [
+          0,
+          1
+        ]
+      },
+      {
+        "deleted_label": 28,
+        "retained_certificate_indices": [
+          0,
+          1
+        ]
+      },
+      {
+        "deleted_label": 31,
+        "retained_certificate_indices": [
+          1
+        ]
+      },
+      {
+        "deleted_label": 32,
+        "retained_certificate_indices": [
+          0
+        ]
+      },
+      {
+        "deleted_label": 35,
+        "retained_certificate_indices": [
+          0,
+          1
+        ]
+      },
+      {
+        "deleted_label": 37,
+        "retained_certificate_indices": [
+          0,
+          1
+        ]
+      },
+      {
+        "deleted_label": 38,
+        "retained_certificate_indices": [
+          0
+        ]
+      },
+      {
+        "deleted_label": 41,
+        "retained_certificate_indices": [
+          0
+        ]
+      },
+      {
+        "deleted_label": 42,
+        "retained_certificate_indices": [
+          0
+        ]
+      },
+      {
+        "deleted_label": 44,
+        "retained_certificate_indices": [
+          0
+        ]
+      },
+      {
+        "deleted_label": 47,
+        "retained_certificate_indices": [
+          0,
+          1
+        ]
+      },
+      {
+        "deleted_label": 49,
+        "retained_certificate_indices": [
+          0
+        ]
+      },
+      {
+        "deleted_label": 50,
+        "retained_certificate_indices": [
+          0,
+          1
+        ]
+      },
+      {
+        "deleted_label": 52,
+        "retained_certificate_indices": [
+          0
+        ]
+      },
+      {
+        "deleted_label": 55,
+        "retained_certificate_indices": [
+          0
+        ]
+      },
+      {
+        "deleted_label": 56,
+        "retained_certificate_indices": [
+          0
+        ]
+      },
+      {
+        "deleted_label": 59,
+        "retained_certificate_indices": [
+          0,
+          1
+        ]
+      },
+      {
+        "deleted_label": 61,
+        "retained_certificate_indices": [
+          0
+        ]
+      },
+      {
+        "deleted_label": 62,
+        "retained_certificate_indices": [
+          0
+        ]
+      }
+    ],
+    "rank_five_implies_every_source_and_destination_is_active": true,
+    "argument": "An inactive row or column is a standard basis row or column. Deleting its label lowers rank by one, but the remaining principal submatrix still contains a rank-five certificate."
+  },
+  "three_query_one_check_repair": {
+    "representatives_per_label": 4,
+    "spectral_basis_input_cases": 32,
+    "correction_monomial_identity_cases": 64,
+    "exceptional_representatives_per_frequency": 1,
+    "exceptional_predictor_multiplier_relative_to_target": -3,
+    "retained_check": "fa = (F hx - hp)/4",
+    "correction": "(I-F P_beta)fa",
+    "declared_correction_pair_schedule": [
+      {
+        "source_subset": 0,
+        "query": 0,
+        "destination_subset": 1
+      },
+      {
+        "source_subset": 1,
+        "query": 1,
+        "destination_subset": 3
+      },
+      {
+        "source_subset": 1,
+        "query": 2,
+        "destination_subset": 5
+      },
+      {
+        "source_subset": 0,
+        "query": 1,
+        "destination_subset": 2
+      },
+      {
+        "source_subset": 2,
+        "query": 2,
+        "destination_subset": 6
+      }
+    ],
+    "declared_correction_pair_calls_per_label": 5,
+    "declared_correction_axis_calls_per_label": 10,
+    "full_address_transforms_executed": false
+  },
+  "restricted_correction_call_bound": {
+    "minimum_pair_calls_in_declared_correction_model": 5,
+    "matching_constructive_pair_calls": 5,
+    "required_nonconstant_outputs": [
+      "K_0 K_1 r",
+      "K_0 K_2 r",
+      "K_1 K_2 r"
+    ],
+    "initial_data": "one arbitrary row r and its constant linear combinations; no other precomputed kernel-dependent rows",
+    "allowed_nonconstant_gates": "one of K_0,K_1,K_2 on one work row",
+    "allowed_other_operations": "arbitrary address-independent constant linear mixing of work rows",
+    "common_eigenbasis_character_table_1_a_b_ab": [
+      [
+        1,
+        1,
+        1,
+        1
+      ],
+      [
+        1,
+        1,
+        -1,
+        -1
+      ],
+      [
+        1,
+        -1,
+        1,
+        -1
+      ],
+      [
+        1,
+        -1,
+        -1,
+        1
+      ]
+    ],
+    "target_c_coefficients_a_b_rank": 2,
+    "target_and_a_multiplied_target_rank": 4,
+    "multiply_by_a_squared_is_identity": true,
+    "universal_orbit_closure_identity": "M_a [h,M_a h] = [h,M_a h] [[0,1],[1,0]]",
+    "orbit_closure_identity_basis_cases": 4,
+    "all_variable_present_gate_orders_checked": {
+      "3": 6,
+      "4": 36
+    },
+    "independent_sign_realizations_at_child_width_one": [
+      {
+        "kernel_signs": [
+          1,
+          1,
+          1
+        ],
+        "X": [
+          1,
+          1,
+          1
+        ],
+        "Z": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "kernel_signs": [
+          1,
+          1,
+          -1
+        ],
+        "X": [
+          1,
+          1,
+          1
+        ],
+        "Z": [
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "kernel_signs": [
+          1,
+          -1,
+          1
+        ],
+        "X": [
+          1,
+          1,
+          1
+        ],
+        "Z": [
+          0,
+          1,
+          0
+        ]
+      },
+      {
+        "kernel_signs": [
+          1,
+          -1,
+          -1
+        ],
+        "X": [
+          1,
+          1,
+          1
+        ],
+        "Z": [
+          0,
+          1,
+          1
+        ]
+      },
+      {
+        "kernel_signs": [
+          -1,
+          1,
+          1
+        ],
+        "X": [
+          1,
+          1,
+          1
+        ],
+        "Z": [
+          1,
+          0,
+          0
+        ]
+      },
+      {
+        "kernel_signs": [
+          -1,
+          1,
+          -1
+        ],
+        "X": [
+          1,
+          1,
+          1
+        ],
+        "Z": [
+          1,
+          0,
+          1
+        ]
+      },
+      {
+        "kernel_signs": [
+          -1,
+          -1,
+          1
+        ],
+        "X": [
+          1,
+          1,
+          1
+        ],
+        "Z": [
+          1,
+          1,
+          0
+        ]
+      },
+      {
+        "kernel_signs": [
+          -1,
+          -1,
+          -1
+        ],
+        "X": [
+          1,
+          1,
+          1
+        ],
+        "Z": [
+          1,
+          1,
+          1
+        ]
+      }
+    ],
+    "all_child_widths": "Append zero columns to each f=1 frequency witness.",
+    "proof_boundary": "Excludes address-dependent row mixing, new address operators or permutations, auxiliary-kernel gates, extra kernel-dependent starting rows, and fusion with checks or charged work."
+  },
+  "declared_schedule_budgets": {
+    "m": 3,
+    "D": 6,
+    "N": 32,
+    "R": 4,
+    "A": 16,
+    "W": 128,
+    "direct_axis_calls": 2048,
+    "one_check_axes_per_label": 16,
+    "declared_correction_axes_per_label": 10,
+    "generic_floor": "sigma/W >= 2Dmr/N + 4(1-r/N) + A/R + 10/R = 21/2 + r",
+    "rank_five_all_active_floor_per_input": "129/8",
+    "rank_five_all_active_floor_total_calls": 2064,
+    "rank_five_excess_above_direct_total_calls": 16,
+    "rank_at_least_six_floors": [
+      {
+        "rank": 6,
+        "calls_per_input_lower_bound": "33/2"
+      },
+      {
+        "rank": 7,
+        "calls_per_input_lower_bound": "35/2"
+      },
+      {
+        "rank": 8,
+        "calls_per_input_lower_bound": "37/2"
+      },
+      {
+        "rank": 9,
+        "calls_per_input_lower_bound": "39/2"
+      },
+      {
+        "rank": 10,
+        "calls_per_input_lower_bound": "41/2"
+      },
+      {
+        "rank": 11,
+        "calls_per_input_lower_bound": "43/2"
+      },
+      {
+        "rank": 12,
+        "calls_per_input_lower_bound": "45/2"
+      },
+      {
+        "rank": 13,
+        "calls_per_input_lower_bound": "47/2"
+      },
+      {
+        "rank": 14,
+        "calls_per_input_lower_bound": "49/2"
+      },
+      {
+        "rank": 15,
+        "calls_per_input_lower_bound": "51/2"
+      },
+      {
+        "rank": 16,
+        "calls_per_input_lower_bound": "53/2"
+      },
+      {
+        "rank": 17,
+        "calls_per_input_lower_bound": "55/2"
+      },
+      {
+        "rank": 18,
+        "calls_per_input_lower_bound": "57/2"
+      },
+      {
+        "rank": 19,
+        "calls_per_input_lower_bound": "59/2"
+      },
+      {
+        "rank": 20,
+        "calls_per_input_lower_bound": "61/2"
+      },
+      {
+        "rank": 21,
+        "calls_per_input_lower_bound": "63/2"
+      },
+      {
+        "rank": 22,
+        "calls_per_input_lower_bound": "65/2"
+      },
+      {
+        "rank": 23,
+        "calls_per_input_lower_bound": "67/2"
+      },
+      {
+        "rank": 24,
+        "calls_per_input_lower_bound": "69/2"
+      },
+      {
+        "rank": 25,
+        "calls_per_input_lower_bound": "71/2"
+      },
+      {
+        "rank": 26,
+        "calls_per_input_lower_bound": "73/2"
+      },
+      {
+        "rank": 27,
+        "calls_per_input_lower_bound": "75/2"
+      },
+      {
+        "rank": 28,
+        "calls_per_input_lower_bound": "77/2"
+      },
+      {
+        "rank": 29,
+        "calls_per_input_lower_bound": "79/2"
+      },
+      {
+        "rank": 30,
+        "calls_per_input_lower_bound": "81/2"
+      },
+      {
+        "rank": 31,
+        "calls_per_input_lower_bound": "83/2"
+      },
+      {
+        "rank": 32,
+        "calls_per_input_lower_bound": "85/2"
+      }
+    ],
+    "explicit_rank_seven_all_active_floor_per_input": "147/8",
+    "explicit_rank_seven_all_active_floor_total_calls": 2352,
+    "all_fitting_ranks_rejected_for_declared_schedule": true,
+    "child_width": "Call budgets are independent of f for every f >= 1.",
+    "pointwise_arithmetic_setup_and_movement_counted": false,
+    "rejection_uses_child_calls_alone": true
+  },
+  "limitations": [
+    "The matrix construction and finite one-check specialization are explored here; they are not claimed as new theorems of the cited manuscript.",
+    "The rejection assumes ordinary charged kernels, separately executed literal endpoints, one ordinary full-product check, and the displayed five-pair correction.",
+    "Joint label transforms, shared intermediate endpoints, cheaper or fused correction, and fusion with charged work are outside this cost comparison.",
+    "Five correction pair calls are minimal only for one arbitrary starting row, constant address-independent row mixing, and individual K_0,K_1,K_2 gates. This is not a bound for other address operators or shared starting intermediates.",
+    "Only 5 <= minimum fitting rank <= 7 is established; rank-five and rank-six feasibility remain unresolved.",
+    "The script checks finite matrices, proof premises and spectral truth tables. It executes no full-address Fourier template, recursive saving program, cyclic bridge, benchmark, or prover.",
+    "The child-call rejection omits nonnegative pointwise arithmetic, setup and movement costs. It is not a complete application ledger or a runtime claim."
+  ]
+}
