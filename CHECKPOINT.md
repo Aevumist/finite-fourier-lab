@@ -1,5 +1,11 @@
 # Experiment status: compressed repair executed; paper saving gate not met
 
+## Shift-frequency compression and rank-one inverse repair
+
+The [new shift-frequency experiment](experiments/balanced-multicache/shift-frequency-fusion.md) removes the zero-character couplings, routes only cross terms among three active modes, and applies a six-pair rank-one inverse instead of an independent check/aggregate on those modes. The complete inverse uses **3,704 child calls and 683,409,408 logical field operations**, down 24.59% and 33.60% from the prior 4,912-call structured candidate. Two independent seeds each match all 8,388,608 final outputs and all 6,291,456 routed intermediate outputs against separate oracles. The original eight multicache files remain unchanged.
+
+A matching/vertex-cover argument gives `sigma >= AW + 6Dr` for this three-query inverse schedule with ordinary charged components and separate literal paired endpoints. The explicit rank-seven matrix has a perfect matching and a 2,552-call floor, above 2,048 direct; further isolated endpoint tuning cannot pass under those assumptions. The seven-query Hamming inverse has exact spectral basis certificates for cubic and constant-defect predictors, but no executed seven-query route or saving. Joint address/row routing, changed repair or a many-query construction remain open. No runtime timing or proof-speedup claim; Rust runtime and locks unchanged, prior CPU validation retained without rerunning Rust checks for this standalone Python experiment.
+
 ## Balanced multicache: exact reproduction, saving gate still unmet
 
 The [balanced multicache bundle](experiments/balanced-multicache/README.md) extends the directed single-cache rank obstruction, partitions 512 directed edges into 32 balanced rectangles, shares auxiliary planes, and uses pruned Walsh label mixing. Three complete candidates each match 8,388,608 independent outputs. The best uses 4,912 child-axis calls and 1,029,177,344 logical field operations versus 2,048 and 134,217,728 direct. No strict saving, cyclic integration, or new proving-time result follows. The original eight files are retained byte-for-byte, including the historical execution-environment status in the bundle README.

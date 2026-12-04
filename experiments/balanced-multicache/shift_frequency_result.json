@@ -1,0 +1,321 @@
+{
+  "arity": 16,
+  "child_width": 1,
+  "direct_axis_additions": 134217728,
+  "direct_axis_calls": 2048,
+  "field": 2013265921,
+  "hamming_inverse_certificate": {
+    "constant_defect_predictor_degree": 5,
+    "constant_defect_ratio": -7,
+    "constant_defect_seven_mode_inverse_coefficient": "1/6",
+    "cubic_principal_block_coefficients": [
+      -2,
+      6
+    ],
+    "cubic_seven_mode_inverse_coefficients": [
+      "2/13",
+      "6/43"
+    ],
+    "decoder_character_monomials_per_nonzero_character": {
+      "weight_six": 1,
+      "weight_two": 3
+    },
+    "original_exceptional_ratios": {
+      "-15": 112,
+      "49": 16
+    },
+    "scope": "Exact spectral truth tables and all basis columns for full and seven-mode principal blocks of two predictors. General width identity from commuting involutions. No executed seven-query array route, call ledger or saving claim.",
+    "sign_patterns": 128
+  },
+  "input_entries": 8388608,
+  "input_rows": 128,
+  "literal_endpoint_floor": {
+    "inverse_explicit_rank_seven": 1784,
+    "inverse_minimum": 1640,
+    "inverse_rank_seven_endpoint_budget_for_strict_saving": 647,
+    "inverse_rank_seven_literal_endpoint_floor": 384,
+    "old_aggregate_explicit_rank_seven": 2232,
+    "old_aggregate_minimum": 2088,
+    "ranks_checked": 28,
+    "scope": "Fixed respective repair and ordinary charged kernels; separate literal paired endpoints. Uses prior rank-five and deletion-surviving certificates. A floor below direct is not an executable schedule or sufficiency proof."
+  },
+  "matching_endpoint_bound": {
+    "directed_four_label_supports_checked": 4096,
+    "explicit_complete_call_floor": 2552,
+    "explicit_endpoint_call_floor": 1152,
+    "explicit_matching_size": 32,
+    "general_complete_call_floor": "4*N*A + 6*D*r, A=2*(D+2)",
+    "scope": "Three-query compressed inverse schedule, common charged matrix B of rank r, ordinary charged kernels per active lane, separate literal paired endpoint costs. A matching uses distinct source and destination labels; a three-cycle uses distinct active lanes. Sharing within a row is allowed if that row still pays at least the literal cost of each individual endpoint. No arbitrary joint address/row circuit lower bound."
+  },
+  "numpy": "2.3.5",
+  "paper_revision": "3344da59991ed94f9ba711217b29c1d760badfa6",
+  "public_base": "65d8e5c7978c4e31f0af0806fbbf65073e9b6396a0323d548e969a914ab7dc11",
+  "queries": 3,
+  "reference_axis_calls": 4912,
+  "reference_field_operations": 1029177344,
+  "results": [
+    {
+      "field_operations": 721158144,
+      "independent_cross_oracle_entries": 6291456,
+      "mode": "aggregate_control",
+      "output_sha256_le_u32": "0e38d04917bdd38ec5e39c63d2c66448b0c1c19470c847f001dd9834627cbc75",
+      "seed": 20261204,
+      "stages": {
+        "anchor_and_repair": {
+          "accumulated_entries": 10485760,
+          "axis_additions": 88080384,
+          "axis_calls": 1344,
+          "other_additions": 10485760,
+          "pair_input_entries": 44040192,
+          "pair_output_entries": 44040192,
+          "scalar_multiplications": 44040192
+        },
+        "charged_cross": {
+          "accumulated_entries": 12582912,
+          "axis_additions": 33030144,
+          "axis_calls": 504,
+          "gathered_entries": 25165824,
+          "negations": 7864320,
+          "other_additions": 88473600,
+          "pair_input_entries": 16515072,
+          "pair_output_entries": 16515072,
+          "row_walsh_additions": 75890688,
+          "row_walsh_negations": 7864320,
+          "scalar_multiplications": 19267584,
+          "scattered_entries": 12582912,
+          "zero_filled_entries": 6291456
+        },
+        "free_destination": {
+          "accumulated_entries": 31457280,
+          "axis_additions": 75497472,
+          "axis_calls": 1152,
+          "other_additions": 31457280,
+          "pair_input_entries": 37748736,
+          "pair_output_entries": 37748736,
+          "scalar_multiplications": 37748736
+        },
+        "free_middle": {
+          "accumulated_entries": 75497472,
+          "gathered_entries": 100663296,
+          "other_additions": 100663296,
+          "scalar_multiplications": 12582912,
+          "scattered_entries": 50331648,
+          "zero_filled_entries": 25165824
+        },
+        "free_source": {
+          "axis_additions": 75497472,
+          "axis_calls": 1152,
+          "pair_input_entries": 37748736,
+          "pair_output_entries": 37748736,
+          "scalar_multiplications": 37748736,
+          "zero_filled_entries": 6291456
+        },
+        "shift_basis": {
+          "other_additions": 33554432,
+          "shift_row_entries": 50331648
+        },
+        "wrappers": {
+          "gathered_entries": 8388608,
+          "scalar_multiplications": 25165824,
+          "wrapper_entries": 16777216
+        }
+      },
+      "total": {
+        "accumulated_entries": 130023424,
+        "axis_additions": 272105472,
+        "axis_calls": 4152,
+        "gathered_entries": 134217728,
+        "negations": 7864320,
+        "other_additions": 264634368,
+        "pair_input_entries": 136052736,
+        "pair_output_entries": 136052736,
+        "row_walsh_additions": 75890688,
+        "row_walsh_negations": 7864320,
+        "scalar_multiplications": 176553984,
+        "scattered_entries": 62914560,
+        "shift_row_entries": 50331648,
+        "wrapper_entries": 16777216,
+        "zero_filled_entries": 37748736
+      },
+      "verified_entries": 8388608
+    },
+    {
+      "field_operations": 683409408,
+      "independent_cross_oracle_entries": 6291456,
+      "mode": "rank_one_inverse",
+      "output_sha256_le_u32": "0e38d04917bdd38ec5e39c63d2c66448b0c1c19470c847f001dd9834627cbc75",
+      "seed": 20261204,
+      "stages": {
+        "anchor_and_repair": {
+          "accumulated_entries": 10485760,
+          "axis_additions": 58720256,
+          "axis_calls": 896,
+          "other_additions": 10485760,
+          "pair_input_entries": 29360128,
+          "pair_output_entries": 29360128,
+          "scalar_multiplications": 35651584
+        },
+        "charged_cross": {
+          "accumulated_entries": 12582912,
+          "axis_additions": 33030144,
+          "axis_calls": 504,
+          "gathered_entries": 25165824,
+          "negations": 7864320,
+          "other_additions": 88473600,
+          "pair_input_entries": 16515072,
+          "pair_output_entries": 16515072,
+          "row_walsh_additions": 75890688,
+          "row_walsh_negations": 7864320,
+          "scalar_multiplications": 19267584,
+          "scattered_entries": 12582912,
+          "zero_filled_entries": 6291456
+        },
+        "free_destination": {
+          "accumulated_entries": 31457280,
+          "axis_additions": 75497472,
+          "axis_calls": 1152,
+          "other_additions": 31457280,
+          "pair_input_entries": 37748736,
+          "pair_output_entries": 37748736,
+          "scalar_multiplications": 37748736
+        },
+        "free_middle": {
+          "accumulated_entries": 75497472,
+          "gathered_entries": 100663296,
+          "other_additions": 100663296,
+          "scalar_multiplications": 12582912,
+          "scattered_entries": 50331648,
+          "zero_filled_entries": 25165824
+        },
+        "free_source": {
+          "axis_additions": 75497472,
+          "axis_calls": 1152,
+          "pair_input_entries": 37748736,
+          "pair_output_entries": 37748736,
+          "scalar_multiplications": 37748736,
+          "zero_filled_entries": 6291456
+        },
+        "shift_basis": {
+          "other_additions": 33554432,
+          "shift_row_entries": 50331648
+        },
+        "wrappers": {
+          "gathered_entries": 8388608,
+          "scalar_multiplications": 25165824,
+          "wrapper_entries": 16777216
+        }
+      },
+      "total": {
+        "accumulated_entries": 130023424,
+        "axis_additions": 242745344,
+        "axis_calls": 3704,
+        "gathered_entries": 134217728,
+        "negations": 7864320,
+        "other_additions": 264634368,
+        "pair_input_entries": 121372672,
+        "pair_output_entries": 121372672,
+        "row_walsh_additions": 75890688,
+        "row_walsh_negations": 7864320,
+        "scalar_multiplications": 168165376,
+        "scattered_entries": 62914560,
+        "shift_row_entries": 50331648,
+        "wrapper_entries": 16777216,
+        "zero_filled_entries": 37748736
+      },
+      "verified_entries": 8388608
+    },
+    {
+      "field_operations": 683409408,
+      "independent_cross_oracle_entries": 6291456,
+      "mode": "rank_one_inverse",
+      "output_sha256_le_u32": "1e5e1d07a08c4bdf72f6a28fd2be8579c994030619c12df74caacd6de0c34bc3",
+      "seed": 20261205,
+      "stages": {
+        "anchor_and_repair": {
+          "accumulated_entries": 10485760,
+          "axis_additions": 58720256,
+          "axis_calls": 896,
+          "other_additions": 10485760,
+          "pair_input_entries": 29360128,
+          "pair_output_entries": 29360128,
+          "scalar_multiplications": 35651584
+        },
+        "charged_cross": {
+          "accumulated_entries": 12582912,
+          "axis_additions": 33030144,
+          "axis_calls": 504,
+          "gathered_entries": 25165824,
+          "negations": 7864320,
+          "other_additions": 88473600,
+          "pair_input_entries": 16515072,
+          "pair_output_entries": 16515072,
+          "row_walsh_additions": 75890688,
+          "row_walsh_negations": 7864320,
+          "scalar_multiplications": 19267584,
+          "scattered_entries": 12582912,
+          "zero_filled_entries": 6291456
+        },
+        "free_destination": {
+          "accumulated_entries": 31457280,
+          "axis_additions": 75497472,
+          "axis_calls": 1152,
+          "other_additions": 31457280,
+          "pair_input_entries": 37748736,
+          "pair_output_entries": 37748736,
+          "scalar_multiplications": 37748736
+        },
+        "free_middle": {
+          "accumulated_entries": 75497472,
+          "gathered_entries": 100663296,
+          "other_additions": 100663296,
+          "scalar_multiplications": 12582912,
+          "scattered_entries": 50331648,
+          "zero_filled_entries": 25165824
+        },
+        "free_source": {
+          "axis_additions": 75497472,
+          "axis_calls": 1152,
+          "pair_input_entries": 37748736,
+          "pair_output_entries": 37748736,
+          "scalar_multiplications": 37748736,
+          "zero_filled_entries": 6291456
+        },
+        "shift_basis": {
+          "other_additions": 33554432,
+          "shift_row_entries": 50331648
+        },
+        "wrappers": {
+          "gathered_entries": 8388608,
+          "scalar_multiplications": 25165824,
+          "wrapper_entries": 16777216
+        }
+      },
+      "total": {
+        "accumulated_entries": 130023424,
+        "axis_additions": 242745344,
+        "axis_calls": 3704,
+        "gathered_entries": 134217728,
+        "negations": 7864320,
+        "other_additions": 264634368,
+        "pair_input_entries": 121372672,
+        "pair_output_entries": 121372672,
+        "row_walsh_additions": 75890688,
+        "row_walsh_negations": 7864320,
+        "scalar_multiplications": 168165376,
+        "scattered_entries": 62914560,
+        "shift_row_entries": 50331648,
+        "wrapper_entries": 16777216,
+        "zero_filled_entries": 37748736
+      },
+      "verified_entries": 8388608
+    }
+  ],
+  "schema": "finite-fourier-shift-frequency-fusion/v2",
+  "scope": "Logical arithmetic and selected movement counters; not timing, complete traffic, allocator or RSS. Full execution at child width one; identities and call formulas are width-parametric. No saving recursion, cyclic NTT or proof integration.",
+  "script_sha256": "a4cf933b4a7716dbb6585ec63a924a08e8c2a41beecc4b5fb5363af972000dd0",
+  "shift_rows": 4,
+  "sign_basis_checks": 32,
+  "status": "exact_complete_template_no_strict_saving",
+  "structured_result_sha256": "aff2569e258a2a5286df9d3a79596bbb0dd0a26e2fae6074cf9b2cf4afc62f9e",
+  "structured_source_sha256": "e9fec0e3c78a8eb2e3ead0d05fed046ab5ea8b33d7409f924815ae1459e4f285"
+}

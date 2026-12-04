@@ -20,6 +20,8 @@ schedule uses conventional coefficient tiling and FRI power reuse; Native
 remains the default. The dataset is newly generated after exact core-source
 recovery, with all raw samples and current provenance retained.
 
+**Latest paper-derived construction:** the [shift-frequency rank-one inverse](experiments/balanced-multicache/shift-frequency-fusion.md) executes the complete routed program with 3,704 child calls versus the previous 4,912 and direct 2,048. Two full synthetic batches and independent cross-term oracles match exactly. A matching bound rejects the declared three-query separate-endpoint schedule; the seven-query inverse has a spectral certificate only. No strict saving or proving-time improvement follows.
+
 **Balanced multicache:** the [reproducible experiment](experiments/balanced-multicache/README.md) matches 8,388,608 exact outputs in each of three candidates; the best still needs 4,912 child calls versus 2,048 direct. Subsequent owner-confirmed CPU reproduction passed; no paper-derived proof speedup is established. See the [checkpoint](CHECKPOINT.md) for validation scope.
 
 **Earlier finite-construction work:** the [seven-query Hamming repair](docs/paper-hamming-repair.md)
