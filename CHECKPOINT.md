@@ -1,4 +1,50 @@
-# Experiment status: incremental proof savings; paper saving gate not met
+# Experiment status: linear kernels measured; paper saving gate not met
+
+## Latest completed linear-kernel confirmation
+
+The explicit `linear-passes` schedule combines coefficient tiling and shared
+FRI powers. The [new complete-proof study](results/linear-passes.md) observes
+**7.67%/8.72% median warm/fresh-HAL reductions** against SharedPowers at
+65,536 rows and four threads. A separate direct original-CpuHal comparison
+observes **53.16%/50.07% reductions**, or **2.135x warm speedup**.
+These are paired observations, not multiplied historical ratios.
+
+All **360 timed and 51 oracle/warmup proofs** verify. Timed and non-oracle
+warmup seals match original CpuHal exactly; proof size and retained NTT/coset
+field payload are unchanged. Fresh validation passed 56 root tests, 25
+integration executions, formatting and strict all-target Clippy for both
+packages. All seven schedules and the SharedPowers reference have CLI coverage.
+
+The same-source warm-control ratio ranges 0.91799-1.12118.
+The control spread and individual single-thread regressions prevent a robust
+noise-adjusted 5% incremental claim. Native remains the default. The fixed
+18-process protocol completed without further implementation tuning.
+
+Measured source/driver commit:
+`5615ff7db4f9e9fd79a165223e4f3cf06f72ed378dd3060c08ffb4d593ea4f63`.
+The privacy-cleaned public source is [`a358dd7`](https://github.com/Aevumist/finite-fourier-lab/commit/a358dd7826fd5185249d24f21120d36747f6f76b83d091f3db1fc2670fef5af7).
+Rust source, dependency pins, lockfiles, build settings and driver bytes
+are unchanged; Cargo package repository metadata has been normalized.
+The [privacy cleanup note](docs/history-privacy-cleanup.md) explains why
+historical run identifiers and raw fingerprints remain as recorded.
+The [raw study](results/linear-passes-linux-x86_64.json) retains every new sample,
+process order and source/executable fingerprints. The four runtime source
+files were recovered byte-for-byte against recorded hashes; tests and the
+confirmation driver were reconstructed and validated. Previous unpublished raw
+timing files were unavailable and were not reconstructed or reused.
+
+The mathematical track still has **no strict finite saving or paper-derived
+proof speedup**. Three independently checked notes and regenerated certificates
+cover [Walsh-to-cyclic corrections](docs/paper-cyclic-bridge.md),
+[odd-prime and jet screens](docs/paper-odd-prime-screen.md), and
+[binary-carry deformation](docs/paper-carry-bridge.md). They use the pinned native
+forward-root convention where applicable. Carry accounting includes known-zero
+endpoint planes and smaller target height at unchanged packing capacity.
+These results reject specific ordinary implementations, not all Fourier
+circuits. A successful continuation still needs a strictly saving template
+for every child width and a fully costed cyclic-transform route.
+
+## Previous completed shared-powers checkpoint
 
 The new conventional `shared-powers` HAL schedule has a separate
 [complete-proof confirmation](results/shared-powers.md). Relative to the existing
@@ -53,14 +99,14 @@ The historical Native proof series contains 30 independent serial processes, 600
 candidate warmup proofs equal their corresponding verified baseline warmup seal.
 Those historical series retain all raw samples and exact source/build fingerprints.
 
-## Selected implementation and validation
+## Historical shared-powers implementation and validation
 
 The new point-evaluation and measurement changes passed 56 root tests and 13
 integration test executions, formatting, and all-target strict Clippy for both
 packages. The new independent arithmetic tests cover equal/general extension
 points, zero/one/minus-one, reordered and repeated IDs, one/four-thread chunking,
-fallbacks, and invalid-input rejection before output mutation. All four schedules
-are covered by complete-proof rejection and exact-seal tests. The separate profiler
+fallbacks, and invalid-input rejection before output mutation. The four schedules
+available in that historical checkpoint are covered by complete-proof rejection and exact-seal tests. The separate profiler
 keeps instrumentation out of ordinary benchmark timings.
 
 The preceding finite-template change passed 56 root Rust tests, formatting, and
@@ -75,10 +121,13 @@ or dependency was changed for that finite-template research step.
 
 The [integration package](integration/README.md) uses the actual pinned prover
 and verifier, including Merkle commitments and DEEP/FRI. The candidate HAL is
-selectable as Native, Fused, coset-only or shared powers. Native/Fused preserve upstream native
+selectable as Native, Fused, coset-only, shared powers, parallel mixing, FRI powers
+or combined linear passes. Native/Fused preserve upstream native
 ordering and row-parallel expansion/evaluation boundaries. Coset-only delegates
 both NTT operations entirely to unmodified CpuHal.
 Shared powers keeps the Native NTT path and changes arbitrary point evaluation.
+The three linear-work schedules build on it and replace their declared mixing
+and/or FRI operations. Current validation appears at the top of this file.
 
 Native is selected from its clear pipeline result and confirmed complete-proof
 improvement over upstream. The proof ablations do not establish a robust 5%

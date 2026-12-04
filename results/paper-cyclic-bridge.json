@@ -1,0 +1,730 @@
+{
+  "schema_version": 1,
+  "provenance": {
+    "script_sha256": "616a1fad065412b5ff5c74d9d070e8c9f6329d0b13cc0ed802562ab0d27b43cf",
+    "repository_revision_at_run": "64125df62fe61866915c4a66676204eb267fa348aa7f457535b05cb4cc533478",
+    "paper_revision": "3344da59991ed94f9ba711217b29c1d760badfa6",
+    "field_modulus": 2013265921
+  },
+  "scope": "exact no-jet bridge; no speedup or optimality claim",
+  "sources": {
+    "native": "src/radix4.rs, NativeNtt::forward_dit",
+    "HAL_shape": "integration/src/hal.rs",
+    "paper_shear_word": "https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/preprints/The-logarithmic-exponent-of-finite-Fourier-transforms-November-24-2026/build/layers.tex#L20-L104",
+    "paper_query_arity": "https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/preprints/The-logarithmic-exponent-of-finite-Fourier-transforms-November-24-2026/build/kernel.tex#L48-L74"
+  },
+  "native_root_chain_oracle": {
+    "source": "risc0-core 3.0.2, RootsOfUnity::ROU_FWD",
+    "entries_checked": 28,
+    "maximum_log_n": 27,
+    "top_root": 137,
+    "root_formula": "137^(2^(27-log_n)) mod p",
+    "forward_roots": [
+      1,
+      2013265920,
+      284861408,
+      1801542727,
+      567209306,
+      740045640,
+      918899846,
+      1881002012,
+      1453957774,
+      65325759,
+      1538055801,
+      515192888,
+      483885487,
+      157393079,
+      1695124103,
+      2005211659,
+      1540072241,
+      88064245,
+      1542985445,
+      1269900459,
+      1461624142,
+      825701067,
+      682402162,
+      1311873874,
+      1164520853,
+      352275361,
+      18769,
+      137
+    ]
+  },
+  "complete_transform_oracles": [
+    {
+      "bits": 1,
+      "basis_vectors": 2,
+      "native": {
+        "adds": 2,
+        "muls": 0
+      },
+      "corrections": {
+        "adds": 0,
+        "muls": 0
+      },
+      "remaining_total_Walsh_operation_budget": 2
+    },
+    {
+      "bits": 2,
+      "basis_vectors": 4,
+      "native": {
+        "adds": 8,
+        "muls": 1
+      },
+      "corrections": {
+        "adds": 3,
+        "muls": 1
+      },
+      "remaining_total_Walsh_operation_budget": 5
+    },
+    {
+      "bits": 3,
+      "basis_vectors": 8,
+      "native": {
+        "adds": 24,
+        "muls": 5
+      },
+      "corrections": {
+        "adds": 15,
+        "muls": 5
+      },
+      "remaining_total_Walsh_operation_budget": 9
+    },
+    {
+      "bits": 4,
+      "basis_vectors": 16,
+      "native": {
+        "adds": 64,
+        "muls": 17
+      },
+      "corrections": {
+        "adds": 51,
+        "muls": 17
+      },
+      "remaining_total_Walsh_operation_budget": 13
+    },
+    {
+      "bits": 5,
+      "basis_vectors": 32,
+      "native": {
+        "adds": 160,
+        "muls": 49
+      },
+      "corrections": {
+        "adds": 147,
+        "muls": 49
+      },
+      "remaining_total_Walsh_operation_budget": 13
+    },
+    {
+      "bits": 6,
+      "basis_vectors": 64,
+      "native": {
+        "adds": 384,
+        "muls": 129
+      },
+      "corrections": {
+        "adds": 387,
+        "muls": 129
+      },
+      "remaining_total_Walsh_operation_budget": -3
+    }
+  ],
+  "expanded_transform_oracles": [
+    {
+      "input_bits": 1,
+      "expand_bits": 1,
+      "basis_vectors_checked_against_dense_DFT": 2,
+      "Walsh_entries": 2,
+      "correction_entries": 4,
+      "native": {
+        "adds": 4,
+        "muls": 1
+      },
+      "corrections": {
+        "adds": 3,
+        "muls": 1
+      }
+    },
+    {
+      "input_bits": 1,
+      "expand_bits": 2,
+      "basis_vectors_checked_against_dense_DFT": 2,
+      "Walsh_entries": 2,
+      "correction_entries": 8,
+      "native": {
+        "adds": 8,
+        "muls": 3
+      },
+      "corrections": {
+        "adds": 9,
+        "muls": 3
+      }
+    },
+    {
+      "input_bits": 2,
+      "expand_bits": 1,
+      "basis_vectors_checked_against_dense_DFT": 4,
+      "Walsh_entries": 4,
+      "correction_entries": 8,
+      "native": {
+        "adds": 16,
+        "muls": 5
+      },
+      "corrections": {
+        "adds": 15,
+        "muls": 5
+      }
+    },
+    {
+      "input_bits": 2,
+      "expand_bits": 2,
+      "basis_vectors_checked_against_dense_DFT": 4,
+      "Walsh_entries": 4,
+      "correction_entries": 16,
+      "native": {
+        "adds": 32,
+        "muls": 13
+      },
+      "corrections": {
+        "adds": 39,
+        "muls": 13
+      }
+    },
+    {
+      "input_bits": 3,
+      "expand_bits": 1,
+      "basis_vectors_checked_against_dense_DFT": 8,
+      "Walsh_entries": 8,
+      "correction_entries": 16,
+      "native": {
+        "adds": 48,
+        "muls": 17
+      },
+      "corrections": {
+        "adds": 51,
+        "muls": 17
+      }
+    },
+    {
+      "input_bits": 3,
+      "expand_bits": 2,
+      "basis_vectors_checked_against_dense_DFT": 8,
+      "Walsh_entries": 8,
+      "correction_entries": 32,
+      "native": {
+        "adds": 96,
+        "muls": 41
+      },
+      "corrections": {
+        "adds": 123,
+        "muls": 41
+      }
+    },
+    {
+      "input_bits": 4,
+      "expand_bits": 1,
+      "basis_vectors_checked_against_dense_DFT": 16,
+      "Walsh_entries": 16,
+      "correction_entries": 32,
+      "native": {
+        "adds": 128,
+        "muls": 49
+      },
+      "corrections": {
+        "adds": 147,
+        "muls": 49
+      }
+    },
+    {
+      "input_bits": 4,
+      "expand_bits": 2,
+      "basis_vectors_checked_against_dense_DFT": 16,
+      "Walsh_entries": 16,
+      "correction_entries": 64,
+      "native": {
+        "adds": 256,
+        "muls": 113
+      },
+      "corrections": {
+        "adds": 339,
+        "muls": 113
+      }
+    },
+    {
+      "input_bits": 5,
+      "expand_bits": 1,
+      "basis_vectors_checked_against_dense_DFT": 32,
+      "Walsh_entries": 32,
+      "correction_entries": 64,
+      "native": {
+        "adds": 320,
+        "muls": 129
+      },
+      "corrections": {
+        "adds": 387,
+        "muls": 129
+      }
+    },
+    {
+      "input_bits": 5,
+      "expand_bits": 2,
+      "basis_vectors_checked_against_dense_DFT": 32,
+      "Walsh_entries": 32,
+      "correction_entries": 128,
+      "native": {
+        "adds": 640,
+        "muls": 289
+      },
+      "corrections": {
+        "adds": 867,
+        "muls": 289
+      }
+    }
+  ],
+  "grouped_stage_oracles": [
+    {
+      "first_stage": 0,
+      "width": 1,
+      "dense_synthetic_vectors_checked": 1,
+      "spectator_boundary_muls": 0,
+      "internal_correction_muls": 0,
+      "original_muls": 0
+    },
+    {
+      "first_stage": 0,
+      "width": 2,
+      "dense_synthetic_vectors_checked": 1,
+      "spectator_boundary_muls": 0,
+      "internal_correction_muls": 2,
+      "original_muls": 2
+    },
+    {
+      "first_stage": 0,
+      "width": 3,
+      "dense_synthetic_vectors_checked": 1,
+      "spectator_boundary_muls": 0,
+      "internal_correction_muls": 10,
+      "original_muls": 10
+    },
+    {
+      "first_stage": 0,
+      "width": 4,
+      "dense_synthetic_vectors_checked": 1,
+      "spectator_boundary_muls": 0,
+      "internal_correction_muls": 34,
+      "original_muls": 34
+    },
+    {
+      "first_stage": 0,
+      "width": 5,
+      "dense_synthetic_vectors_checked": 1,
+      "spectator_boundary_muls": 0,
+      "internal_correction_muls": 98,
+      "original_muls": 98
+    },
+    {
+      "first_stage": 1,
+      "width": 1,
+      "dense_synthetic_vectors_checked": 1,
+      "spectator_boundary_muls": 2,
+      "internal_correction_muls": 0,
+      "original_muls": 2
+    },
+    {
+      "first_stage": 1,
+      "width": 2,
+      "dense_synthetic_vectors_checked": 1,
+      "spectator_boundary_muls": 6,
+      "internal_correction_muls": 4,
+      "original_muls": 10
+    },
+    {
+      "first_stage": 1,
+      "width": 3,
+      "dense_synthetic_vectors_checked": 1,
+      "spectator_boundary_muls": 14,
+      "internal_correction_muls": 20,
+      "original_muls": 34
+    },
+    {
+      "first_stage": 1,
+      "width": 4,
+      "dense_synthetic_vectors_checked": 1,
+      "spectator_boundary_muls": 30,
+      "internal_correction_muls": 68,
+      "original_muls": 98
+    },
+    {
+      "first_stage": 1,
+      "width": 5,
+      "dense_synthetic_vectors_checked": 1,
+      "spectator_boundary_muls": 62,
+      "internal_correction_muls": 196,
+      "original_muls": 258
+    },
+    {
+      "first_stage": 2,
+      "width": 1,
+      "dense_synthetic_vectors_checked": 1,
+      "spectator_boundary_muls": 6,
+      "internal_correction_muls": 0,
+      "original_muls": 6
+    },
+    {
+      "first_stage": 2,
+      "width": 2,
+      "dense_synthetic_vectors_checked": 1,
+      "spectator_boundary_muls": 18,
+      "internal_correction_muls": 8,
+      "original_muls": 26
+    },
+    {
+      "first_stage": 2,
+      "width": 3,
+      "dense_synthetic_vectors_checked": 1,
+      "spectator_boundary_muls": 42,
+      "internal_correction_muls": 40,
+      "original_muls": 82
+    },
+    {
+      "first_stage": 2,
+      "width": 4,
+      "dense_synthetic_vectors_checked": 1,
+      "spectator_boundary_muls": 90,
+      "internal_correction_muls": 136,
+      "original_muls": 226
+    },
+    {
+      "first_stage": 2,
+      "width": 5,
+      "dense_synthetic_vectors_checked": 1,
+      "spectator_boundary_muls": 186,
+      "internal_correction_muls": 392,
+      "original_muls": 578
+    },
+    {
+      "first_stage": 3,
+      "width": 1,
+      "dense_synthetic_vectors_checked": 1,
+      "spectator_boundary_muls": 14,
+      "internal_correction_muls": 0,
+      "original_muls": 14
+    },
+    {
+      "first_stage": 3,
+      "width": 2,
+      "dense_synthetic_vectors_checked": 1,
+      "spectator_boundary_muls": 42,
+      "internal_correction_muls": 16,
+      "original_muls": 58
+    },
+    {
+      "first_stage": 3,
+      "width": 3,
+      "dense_synthetic_vectors_checked": 1,
+      "spectator_boundary_muls": 98,
+      "internal_correction_muls": 80,
+      "original_muls": 178
+    },
+    {
+      "first_stage": 3,
+      "width": 4,
+      "dense_synthetic_vectors_checked": 1,
+      "spectator_boundary_muls": 210,
+      "internal_correction_muls": 272,
+      "original_muls": 482
+    },
+    {
+      "first_stage": 3,
+      "width": 5,
+      "dense_synthetic_vectors_checked": 1,
+      "spectator_boundary_muls": 434,
+      "internal_correction_muls": 784,
+      "original_muls": 1218
+    }
+  ],
+  "explicit_shear_word": {
+    "identity": "U=D0 H D1 H D2 H D3",
+    "diagonals_as_rationals": [
+      [
+        "3/8",
+        "-5/8"
+      ],
+      [
+        "1",
+        "2"
+      ],
+      [
+        "1",
+        "1/3"
+      ],
+      [
+        "1",
+        "4/5"
+      ]
+    ],
+    "basis_vectors_checked": 126,
+    "tensor_bridge": "three full Walsh transforms plus four diagonal layers",
+    "ordinary_tensor_shear_adds": "j*2^(j-1)",
+    "necessary_Walsh_fraction_ignoring_diagonals": "less than 1/6 of ordinary Walsh additions"
+  },
+  "practical_costs": [
+    {
+      "bits": 13,
+      "n": 8192,
+      "native_adds": 106496,
+      "native_twiddle_muls": 45057,
+      "correction_adds_before_Walsh": 135171,
+      "correction_over_native_add_ratio": "135171/106496",
+      "fourfold_expansion": {
+        "Walsh_entries": 8192,
+        "correction_entries": 32768,
+        "native_adds": 425984,
+        "native_twiddle_muls": 204801,
+        "correction_adds_before_Walsh": 614403
+      }
+    },
+    {
+      "bits": 14,
+      "n": 16384,
+      "native_adds": 229376,
+      "native_twiddle_muls": 98305,
+      "correction_adds_before_Walsh": 294915,
+      "correction_over_native_add_ratio": "294915/229376",
+      "fourfold_expansion": {
+        "Walsh_entries": 16384,
+        "correction_entries": 65536,
+        "native_adds": 917504,
+        "native_twiddle_muls": 442369,
+        "correction_adds_before_Walsh": 1327107
+      }
+    },
+    {
+      "bits": 15,
+      "n": 32768,
+      "native_adds": 491520,
+      "native_twiddle_muls": 212993,
+      "correction_adds_before_Walsh": 638979,
+      "correction_over_native_add_ratio": "212993/163840",
+      "fourfold_expansion": {
+        "Walsh_entries": 32768,
+        "correction_entries": 131072,
+        "native_adds": 1966080,
+        "native_twiddle_muls": 950273,
+        "correction_adds_before_Walsh": 2850819
+      }
+    },
+    {
+      "bits": 16,
+      "n": 65536,
+      "native_adds": 1048576,
+      "native_twiddle_muls": 458753,
+      "correction_adds_before_Walsh": 1376259,
+      "correction_over_native_add_ratio": "1376259/1048576",
+      "fourfold_expansion": {
+        "Walsh_entries": 65536,
+        "correction_entries": 262144,
+        "native_adds": 4194304,
+        "native_twiddle_muls": 2031617,
+        "correction_adds_before_Walsh": 6094851
+      }
+    },
+    {
+      "bits": 17,
+      "n": 131072,
+      "native_adds": 2228224,
+      "native_twiddle_muls": 983041,
+      "correction_adds_before_Walsh": 2949123,
+      "correction_over_native_add_ratio": "2949123/2228224",
+      "fourfold_expansion": {
+        "Walsh_entries": 131072,
+        "correction_entries": 524288,
+        "native_adds": 8912896,
+        "native_twiddle_muls": 4325377,
+        "correction_adds_before_Walsh": 12976131
+      }
+    },
+    {
+      "bits": 18,
+      "n": 262144,
+      "native_adds": 4718592,
+      "native_twiddle_muls": 2097153,
+      "correction_adds_before_Walsh": 6291459,
+      "correction_over_native_add_ratio": "699051/524288",
+      "fourfold_expansion": {
+        "Walsh_entries": 262144,
+        "correction_entries": 1048576,
+        "native_adds": 18874368,
+        "native_twiddle_muls": 9175041,
+        "correction_adds_before_Walsh": 27525123
+      }
+    }
+  ],
+  "manuscript_four_coordinate_word": [
+    {
+      "shear_bits_j": 13,
+      "word_tensor_power_r": 6,
+      "tensor_word_coordinates": 4096,
+      "remaining_U_factor_for_odd_j": 1,
+      "max_Walsh_bits": 6,
+      "blocks_by_Walsh_bits": [
+        {
+          "Walsh_bits": 0,
+          "multiplicity": 64,
+          "volume_fraction": "1/64"
+        },
+        {
+          "Walsh_bits": 1,
+          "multiplicity": 192,
+          "volume_fraction": "3/32"
+        },
+        {
+          "Walsh_bits": 2,
+          "multiplicity": 240,
+          "volume_fraction": "15/64"
+        },
+        {
+          "Walsh_bits": 3,
+          "multiplicity": 160,
+          "volume_fraction": "5/16"
+        },
+        {
+          "Walsh_bits": 4,
+          "multiplicity": 60,
+          "volume_fraction": "15/64"
+        },
+        {
+          "Walsh_bits": 5,
+          "multiplicity": 12,
+          "volume_fraction": "3/32"
+        },
+        {
+          "Walsh_bits": 6,
+          "multiplicity": 1,
+          "volume_fraction": "1/64"
+        }
+      ]
+    },
+    {
+      "shear_bits_j": 16,
+      "word_tensor_power_r": 8,
+      "tensor_word_coordinates": 65536,
+      "remaining_U_factor_for_odd_j": 0,
+      "max_Walsh_bits": 8,
+      "blocks_by_Walsh_bits": [
+        {
+          "Walsh_bits": 0,
+          "multiplicity": 256,
+          "volume_fraction": "1/256"
+        },
+        {
+          "Walsh_bits": 1,
+          "multiplicity": 1024,
+          "volume_fraction": "1/32"
+        },
+        {
+          "Walsh_bits": 2,
+          "multiplicity": 1792,
+          "volume_fraction": "7/64"
+        },
+        {
+          "Walsh_bits": 3,
+          "multiplicity": 1792,
+          "volume_fraction": "7/32"
+        },
+        {
+          "Walsh_bits": 4,
+          "multiplicity": 1120,
+          "volume_fraction": "35/128"
+        },
+        {
+          "Walsh_bits": 5,
+          "multiplicity": 448,
+          "volume_fraction": "7/32"
+        },
+        {
+          "Walsh_bits": 6,
+          "multiplicity": 112,
+          "volume_fraction": "7/64"
+        },
+        {
+          "Walsh_bits": 7,
+          "multiplicity": 16,
+          "volume_fraction": "1/32"
+        },
+        {
+          "Walsh_bits": 8,
+          "multiplicity": 1,
+          "volume_fraction": "1/256"
+        }
+      ]
+    },
+    {
+      "shear_bits_j": 18,
+      "word_tensor_power_r": 9,
+      "tensor_word_coordinates": 262144,
+      "remaining_U_factor_for_odd_j": 0,
+      "max_Walsh_bits": 9,
+      "blocks_by_Walsh_bits": [
+        {
+          "Walsh_bits": 0,
+          "multiplicity": 512,
+          "volume_fraction": "1/512"
+        },
+        {
+          "Walsh_bits": 1,
+          "multiplicity": 2304,
+          "volume_fraction": "9/512"
+        },
+        {
+          "Walsh_bits": 2,
+          "multiplicity": 4608,
+          "volume_fraction": "9/128"
+        },
+        {
+          "Walsh_bits": 3,
+          "multiplicity": 5376,
+          "volume_fraction": "21/128"
+        },
+        {
+          "Walsh_bits": 4,
+          "multiplicity": 4032,
+          "volume_fraction": "63/256"
+        },
+        {
+          "Walsh_bits": 5,
+          "multiplicity": 2016,
+          "volume_fraction": "63/256"
+        },
+        {
+          "Walsh_bits": 6,
+          "multiplicity": 672,
+          "volume_fraction": "21/128"
+        },
+        {
+          "Walsh_bits": 7,
+          "multiplicity": 144,
+          "volume_fraction": "9/128"
+        },
+        {
+          "Walsh_bits": 8,
+          "multiplicity": 18,
+          "volume_fraction": "9/512"
+        },
+        {
+          "Walsh_bits": 9,
+          "multiplicity": 1,
+          "volume_fraction": "1/512"
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "This proves exact identities and costs for displayed schedules, not minimal cyclic-NTT complexity.",
+    "Arithmetic counts are application-only, with constants already available; no setup, memory or runtime claim is made.",
+    "A different fused correction circuit or different global bridge could have different costs.",
+    "Walsh template mixing, packing, batch padding, extension and temporary space remain additional costs.",
+    "The direct bridge itself needs no field extension, no extra address dimension and O(1) in-place scalar scratch."
+  ]
+}

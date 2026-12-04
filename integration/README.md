@@ -20,9 +20,9 @@ separate public product list.
 ## Candidate schedules
 
 By default, a run compares unmodified `CpuHal<BabyBear>` against one selected
-candidate. `--reference native` instead measures incremental changes against the
-existing optimized Native HAL. The independent upstream seal and verifier remain
-the correctness oracle in either case.
+candidate. `--reference native` or `--reference shared-powers` instead measures
+incremental changes against the corresponding optimized HAL. The independent
+upstream seal and verifier remain the correctness oracle for every reference.
 All candidates cache bit-reversed powers of three for the coset shift.
 
 | `--schedule` | Native forward/inverse transforms | Purpose |
@@ -31,6 +31,9 @@ All candidates cache bit-reversed powers of three for the coset shift.
 | `fused` | Reusable `Radix4Ntt` fused-stage plans | Alternative transform schedule |
 | `coset-only` | Unmodified `CpuHal` methods, with no NTT plans | Isolate coset-factor reuse |
 | `shared-powers` | Reusable `NativeNtt` radix-2 plans | Share a local powers table for equal-point polynomial evaluation; otherwise use Horner |
+| `parallel-mix` | Same as `shared-powers` | Also tile independent polynomial coefficients for parallel mixing |
+| `fri-powers` | Same as `shared-powers` | Also reuse FRI challenge powers and parallelize independent fold outputs |
+| `linear-passes` | Same as `shared-powers` | Combine coefficient tiling and FRI power reuse |
 
 Native and fused candidates retain upstream native ordering and the two separate
 row-parallel expansion/evaluation stages. Coset-only delegates those entire
@@ -38,13 +41,17 @@ methods to upstream. Shared powers retains the Native transform implementation
 and changes only arbitrary point evaluation: at least two equal points and
 length at least 1,024 use a bounded parallel local powers table. It adds `16n`
 temporary field bytes per eligible call, without retaining the table across calls.
-Every other HAL operation is unchanged. The same fixed
-Rayon pool runs both backends. Extension-field NTTs in this prover are already
+The three linear-work schedules build on SharedPowers and replace their declared
+mixing and/or FRI operations. Coefficient tiles preserve input accumulation order
+and existing output values. The FRI helper builds one sixteen-entry challenge
+power array per call, preserves the upstream bit-reversed fold layout, and
+processes disjoint output planes together. No challenge state persists across
+calls. The same fixed Rayon pool runs both backends. Extension-field NTTs in this prover are already
 represented by four base-field rows. Candidate selection is an experimental
 setting; this package alone does not establish a performance winner.
 
 Every measured seal is verified and required to match the upstream seal exactly.
-All four candidates are covered by tests that reject a wrong operand commitment,
+All seven candidates are covered by tests that reject a wrong operand commitment,
 a wrong trace length, a modified seal and an invalid product. A match covers both
 proof bytes and proof size; no smaller-proof claim follows from an equivalent
 kernel.
@@ -73,6 +80,22 @@ To measure the new point-evaluation optimization against the current Native
 implementation, use `--schedule shared-powers --reference native`. Native remains
 the default because small multithreaded results are variable. To measure the same
 candidate directly against the original implementation, use `--reference upstream`.
+
+Use `--schedule linear-passes --reference shared-powers` for the combined linear
+work, or select `parallel-mix` and `fri-powers` for component controls. The
+SharedPowers reference keeps the original mixing and FRI implementations in the
+same executable. A reproducible three-round, eighteen-process confirmation
+across four workload configurations, a same-source control and an
+original-upstream comparison is:
+
+```sh
+# From the repository root, after building the integration release binaries:
+python3 scripts/confirm_linear_passes.py --output results/my-linear-study.json
+```
+
+The driver runs serially and records every raw sample plus source and executable
+fingerprints. See the [linear-passes report](../results/linear-passes.md) for the
+current measurement, limits and newly generated evidence.
 
 Warm timing follows one complete proof per backend. Cold timing constructs a new
 HAL for every proof and includes all on-demand plan/coset construction. Both

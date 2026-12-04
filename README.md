@@ -9,6 +9,17 @@ Both experiments use the same pinned BabyBear arithmetic and exact comparisons.
 
 This is an independent project, unaffiliated with OpenAI, RISC Zero, or Succinct.
 
+**Latest linear-kernel measurements:** the [new confirmation series](results/linear-passes.md)
+observes **7.67% less warm proving time** and **8.72% less fresh-HAL time**
+than SharedPowers at 65,536 rows with four threads. A separate original-CpuHal
+comparison observes **53.16% less warm time (2.135x speedup)**. All 360 timed
+proofs and 51 oracle/warmup proofs verify; every non-oracle seal matches exactly.
+Same-source controls are noisy, so these are descriptive measurements rather
+than a robust noise-adjusted 5% incremental claim. The explicit `linear-passes`
+schedule uses conventional coefficient tiling and FRI power reuse; Native
+remains the default. The dataset is newly generated after exact core-source
+recovery, with all raw samples and current provenance retained.
+
 **Current finite-template result:** three [exact five-query implementations](docs/routed-template.md)
 use one-check first-order repair and fused whole correction. The default
 common-partial-basis control needs **808 shorter-axis calls and 9,046,016 field operations**, including
@@ -19,7 +30,11 @@ so none passes the saving gate. The two recurrence variants are ordinary-kernel
 controls, and these are operation counts, not runtime speedups. See the
 [factorization and model limits](docs/predictor-factorization.md) and
 [joint endpoint costs and preprocessing limits](docs/endpoint-sharing.md).
-Saving recursion and the cyclic-NTT bridge remain unfinished.
+Saving recursion and a useful cyclic-NTT bridge remain unfinished. Exact checks
+now document a [Walsh-to-cyclic correction bridge](docs/paper-cyclic-bridge.md),
+[odd-prime and jet-packing screens](docs/paper-odd-prime-screen.md), and a
+[binary-carry deformation bridge](docs/paper-carry-bridge.md). Their identities
+and declared cost models do not supply a strict saving or proof-time gain.
 
 **Confirmed complete-proof result:** the [synthetic STARK series](results/stark.md)
 finds 1.50x–1.77x median warm speedups and 1.47x–1.75x fresh-HAL speedups across
@@ -27,7 +42,7 @@ six Native workload/thread configurations. All 600 timed proofs verify and match
 the upstream seal exactly; proof size is unchanged. This measures a complete
 synthetic core STARK, not zkVM execution or an application proof.
 
-**New incremental proof result:** the [shared-powers study](results/shared-powers.md)
+**Previous incremental proof result:** the [shared-powers study](results/shared-powers.md)
 measures an additional 7.58% warm time reduction over Native at 65,536 rows with
 one thread, and 5.50% with four threads. The four-thread fresh-HAL reduction is
 11.96%. A direct fresh comparison with original CpuHal measures 1.819x warm
@@ -38,7 +53,8 @@ so `shared-powers` is explicit and Native remains the default.
 The [native-order polynomial pipeline](results/pipeline.md) separately measures
 4.95x–5.63x speedups across three sizes and three serial processes. Native beats
 fused radix-4 throughout that pipeline series. The [STARK integration](integration/README.md)
-retains Native, Fused, coset-only and shared-powers schedules for comparison. See
+retains Native, Fused, coset-only, shared-powers and three linear-work schedules
+for comparison. See
 [the current checkpoint](CHECKPOINT.md) for validation and remaining work.
 
 The [reusable-plan comparison](results/planned.md) found a **3.27x–3.44x warm
@@ -59,11 +75,13 @@ for the missing steps and a reproducible, bounded parameter screen.
 - Native-order radix-2 and fused radix-4 plans with skipped expansion levels,
   plus a five-variant complete polynomial-pipeline comparator.
 - Genuine synthetic STARK generation and verification through the pinned CPU
-  HAL, with four selectable candidates and an explicit Native/upstream reference
+  HAL, with seven selectable candidates and explicit SharedPowers/Native/upstream references
   in fixed Rayon pools, plus a separate method-level locating profiler.
 - A reusable, forward-only Newton–Toeplitz research control.
 - A complete one-level five-query Walsh template with actual shared routing,
   exact arithmetic/storage accounting, and a separate strict recursion-budget checker.
+- Exact cyclic-bridge, odd-prime and binary-carry certificates with explicitly
+  scoped cost models and reproducible JSON reports.
 - Dense-DFT, basis-vector, larger differential, convolution, and input-validation tests.
 - A serial-batch benchmark with raw samples, setup cost, warm/cold application
   timings, logical buffer sizes, and a radix-2 operation-count model.

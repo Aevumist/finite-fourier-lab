@@ -1,0 +1,2908 @@
+{
+  "schema": "finite-fourier-lab/linear-passes-confirmation-v1",
+  "status": "complete",
+  "started_at_utc": "2026-12-04T04:08:14Z",
+  "finished_at_utc": "2026-12-04T04:09:04Z",
+  "evidence_origin": "NEW evidence recorded after exact core-source recovery. Old raw measurements are unavailable and are not included, reconstructed, or reused in this dataset.",
+  "scope": "Complete public synthetic core STARK proofs; conventional linear kernels. No paper-derived saving, zkVM, application, recursion, Groth16, proof-size reduction, or hardware-independent speed claim.",
+  "source_identity": "Source hashes identify measured working-tree bytes; Git HEAD records ancestry and may precede uncommitted recovered source. Script and executable have independent hashes.",
+  "protocol": {
+    "rounds": 3,
+    "processes_per_round": 6,
+    "expected_processes": 18,
+    "paired_samples_per_warm_or_fresh_group": 5,
+    "seed": 20261203,
+    "cases": [
+      {
+        "case_id": "shared-powers-control-log16-t4",
+        "config": {
+          "log_n": 16,
+          "repeats": 5,
+          "threads": 4,
+          "seed": 20261203,
+          "schedule": "shared-powers",
+          "reference": "shared-powers"
+        }
+      },
+      {
+        "case_id": "linear-passes-shared-log13-t1",
+        "config": {
+          "log_n": 13,
+          "repeats": 5,
+          "threads": 1,
+          "seed": 20261203,
+          "schedule": "linear-passes",
+          "reference": "shared-powers"
+        }
+      },
+      {
+        "case_id": "linear-passes-shared-log13-t4",
+        "config": {
+          "log_n": 13,
+          "repeats": 5,
+          "threads": 4,
+          "seed": 20261203,
+          "schedule": "linear-passes",
+          "reference": "shared-powers"
+        }
+      },
+      {
+        "case_id": "linear-passes-shared-log16-t1",
+        "config": {
+          "log_n": 16,
+          "repeats": 5,
+          "threads": 1,
+          "seed": 20261203,
+          "schedule": "linear-passes",
+          "reference": "shared-powers"
+        }
+      },
+      {
+        "case_id": "linear-passes-shared-log16-t4",
+        "config": {
+          "log_n": 16,
+          "repeats": 5,
+          "threads": 4,
+          "seed": 20261203,
+          "schedule": "linear-passes",
+          "reference": "shared-powers"
+        }
+      },
+      {
+        "case_id": "linear-passes-upstream-log16-t4",
+        "config": {
+          "log_n": 16,
+          "repeats": 5,
+          "threads": 4,
+          "seed": 20261203,
+          "schedule": "linear-passes",
+          "reference": "upstream"
+        }
+      }
+    ],
+    "round_orders": [
+      [
+        "shared-powers-control-log16-t4",
+        "linear-passes-shared-log13-t1",
+        "linear-passes-shared-log13-t4",
+        "linear-passes-shared-log16-t1",
+        "linear-passes-shared-log16-t4",
+        "linear-passes-upstream-log16-t4"
+      ],
+      [
+        "linear-passes-shared-log13-t1",
+        "linear-passes-shared-log13-t4",
+        "linear-passes-shared-log16-t1",
+        "linear-passes-shared-log16-t4",
+        "linear-passes-upstream-log16-t4",
+        "shared-powers-control-log16-t4"
+      ],
+      [
+        "linear-passes-shared-log13-t4",
+        "linear-passes-shared-log16-t1",
+        "linear-passes-shared-log16-t4",
+        "linear-passes-upstream-log16-t4",
+        "shared-powers-control-log16-t4",
+        "linear-passes-shared-log13-t1"
+      ]
+    ],
+    "execution": "Serial processes; rotate case order by one position each round. The executable alternates candidate/reference order within each warm and fresh-HAL group. No search, tuning, early success stopping, or favorable-sample selection.",
+    "statistics": "Candidate/reference median proof-time ratio within each process, followed by median and descriptive range of three process ratios. Ranges are not confidence intervals. Actual median-ratio pairs use one real process, never separately aggregated durations. Fresh HAL does not mean flushed CPU caches. Self-control measures noise, not an optimization."
+  },
+  "provenance": {
+    "git_head": "5615ff7db4f9e9fd79a165223e4f3cf06f72ed378dd3060c08ffb4d593ea4f63",
+    "source_sha256": {
+      "Cargo.lock": "bf0f1f64db5d9bf1fa41b020d5f0ca4b24f33bd4a6a44b02e6046732ba8791f9",
+      "Cargo.toml": "e22d15ca0e7b19f76290b90492c292f086b17ab6023d2131fec401b7c5bdb7f1",
+      "build.rs": "552aecdfd3f0abc6e6fd7ebef01d53c55dc186f8d9fcebb3f8d286298b3a4b67",
+      "build_support/rustc_version.rs": "b98c6b5531e179a107e302d5f682ff692f699e767fd6ca76affbb9e3bf520d95",
+      "integration/Cargo.lock": "9efa61a17045a391c7fab9268bbea0e442ce8bcb52279ceb1432a1ee618862db",
+      "integration/Cargo.toml": "6c5b528fb3a7f089fdba3a90364c8ed87c1db9c477731fe13efa2df771a310bd",
+      "integration/build.rs": "bfe37994e8a09a994594a2b1b84aec70a51328807d21260684a6e2176cd851ad",
+      "integration/src/bin/stark-profile.rs": "826c3b5b40962c8bdf0c5ddb0d063434e639db5824f828d278286005f2fd4d8d",
+      "integration/src/circuit.rs": "d2444478049fffdad13b70774a01a7c103a613b539a697eb592c0a6c41355fde",
+      "integration/src/hal.rs": "ef09ca2fadbc2f7717d5c7a47f762c8ba254b486e2623e811f06a159b9c41d93",
+      "integration/src/linear.rs": "b47d24ead5f9982bab608e3c03ec89bb0824a6bf49b4ca97a9caab526a7cad42",
+      "integration/src/main.rs": "595666a436dccb86067f4c14f2a8b921aa4ed933c0b62e82d3b25b5324838a60",
+      "integration/tests/profile.rs": "71bb9361717590a9f8cada8ec1ff7247066d4dfde3e8d0c91aa948db0560b167",
+      "integration/tests/report.rs": "750677c82b0e515bc6685221f035d14765fde8d2136cf5b893736b2fbaeebb61",
+      "src/bin/ntt-compare.rs": "ae5cde16cd63a1fc04ec9f7de045d9772829d3035de1dcf28c56e69b79b65b74",
+      "src/bin/ntt-costs.rs": "1882e46fadc3607843751d8fd683ad043a46a326b546e6352163f0692a4a0fef",
+      "src/bin/ntt-pipeline.rs": "a533ab6e2125008170804f0f1bb0e7e6a3c3640e9d6cbbc6bef1d9cecaef8813",
+      "src/bin/paper-template.rs": "edc71174b4c10b368cef6a64e80ea850f75e2c5201d5079ab4abb4b28b19637a",
+      "src/lib.rs": "46c7697582bc3961a87641aeaf749b7736b3d50e5826c0dbed431a3d8d8f422c",
+      "src/main.rs": "0de99fd6701a1d4083b00f0065aa3db48713b252d068659780ddbc1d724f4339",
+      "src/paper.rs": "2a2d487818d226f6196ea2b83eb80f4566ee6ea4c5ed709d59eb1f9d6fcffce8",
+      "src/paper_routing.rs": "464f3b93f8f14d7998bee5b3d2bb209acdcb1067d4eb0c1bc2a4f0bf4e43617e",
+      "src/pipeline.rs": "c4a22a5b70b3d761005c6045adc601bdb57a5937e72d3d03c924418685b7cdb2",
+      "src/planned.rs": "c23a20d1ac48bee0d509eb699736aa50f4b9404403e066a3e75e0bae82c06595",
+      "src/radix4.rs": "0d56d302a1ef28204b458333df5f2eda1a6e1d797157c49e1b16befe084dfbe1",
+      "tests/cli.rs": "da2357b0e8fa43544c55ebf4828ec59bedec6f9771c32d5801319aaa53aace57",
+      "tests/comparison_cli.rs": "491903994eb3ecb7413dc8247263d2b8fe7782c2a674e69a44be77d9c70c72cf",
+      "tests/compiler_metadata.rs": "e70bcd39021adf0efef9ab9baaffb16f15b86217298818d15980606bb5020973",
+      "tests/correctness.rs": "86b159b8961f6775df592f8b8add262b76944741892136cf20da1f6332fecb3c",
+      "tests/native.rs": "ee5f6c22d5104c4af8c4b241114dcea8fb4ce2e77541bce16f061fd1bd5ca577",
+      "tests/paper.rs": "b2f9681d0d45b51f49a13cb9814c83d1da6177b3e9408131d839d4ff737990b9",
+      "tests/paper_cli.rs": "fb82b2b6b8e3963220d7024c6343bc53cc6d1eef6e0dbf3698bfe8cd328aa7dc",
+      "tests/pipeline.rs": "7b163a48b4f30fb245b57d6d8ead29eaf78c2a5b72746f10736d18491f32b039",
+      "tests/planned.rs": "622fdd1ffefa9be3992db9e88e35844db68ac252d8fb7ad3830a34d949dc660c",
+      "tests/radix4.rs": "6f94eb6ae40ea5b5ccd85e27f5028825298b6cf2e7e6b5ae4733bfb001f9d104"
+    },
+    "untracked_required_sources": [],
+    "script_sha256": "53e841fb7e90bd3dc73a39d8dcaee641855ce2180495445e19a4bd81b77a2b62",
+    "release_executable_sha256": "e81e68ef80ae3e03129497cbfc2cfda8504cba0b7fb73d178ae3a785a63f54bf"
+  },
+  "platform": {
+    "os": "linux",
+    "architecture": "x86_64"
+  },
+  "processes": [
+    {
+      "round": 1,
+      "position": 1,
+      "case_id": "shared-powers-control-log16-t4",
+      "started_at_utc": "2026-12-04T04:08:14Z",
+      "finished_at_utc": "2026-12-04T04:08:17Z",
+      "report": {
+        "schema": "finite-fourier-lab/synthetic-stark-v3",
+        "scope": "Complete synthetic core STARK seal generated by risc0-zkp 3.0.6 and accepted by its independent verifier; no zkVM execution, recursion, Groth16 wrapping, or zero-knowledge masking claim",
+        "statement": "The committed product column equals the rowwise product of two public deterministic operand columns; operand commitment and trace length independently fixed by the verifier; accumulator column is constrained to zero",
+        "baseline": "Cached NativeNtt transforms and coset factors with conventional shared powers for equal-point evaluation and Horner fallback; local table uses 16n temporary bytes, not retained across calls; not the paper's saving recursion",
+        "candidate": "Cached NativeNtt transforms and coset factors with conventional shared powers for equal-point evaluation and Horner fallback; local table uses 16n temporary bytes, not retained across calls; not the paper's saving recursion",
+        "timing": "ns per complete proof; includes host buffer allocations/copies, commitments, constraint evaluation, DEEP/FRI and seal generation; excludes deterministic fixture generation, expected code-root computation, verification and comparisons; warm uses one prior complete proof per backend; cold includes fresh HAL and on-demand cache construction, excludes final HAL/cache and seal drops; alternating backend order; same Rayon thread count; no cache flushing; separate verification fields time the upstream verifier and fixed-statement check, excluding seal comparisons",
+        "statistics": "All raw samples retained; medians use the middle sorted sample; p10/p90 use sorted[floor((sample_count-1)*p)] and are descriptive, not confidence intervals; with three samples p90 equals the median; speedups are the baseline median divided by the candidate median within this process",
+        "memory": "Retained candidate twiddle/coset field-buffer payload only; excludes maps, Arc/Mutex, allocator overhead, proof buffers and process RSS",
+        "os": "linux",
+        "architecture": "x86_64",
+        "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+        "debug_assertions": false,
+        "config": {
+          "log_n": 16,
+          "repeats": 5,
+          "threads": 4,
+          "seed": 20261203,
+          "schedule": "shared-powers",
+          "reference": "shared-powers"
+        },
+        "proof_bytes": 145764,
+        "exact_seal_match": true,
+        "verified_all_samples": true,
+        "baseline_warm_proof": {
+          "samples_ns": [
+            111682622,
+            122784145,
+            112690128,
+            118898178,
+            126413339
+          ],
+          "median_ns": 118898178,
+          "p10_ns": 111682622,
+          "p90_ns": 122784145
+        },
+        "candidate_warm_proof": {
+          "samples_ns": [
+            111108949,
+            117324981,
+            114625343,
+            115087881,
+            113592374
+          ],
+          "median_ns": 114625343,
+          "p10_ns": 111108949,
+          "p90_ns": 115087881
+        },
+        "baseline_cold_proof": {
+          "samples_ns": [
+            122746603,
+            108097562,
+            105412346,
+            127822961,
+            118739279
+          ],
+          "median_ns": 118739279,
+          "p10_ns": 105412346,
+          "p90_ns": 122746603
+        },
+        "candidate_cold_proof": {
+          "samples_ns": [
+            113683086,
+            118996566,
+            107862427,
+            111942905,
+            110561824
+          ],
+          "median_ns": 111942905,
+          "p10_ns": 107862427,
+          "p90_ns": 113683086
+        },
+        "baseline_warm_verification": {
+          "samples_ns": [
+            1156054,
+            1122333,
+            1117626,
+            1106559,
+            1129264
+          ],
+          "median_ns": 1122333,
+          "p10_ns": 1106559,
+          "p90_ns": 1129264
+        },
+        "candidate_warm_verification": {
+          "samples_ns": [
+            1059358,
+            1124837,
+            1062343,
+            1082132,
+            1075883
+          ],
+          "median_ns": 1075883,
+          "p10_ns": 1059358,
+          "p90_ns": 1082132
+        },
+        "baseline_cold_verification": {
+          "samples_ns": [
+            1183305,
+            1154662,
+            1153871,
+            1109784,
+            1125768
+          ],
+          "median_ns": 1153871,
+          "p10_ns": 1109784,
+          "p90_ns": 1154662
+        },
+        "candidate_cold_verification": {
+          "samples_ns": [
+            1221263,
+            1063534,
+            1068872,
+            1140680,
+            1080310
+          ],
+          "median_ns": 1080310,
+          "p10_ns": 1063534,
+          "p90_ns": 1140680
+        },
+        "warm_speedup": 1.0372765296763387,
+        "cold_speedup": 1.0607128607212757,
+        "candidate_cache_payload_bytes": 3014632
+      }
+    },
+    {
+      "round": 1,
+      "position": 2,
+      "case_id": "linear-passes-shared-log13-t1",
+      "started_at_utc": "2026-12-04T04:08:17Z",
+      "finished_at_utc": "2026-12-04T04:08:18Z",
+      "report": {
+        "schema": "finite-fourier-lab/synthetic-stark-v3",
+        "scope": "Complete synthetic core STARK seal generated by risc0-zkp 3.0.6 and accepted by its independent verifier; no zkVM execution, recursion, Groth16 wrapping, or zero-knowledge masking claim",
+        "statement": "The committed product column equals the rowwise product of two public deterministic operand columns; operand commitment and trace length independently fixed by the verifier; accumulator column is constrained to zero",
+        "baseline": "Cached NativeNtt transforms and coset factors with conventional shared powers for equal-point evaluation and Horner fallback; local table uses 16n temporary bytes, not retained across calls; not the paper's saving recursion",
+        "candidate": "Shared-powers HAL with conventional coefficient-tiled polynomial mixing and shared FRI challenge powers with parallel output chunks; not the paper's saving recursion",
+        "timing": "ns per complete proof; includes host buffer allocations/copies, commitments, constraint evaluation, DEEP/FRI and seal generation; excludes deterministic fixture generation, expected code-root computation, verification and comparisons; warm uses one prior complete proof per backend; cold includes fresh HAL and on-demand cache construction, excludes final HAL/cache and seal drops; alternating backend order; same Rayon thread count; no cache flushing; separate verification fields time the upstream verifier and fixed-statement check, excluding seal comparisons",
+        "statistics": "All raw samples retained; medians use the middle sorted sample; p10/p90 use sorted[floor((sample_count-1)*p)] and are descriptive, not confidence intervals; with three samples p90 equals the median; speedups are the baseline median divided by the candidate median within this process",
+        "memory": "Retained candidate twiddle/coset field-buffer payload only; excludes maps, Arc/Mutex, allocator overhead, proof buffers and process RSS",
+        "os": "linux",
+        "architecture": "x86_64",
+        "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+        "debug_assertions": false,
+        "config": {
+          "log_n": 13,
+          "repeats": 5,
+          "threads": 1,
+          "seed": 20261203,
+          "schedule": "linear-passes",
+          "reference": "shared-powers"
+        },
+        "proof_bytes": 113380,
+        "exact_seal_match": true,
+        "verified_all_samples": true,
+        "baseline_warm_proof": {
+          "samples_ns": [
+            30767447,
+            29984194,
+            31232964,
+            31891352,
+            32513670
+          ],
+          "median_ns": 31232964,
+          "p10_ns": 29984194,
+          "p90_ns": 31891352
+        },
+        "candidate_warm_proof": {
+          "samples_ns": [
+            28959097,
+            29237107,
+            28669080,
+            30150395,
+            34090630
+          ],
+          "median_ns": 29237107,
+          "p10_ns": 28669080,
+          "p90_ns": 30150395
+        },
+        "baseline_cold_proof": {
+          "samples_ns": [
+            34192824,
+            31696028,
+            32613250,
+            32618949,
+            31236104
+          ],
+          "median_ns": 32613250,
+          "p10_ns": 31236104,
+          "p90_ns": 32618949
+        },
+        "candidate_cold_proof": {
+          "samples_ns": [
+            31158786,
+            33701623,
+            31195091,
+            38616848,
+            31040988
+          ],
+          "median_ns": 31195091,
+          "p10_ns": 31040988,
+          "p90_ns": 33701623
+        },
+        "baseline_warm_verification": {
+          "samples_ns": [
+            495528,
+            477030,
+            649380,
+            500745,
+            462388
+          ],
+          "median_ns": 495528,
+          "p10_ns": 462388,
+          "p90_ns": 500745
+        },
+        "candidate_warm_verification": {
+          "samples_ns": [
+            507355,
+            435678,
+            436238,
+            489779,
+            452022
+          ],
+          "median_ns": 452022,
+          "p10_ns": 435678,
+          "p90_ns": 489779
+        },
+        "baseline_cold_verification": {
+          "samples_ns": [
+            453885,
+            520825,
+            486724,
+            437931,
+            461216
+          ],
+          "median_ns": 461216,
+          "p10_ns": 437931,
+          "p90_ns": 486724
+        },
+        "candidate_cold_verification": {
+          "samples_ns": [
+            449678,
+            559093,
+            437801,
+            784613,
+            434956
+          ],
+          "median_ns": 449678,
+          "p10_ns": 434956,
+          "p90_ns": 559093
+        },
+        "warm_speedup": 1.0682645174161725,
+        "cold_speedup": 1.0454609669194426,
+        "candidate_cache_payload_bytes": 376808
+      }
+    },
+    {
+      "round": 1,
+      "position": 3,
+      "case_id": "linear-passes-shared-log13-t4",
+      "started_at_utc": "2026-12-04T04:08:18Z",
+      "finished_at_utc": "2026-12-04T04:08:18Z",
+      "report": {
+        "schema": "finite-fourier-lab/synthetic-stark-v3",
+        "scope": "Complete synthetic core STARK seal generated by risc0-zkp 3.0.6 and accepted by its independent verifier; no zkVM execution, recursion, Groth16 wrapping, or zero-knowledge masking claim",
+        "statement": "The committed product column equals the rowwise product of two public deterministic operand columns; operand commitment and trace length independently fixed by the verifier; accumulator column is constrained to zero",
+        "baseline": "Cached NativeNtt transforms and coset factors with conventional shared powers for equal-point evaluation and Horner fallback; local table uses 16n temporary bytes, not retained across calls; not the paper's saving recursion",
+        "candidate": "Shared-powers HAL with conventional coefficient-tiled polynomial mixing and shared FRI challenge powers with parallel output chunks; not the paper's saving recursion",
+        "timing": "ns per complete proof; includes host buffer allocations/copies, commitments, constraint evaluation, DEEP/FRI and seal generation; excludes deterministic fixture generation, expected code-root computation, verification and comparisons; warm uses one prior complete proof per backend; cold includes fresh HAL and on-demand cache construction, excludes final HAL/cache and seal drops; alternating backend order; same Rayon thread count; no cache flushing; separate verification fields time the upstream verifier and fixed-statement check, excluding seal comparisons",
+        "statistics": "All raw samples retained; medians use the middle sorted sample; p10/p90 use sorted[floor((sample_count-1)*p)] and are descriptive, not confidence intervals; with three samples p90 equals the median; speedups are the baseline median divided by the candidate median within this process",
+        "memory": "Retained candidate twiddle/coset field-buffer payload only; excludes maps, Arc/Mutex, allocator overhead, proof buffers and process RSS",
+        "os": "linux",
+        "architecture": "x86_64",
+        "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+        "debug_assertions": false,
+        "config": {
+          "log_n": 13,
+          "repeats": 5,
+          "threads": 4,
+          "seed": 20261203,
+          "schedule": "linear-passes",
+          "reference": "shared-powers"
+        },
+        "proof_bytes": 113380,
+        "exact_seal_match": true,
+        "verified_all_samples": true,
+        "baseline_warm_proof": {
+          "samples_ns": [
+            14756031,
+            14025049,
+            14636741,
+            14426253,
+            15504199
+          ],
+          "median_ns": 14636741,
+          "p10_ns": 14025049,
+          "p90_ns": 14756031
+        },
+        "candidate_warm_proof": {
+          "samples_ns": [
+            13905797,
+            12951438,
+            13612086,
+            16577659,
+            12986832
+          ],
+          "median_ns": 13612086,
+          "p10_ns": 12951438,
+          "p90_ns": 13905797
+        },
+        "baseline_cold_proof": {
+          "samples_ns": [
+            15834779,
+            14976404,
+            14658603,
+            15561716,
+            12778027
+          ],
+          "median_ns": 14976404,
+          "p10_ns": 12778027,
+          "p90_ns": 15561716
+        },
+        "candidate_cold_proof": {
+          "samples_ns": [
+            13848372,
+            13553176,
+            13543882,
+            13944086,
+            12275359
+          ],
+          "median_ns": 13553176,
+          "p10_ns": 12275359,
+          "p90_ns": 13848372
+        },
+        "baseline_warm_verification": {
+          "samples_ns": [
+            459823,
+            432994,
+            461537,
+            461486,
+            436799
+          ],
+          "median_ns": 459823,
+          "p10_ns": 432994,
+          "p90_ns": 461486
+        },
+        "candidate_warm_verification": {
+          "samples_ns": [
+            485272,
+            453504,
+            466544,
+            462477,
+            447025
+          ],
+          "median_ns": 462477,
+          "p10_ns": 447025,
+          "p90_ns": 466544
+        },
+        "baseline_cold_verification": {
+          "samples_ns": [
+            440255,
+            431591,
+            433023,
+            495618,
+            446263
+          ],
+          "median_ns": 440255,
+          "p10_ns": 431591,
+          "p90_ns": 446263
+        },
+        "candidate_cold_verification": {
+          "samples_ns": [
+            469558,
+            456349,
+            448287,
+            464991,
+            446644
+          ],
+          "median_ns": 456349,
+          "p10_ns": 446644,
+          "p90_ns": 464991
+        },
+        "warm_speedup": 1.0752753839492346,
+        "cold_speedup": 1.105010663183301,
+        "candidate_cache_payload_bytes": 376808
+      }
+    },
+    {
+      "round": 1,
+      "position": 4,
+      "case_id": "linear-passes-shared-log16-t1",
+      "started_at_utc": "2026-12-04T04:08:18Z",
+      "finished_at_utc": "2026-12-04T04:08:25Z",
+      "report": {
+        "schema": "finite-fourier-lab/synthetic-stark-v3",
+        "scope": "Complete synthetic core STARK seal generated by risc0-zkp 3.0.6 and accepted by its independent verifier; no zkVM execution, recursion, Groth16 wrapping, or zero-knowledge masking claim",
+        "statement": "The committed product column equals the rowwise product of two public deterministic operand columns; operand commitment and trace length independently fixed by the verifier; accumulator column is constrained to zero",
+        "baseline": "Cached NativeNtt transforms and coset factors with conventional shared powers for equal-point evaluation and Horner fallback; local table uses 16n temporary bytes, not retained across calls; not the paper's saving recursion",
+        "candidate": "Shared-powers HAL with conventional coefficient-tiled polynomial mixing and shared FRI challenge powers with parallel output chunks; not the paper's saving recursion",
+        "timing": "ns per complete proof; includes host buffer allocations/copies, commitments, constraint evaluation, DEEP/FRI and seal generation; excludes deterministic fixture generation, expected code-root computation, verification and comparisons; warm uses one prior complete proof per backend; cold includes fresh HAL and on-demand cache construction, excludes final HAL/cache and seal drops; alternating backend order; same Rayon thread count; no cache flushing; separate verification fields time the upstream verifier and fixed-statement check, excluding seal comparisons",
+        "statistics": "All raw samples retained; medians use the middle sorted sample; p10/p90 use sorted[floor((sample_count-1)*p)] and are descriptive, not confidence intervals; with three samples p90 equals the median; speedups are the baseline median divided by the candidate median within this process",
+        "memory": "Retained candidate twiddle/coset field-buffer payload only; excludes maps, Arc/Mutex, allocator overhead, proof buffers and process RSS",
+        "os": "linux",
+        "architecture": "x86_64",
+        "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+        "debug_assertions": false,
+        "config": {
+          "log_n": 16,
+          "repeats": 5,
+          "threads": 1,
+          "seed": 20261203,
+          "schedule": "linear-passes",
+          "reference": "shared-powers"
+        },
+        "proof_bytes": 145764,
+        "exact_seal_match": true,
+        "verified_all_samples": true,
+        "baseline_warm_proof": {
+          "samples_ns": [
+            244966790,
+            250691476,
+            245913468,
+            332108932,
+            261430027
+          ],
+          "median_ns": 250691476,
+          "p10_ns": 244966790,
+          "p90_ns": 261430027
+        },
+        "candidate_warm_proof": {
+          "samples_ns": [
+            255508613,
+            235514326,
+            238294849,
+            291312327,
+            266834425
+          ],
+          "median_ns": 255508613,
+          "p10_ns": 235514326,
+          "p90_ns": 266834425
+        },
+        "baseline_cold_proof": {
+          "samples_ns": [
+            262198274,
+            293749954,
+            260467980,
+            253351163,
+            257776749
+          ],
+          "median_ns": 260467980,
+          "p10_ns": 253351163,
+          "p90_ns": 262198274
+        },
+        "candidate_cold_proof": {
+          "samples_ns": [
+            264792046,
+            260520254,
+            255190058,
+            255960341,
+            256489438
+          ],
+          "median_ns": 256489438,
+          "p10_ns": 255190058,
+          "p90_ns": 260520254
+        },
+        "baseline_warm_verification": {
+          "samples_ns": [
+            1080931,
+            1080491,
+            1082162,
+            1084636,
+            1065366
+          ],
+          "median_ns": 1080931,
+          "p10_ns": 1065366,
+          "p90_ns": 1082162
+        },
+        "candidate_warm_verification": {
+          "samples_ns": [
+            1065698,
+            1081080,
+            1074540,
+            1101822,
+            1205357
+          ],
+          "median_ns": 1081080,
+          "p10_ns": 1065698,
+          "p90_ns": 1101822
+        },
+        "baseline_cold_verification": {
+          "samples_ns": [
+            1065436,
+            1287913,
+            1062242,
+            1369576,
+            1066899
+          ],
+          "median_ns": 1066899,
+          "p10_ns": 1062242,
+          "p90_ns": 1287913
+        },
+        "candidate_cold_verification": {
+          "samples_ns": [
+            1080660,
+            1081481,
+            1064987,
+            1277847,
+            1277187
+          ],
+          "median_ns": 1081481,
+          "p10_ns": 1064987,
+          "p90_ns": 1277187
+        },
+        "warm_speedup": 0.981146870379669,
+        "cold_speedup": 1.0155115237142824,
+        "candidate_cache_payload_bytes": 3014632
+      }
+    },
+    {
+      "round": 1,
+      "position": 5,
+      "case_id": "linear-passes-shared-log16-t4",
+      "started_at_utc": "2026-12-04T04:08:25Z",
+      "finished_at_utc": "2026-12-04T04:08:27Z",
+      "report": {
+        "schema": "finite-fourier-lab/synthetic-stark-v3",
+        "scope": "Complete synthetic core STARK seal generated by risc0-zkp 3.0.6 and accepted by its independent verifier; no zkVM execution, recursion, Groth16 wrapping, or zero-knowledge masking claim",
+        "statement": "The committed product column equals the rowwise product of two public deterministic operand columns; operand commitment and trace length independently fixed by the verifier; accumulator column is constrained to zero",
+        "baseline": "Cached NativeNtt transforms and coset factors with conventional shared powers for equal-point evaluation and Horner fallback; local table uses 16n temporary bytes, not retained across calls; not the paper's saving recursion",
+        "candidate": "Shared-powers HAL with conventional coefficient-tiled polynomial mixing and shared FRI challenge powers with parallel output chunks; not the paper's saving recursion",
+        "timing": "ns per complete proof; includes host buffer allocations/copies, commitments, constraint evaluation, DEEP/FRI and seal generation; excludes deterministic fixture generation, expected code-root computation, verification and comparisons; warm uses one prior complete proof per backend; cold includes fresh HAL and on-demand cache construction, excludes final HAL/cache and seal drops; alternating backend order; same Rayon thread count; no cache flushing; separate verification fields time the upstream verifier and fixed-statement check, excluding seal comparisons",
+        "statistics": "All raw samples retained; medians use the middle sorted sample; p10/p90 use sorted[floor((sample_count-1)*p)] and are descriptive, not confidence intervals; with three samples p90 equals the median; speedups are the baseline median divided by the candidate median within this process",
+        "memory": "Retained candidate twiddle/coset field-buffer payload only; excludes maps, Arc/Mutex, allocator overhead, proof buffers and process RSS",
+        "os": "linux",
+        "architecture": "x86_64",
+        "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+        "debug_assertions": false,
+        "config": {
+          "log_n": 16,
+          "repeats": 5,
+          "threads": 4,
+          "seed": 20261203,
+          "schedule": "linear-passes",
+          "reference": "shared-powers"
+        },
+        "proof_bytes": 145764,
+        "exact_seal_match": true,
+        "verified_all_samples": true,
+        "baseline_warm_proof": {
+          "samples_ns": [
+            118294338,
+            122950702,
+            98146573,
+            100146310,
+            100935841
+          ],
+          "median_ns": 100935841,
+          "p10_ns": 98146573,
+          "p90_ns": 118294338
+        },
+        "candidate_warm_proof": {
+          "samples_ns": [
+            99624323,
+            109165226,
+            95613452,
+            97180426,
+            92850664
+          ],
+          "median_ns": 97180426,
+          "p10_ns": 92850664,
+          "p90_ns": 99624323
+        },
+        "baseline_cold_proof": {
+          "samples_ns": [
+            102261811,
+            104242049,
+            108958114,
+            118957333,
+            93745770
+          ],
+          "median_ns": 104242049,
+          "p10_ns": 93745770,
+          "p90_ns": 108958114
+        },
+        "candidate_cold_proof": {
+          "samples_ns": [
+            95895808,
+            92213723,
+            94393651,
+            95157244,
+            96254889
+          ],
+          "median_ns": 95157244,
+          "p10_ns": 92213723,
+          "p90_ns": 95895808
+        },
+        "baseline_warm_verification": {
+          "samples_ns": [
+            1073429,
+            1094792,
+            1105868,
+            1173510,
+            1088762
+          ],
+          "median_ns": 1094792,
+          "p10_ns": 1073429,
+          "p90_ns": 1105868
+        },
+        "candidate_warm_verification": {
+          "samples_ns": [
+            1085608,
+            1126370,
+            1071176,
+            1083775,
+            1066229
+          ],
+          "median_ns": 1083775,
+          "p10_ns": 1066229,
+          "p90_ns": 1085608
+        },
+        "baseline_cold_verification": {
+          "samples_ns": [
+            1079208,
+            1065007,
+            1115904,
+            1069123,
+            1083415
+          ],
+          "median_ns": 1079208,
+          "p10_ns": 1065007,
+          "p90_ns": 1083415
+        },
+        "candidate_cold_verification": {
+          "samples_ns": [
+            1088062,
+            1329666,
+            1089213,
+            1065438,
+            1135593
+          ],
+          "median_ns": 1089213,
+          "p10_ns": 1065438,
+          "p90_ns": 1135593
+        },
+        "warm_speedup": 1.038643738812176,
+        "cold_speedup": 1.095471501885868,
+        "candidate_cache_payload_bytes": 3014632
+      }
+    },
+    {
+      "round": 1,
+      "position": 6,
+      "case_id": "linear-passes-upstream-log16-t4",
+      "started_at_utc": "2026-12-04T04:08:27Z",
+      "finished_at_utc": "2026-12-04T04:08:31Z",
+      "report": {
+        "schema": "finite-fourier-lab/synthetic-stark-v3",
+        "scope": "Complete synthetic core STARK seal generated by risc0-zkp 3.0.6 and accepted by its independent verifier; no zkVM execution, recursion, Groth16 wrapping, or zero-knowledge masking claim",
+        "statement": "The committed product column equals the rowwise product of two public deterministic operand columns; operand commitment and trace length independently fixed by the verifier; accumulator column is constrained to zero",
+        "baseline": "Unmodified CpuHal<BabyBear>, SHA-256, same fixed Rayon pool and exact synthetic witness",
+        "candidate": "Shared-powers HAL with conventional coefficient-tiled polynomial mixing and shared FRI challenge powers with parallel output chunks; not the paper's saving recursion",
+        "timing": "ns per complete proof; includes host buffer allocations/copies, commitments, constraint evaluation, DEEP/FRI and seal generation; excludes deterministic fixture generation, expected code-root computation, verification and comparisons; warm uses one prior complete proof per backend; cold includes fresh HAL and on-demand cache construction, excludes final HAL/cache and seal drops; alternating backend order; same Rayon thread count; no cache flushing; separate verification fields time the upstream verifier and fixed-statement check, excluding seal comparisons",
+        "statistics": "All raw samples retained; medians use the middle sorted sample; p10/p90 use sorted[floor((sample_count-1)*p)] and are descriptive, not confidence intervals; with three samples p90 equals the median; speedups are the baseline median divided by the candidate median within this process",
+        "memory": "Retained candidate twiddle/coset field-buffer payload only; excludes maps, Arc/Mutex, allocator overhead, proof buffers and process RSS",
+        "os": "linux",
+        "architecture": "x86_64",
+        "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+        "debug_assertions": false,
+        "config": {
+          "log_n": 16,
+          "repeats": 5,
+          "threads": 4,
+          "seed": 20261203,
+          "schedule": "linear-passes",
+          "reference": "upstream"
+        },
+        "proof_bytes": 145764,
+        "exact_seal_match": true,
+        "verified_all_samples": true,
+        "baseline_warm_proof": {
+          "samples_ns": [
+            188020026,
+            181000246,
+            202470426,
+            216034134,
+            213808657
+          ],
+          "median_ns": 202470426,
+          "p10_ns": 181000246,
+          "p90_ns": 213808657
+        },
+        "candidate_warm_proof": {
+          "samples_ns": [
+            88085785,
+            90356302,
+            101229319,
+            101795663,
+            92614320
+          ],
+          "median_ns": 92614320,
+          "p10_ns": 88085785,
+          "p90_ns": 101229319
+        },
+        "baseline_cold_proof": {
+          "samples_ns": [
+            219642231,
+            218033144,
+            197522597,
+            189918082,
+            187234614
+          ],
+          "median_ns": 197522597,
+          "p10_ns": 187234614,
+          "p90_ns": 218033144
+        },
+        "candidate_cold_proof": {
+          "samples_ns": [
+            84955502,
+            85757401,
+            103416386,
+            98617219,
+            108916192
+          ],
+          "median_ns": 98617219,
+          "p10_ns": 84955502,
+          "p90_ns": 103416386
+        },
+        "baseline_warm_verification": {
+          "samples_ns": [
+            1148302,
+            1234933,
+            1067850,
+            1114511,
+            1103334
+          ],
+          "median_ns": 1114511,
+          "p10_ns": 1067850,
+          "p90_ns": 1148302
+        },
+        "candidate_warm_verification": {
+          "samples_ns": [
+            1087440,
+            1123906,
+            1063885,
+            1071056,
+            1070344
+          ],
+          "median_ns": 1071056,
+          "p10_ns": 1063885,
+          "p90_ns": 1087440
+        },
+        "baseline_cold_verification": {
+          "samples_ns": [
+            1120901,
+            1074341,
+            1065216,
+            1063915,
+            1099799
+          ],
+          "median_ns": 1074341,
+          "p10_ns": 1063915,
+          "p90_ns": 1099799
+        },
+        "candidate_cold_verification": {
+          "samples_ns": [
+            1080039,
+            1443768,
+            1178056,
+            1061201,
+            1073870
+          ],
+          "median_ns": 1080039,
+          "p10_ns": 1061201,
+          "p90_ns": 1178056
+        },
+        "warm_speedup": 2.1861676034548436,
+        "cold_speedup": 2.00292199478876,
+        "candidate_cache_payload_bytes": 3014632
+      }
+    },
+    {
+      "round": 2,
+      "position": 1,
+      "case_id": "linear-passes-shared-log13-t1",
+      "started_at_utc": "2026-12-04T04:08:31Z",
+      "finished_at_utc": "2026-12-04T04:08:32Z",
+      "report": {
+        "schema": "finite-fourier-lab/synthetic-stark-v3",
+        "scope": "Complete synthetic core STARK seal generated by risc0-zkp 3.0.6 and accepted by its independent verifier; no zkVM execution, recursion, Groth16 wrapping, or zero-knowledge masking claim",
+        "statement": "The committed product column equals the rowwise product of two public deterministic operand columns; operand commitment and trace length independently fixed by the verifier; accumulator column is constrained to zero",
+        "baseline": "Cached NativeNtt transforms and coset factors with conventional shared powers for equal-point evaluation and Horner fallback; local table uses 16n temporary bytes, not retained across calls; not the paper's saving recursion",
+        "candidate": "Shared-powers HAL with conventional coefficient-tiled polynomial mixing and shared FRI challenge powers with parallel output chunks; not the paper's saving recursion",
+        "timing": "ns per complete proof; includes host buffer allocations/copies, commitments, constraint evaluation, DEEP/FRI and seal generation; excludes deterministic fixture generation, expected code-root computation, verification and comparisons; warm uses one prior complete proof per backend; cold includes fresh HAL and on-demand cache construction, excludes final HAL/cache and seal drops; alternating backend order; same Rayon thread count; no cache flushing; separate verification fields time the upstream verifier and fixed-statement check, excluding seal comparisons",
+        "statistics": "All raw samples retained; medians use the middle sorted sample; p10/p90 use sorted[floor((sample_count-1)*p)] and are descriptive, not confidence intervals; with three samples p90 equals the median; speedups are the baseline median divided by the candidate median within this process",
+        "memory": "Retained candidate twiddle/coset field-buffer payload only; excludes maps, Arc/Mutex, allocator overhead, proof buffers and process RSS",
+        "os": "linux",
+        "architecture": "x86_64",
+        "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+        "debug_assertions": false,
+        "config": {
+          "log_n": 13,
+          "repeats": 5,
+          "threads": 1,
+          "seed": 20261203,
+          "schedule": "linear-passes",
+          "reference": "shared-powers"
+        },
+        "proof_bytes": 113380,
+        "exact_seal_match": true,
+        "verified_all_samples": true,
+        "baseline_warm_proof": {
+          "samples_ns": [
+            28738057,
+            29101565,
+            30189636,
+            28819440,
+            29046973
+          ],
+          "median_ns": 29046973,
+          "p10_ns": 28738057,
+          "p90_ns": 29101565
+        },
+        "candidate_warm_proof": {
+          "samples_ns": [
+            28335891,
+            29003378,
+            28181827,
+            28147556,
+            28105804
+          ],
+          "median_ns": 28181827,
+          "p10_ns": 28105804,
+          "p90_ns": 28335891
+        },
+        "baseline_cold_proof": {
+          "samples_ns": [
+            30114102,
+            30196867,
+            29536781,
+            30898176,
+            30638854
+          ],
+          "median_ns": 30196867,
+          "p10_ns": 29536781,
+          "p90_ns": 30638854
+        },
+        "candidate_cold_proof": {
+          "samples_ns": [
+            97419742,
+            44118386,
+            29563882,
+            28683334,
+            30936573
+          ],
+          "median_ns": 30936573,
+          "p10_ns": 28683334,
+          "p90_ns": 44118386
+        },
+        "baseline_warm_verification": {
+          "samples_ns": [
+            455868,
+            439553,
+            471782,
+            441897,
+            477961
+          ],
+          "median_ns": 455868,
+          "p10_ns": 439553,
+          "p90_ns": 471782
+        },
+        "candidate_warm_verification": {
+          "samples_ns": [
+            439322,
+            453374,
+            438782,
+            454726,
+            438301
+          ],
+          "median_ns": 439322,
+          "p10_ns": 438301,
+          "p90_ns": 453374
+        },
+        "baseline_cold_verification": {
+          "samples_ns": [
+            435998,
+            456749,
+            435166,
+            471070,
+            468597
+          ],
+          "median_ns": 456749,
+          "p10_ns": 435166,
+          "p90_ns": 468597
+        },
+        "candidate_cold_verification": {
+          "samples_ns": [
+            670531,
+            438111,
+            469659,
+            472994,
+            437830
+          ],
+          "median_ns": 469659,
+          "p10_ns": 437830,
+          "p90_ns": 472994
+        },
+        "warm_speedup": 1.0306987194265298,
+        "cold_speedup": 0.9760895946684205,
+        "candidate_cache_payload_bytes": 376808
+      }
+    },
+    {
+      "round": 2,
+      "position": 2,
+      "case_id": "linear-passes-shared-log13-t4",
+      "started_at_utc": "2026-12-04T04:08:32Z",
+      "finished_at_utc": "2026-12-04T04:08:32Z",
+      "report": {
+        "schema": "finite-fourier-lab/synthetic-stark-v3",
+        "scope": "Complete synthetic core STARK seal generated by risc0-zkp 3.0.6 and accepted by its independent verifier; no zkVM execution, recursion, Groth16 wrapping, or zero-knowledge masking claim",
+        "statement": "The committed product column equals the rowwise product of two public deterministic operand columns; operand commitment and trace length independently fixed by the verifier; accumulator column is constrained to zero",
+        "baseline": "Cached NativeNtt transforms and coset factors with conventional shared powers for equal-point evaluation and Horner fallback; local table uses 16n temporary bytes, not retained across calls; not the paper's saving recursion",
+        "candidate": "Shared-powers HAL with conventional coefficient-tiled polynomial mixing and shared FRI challenge powers with parallel output chunks; not the paper's saving recursion",
+        "timing": "ns per complete proof; includes host buffer allocations/copies, commitments, constraint evaluation, DEEP/FRI and seal generation; excludes deterministic fixture generation, expected code-root computation, verification and comparisons; warm uses one prior complete proof per backend; cold includes fresh HAL and on-demand cache construction, excludes final HAL/cache and seal drops; alternating backend order; same Rayon thread count; no cache flushing; separate verification fields time the upstream verifier and fixed-statement check, excluding seal comparisons",
+        "statistics": "All raw samples retained; medians use the middle sorted sample; p10/p90 use sorted[floor((sample_count-1)*p)] and are descriptive, not confidence intervals; with three samples p90 equals the median; speedups are the baseline median divided by the candidate median within this process",
+        "memory": "Retained candidate twiddle/coset field-buffer payload only; excludes maps, Arc/Mutex, allocator overhead, proof buffers and process RSS",
+        "os": "linux",
+        "architecture": "x86_64",
+        "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+        "debug_assertions": false,
+        "config": {
+          "log_n": 13,
+          "repeats": 5,
+          "threads": 4,
+          "seed": 20261203,
+          "schedule": "linear-passes",
+          "reference": "shared-powers"
+        },
+        "proof_bytes": 113380,
+        "exact_seal_match": true,
+        "verified_all_samples": true,
+        "baseline_warm_proof": {
+          "samples_ns": [
+            16022858,
+            14607003,
+            13923782,
+            14597618,
+            14258847
+          ],
+          "median_ns": 14597618,
+          "p10_ns": 13923782,
+          "p90_ns": 14607003
+        },
+        "candidate_warm_proof": {
+          "samples_ns": [
+            14640663,
+            12835299,
+            13094521,
+            12155945,
+            13312710
+          ],
+          "median_ns": 13094521,
+          "p10_ns": 12155945,
+          "p90_ns": 13312710
+        },
+        "baseline_cold_proof": {
+          "samples_ns": [
+            14362443,
+            14419651,
+            14859162,
+            14124444,
+            13982981
+          ],
+          "median_ns": 14362443,
+          "p10_ns": 13982981,
+          "p90_ns": 14419651
+        },
+        "candidate_cold_proof": {
+          "samples_ns": [
+            13161442,
+            14235963,
+            13245208,
+            14444978,
+            12721399
+          ],
+          "median_ns": 13245208,
+          "p10_ns": 12721399,
+          "p90_ns": 14235963
+        },
+        "baseline_warm_verification": {
+          "samples_ns": [
+            429728,
+            431130,
+            443269,
+            448436,
+            446544
+          ],
+          "median_ns": 443269,
+          "p10_ns": 429728,
+          "p90_ns": 446544
+        },
+        "candidate_warm_verification": {
+          "samples_ns": [
+            449919,
+            447464,
+            428046,
+            428587,
+            447445
+          ],
+          "median_ns": 447445,
+          "p10_ns": 428046,
+          "p90_ns": 447464
+        },
+        "baseline_cold_verification": {
+          "samples_ns": [
+            427294,
+            445281,
+            445772,
+            525051,
+            450630
+          ],
+          "median_ns": 445772,
+          "p10_ns": 427294,
+          "p90_ns": 450630
+        },
+        "candidate_cold_verification": {
+          "samples_ns": [
+            429137,
+            460524,
+            446063,
+            462257,
+            450930
+          ],
+          "median_ns": 450930,
+          "p10_ns": 429137,
+          "p90_ns": 460524
+        },
+        "warm_speedup": 1.1147882385312147,
+        "cold_speedup": 1.0843501287409,
+        "candidate_cache_payload_bytes": 376808
+      }
+    },
+    {
+      "round": 2,
+      "position": 3,
+      "case_id": "linear-passes-shared-log16-t1",
+      "started_at_utc": "2026-12-04T04:08:32Z",
+      "finished_at_utc": "2026-12-04T04:08:38Z",
+      "report": {
+        "schema": "finite-fourier-lab/synthetic-stark-v3",
+        "scope": "Complete synthetic core STARK seal generated by risc0-zkp 3.0.6 and accepted by its independent verifier; no zkVM execution, recursion, Groth16 wrapping, or zero-knowledge masking claim",
+        "statement": "The committed product column equals the rowwise product of two public deterministic operand columns; operand commitment and trace length independently fixed by the verifier; accumulator column is constrained to zero",
+        "baseline": "Cached NativeNtt transforms and coset factors with conventional shared powers for equal-point evaluation and Horner fallback; local table uses 16n temporary bytes, not retained across calls; not the paper's saving recursion",
+        "candidate": "Shared-powers HAL with conventional coefficient-tiled polynomial mixing and shared FRI challenge powers with parallel output chunks; not the paper's saving recursion",
+        "timing": "ns per complete proof; includes host buffer allocations/copies, commitments, constraint evaluation, DEEP/FRI and seal generation; excludes deterministic fixture generation, expected code-root computation, verification and comparisons; warm uses one prior complete proof per backend; cold includes fresh HAL and on-demand cache construction, excludes final HAL/cache and seal drops; alternating backend order; same Rayon thread count; no cache flushing; separate verification fields time the upstream verifier and fixed-statement check, excluding seal comparisons",
+        "statistics": "All raw samples retained; medians use the middle sorted sample; p10/p90 use sorted[floor((sample_count-1)*p)] and are descriptive, not confidence intervals; with three samples p90 equals the median; speedups are the baseline median divided by the candidate median within this process",
+        "memory": "Retained candidate twiddle/coset field-buffer payload only; excludes maps, Arc/Mutex, allocator overhead, proof buffers and process RSS",
+        "os": "linux",
+        "architecture": "x86_64",
+        "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+        "debug_assertions": false,
+        "config": {
+          "log_n": 16,
+          "repeats": 5,
+          "threads": 1,
+          "seed": 20261203,
+          "schedule": "linear-passes",
+          "reference": "shared-powers"
+        },
+        "proof_bytes": 145764,
+        "exact_seal_match": true,
+        "verified_all_samples": true,
+        "baseline_warm_proof": {
+          "samples_ns": [
+            243185304,
+            246419583,
+            253130527,
+            256142861,
+            258738888
+          ],
+          "median_ns": 253130527,
+          "p10_ns": 243185304,
+          "p90_ns": 256142861
+        },
+        "candidate_warm_proof": {
+          "samples_ns": [
+            268081482,
+            242756258,
+            245541219,
+            246998427,
+            277586004
+          ],
+          "median_ns": 246998427,
+          "p10_ns": 242756258,
+          "p90_ns": 268081482
+        },
+        "baseline_cold_proof": {
+          "samples_ns": [
+            260361756,
+            260593074,
+            258327398,
+            287098517,
+            289579724
+          ],
+          "median_ns": 260593074,
+          "p10_ns": 258327398,
+          "p90_ns": 287098517
+        },
+        "candidate_cold_proof": {
+          "samples_ns": [
+            245796934,
+            251915826,
+            244046410,
+            288103348,
+            269485004
+          ],
+          "median_ns": 251915826,
+          "p10_ns": 244046410,
+          "p90_ns": 269485004
+        },
+        "baseline_warm_verification": {
+          "samples_ns": [
+            1063574,
+            1065968,
+            1064626,
+            1122883,
+            1078667
+          ],
+          "median_ns": 1065968,
+          "p10_ns": 1063574,
+          "p90_ns": 1078667
+        },
+        "candidate_warm_verification": {
+          "samples_ns": [
+            1141372,
+            1062934,
+            1061051,
+            1081842,
+            1132739
+          ],
+          "median_ns": 1081842,
+          "p10_ns": 1061051,
+          "p90_ns": 1132739
+        },
+        "baseline_cold_verification": {
+          "samples_ns": [
+            1098137,
+            1078777,
+            1072157,
+            1310817,
+            1095792
+          ],
+          "median_ns": 1095792,
+          "p10_ns": 1072157,
+          "p90_ns": 1098137
+        },
+        "candidate_cold_verification": {
+          "samples_ns": [
+            1101842,
+            1078356,
+            1116374,
+            1144085,
+            1131086
+          ],
+          "median_ns": 1116374,
+          "p10_ns": 1078356,
+          "p90_ns": 1131086
+        },
+        "warm_speedup": 1.0248264738949127,
+        "cold_speedup": 1.0344450292694196,
+        "candidate_cache_payload_bytes": 3014632
+      }
+    },
+    {
+      "round": 2,
+      "position": 4,
+      "case_id": "linear-passes-shared-log16-t4",
+      "started_at_utc": "2026-12-04T04:08:38Z",
+      "finished_at_utc": "2026-12-04T04:08:41Z",
+      "report": {
+        "schema": "finite-fourier-lab/synthetic-stark-v3",
+        "scope": "Complete synthetic core STARK seal generated by risc0-zkp 3.0.6 and accepted by its independent verifier; no zkVM execution, recursion, Groth16 wrapping, or zero-knowledge masking claim",
+        "statement": "The committed product column equals the rowwise product of two public deterministic operand columns; operand commitment and trace length independently fixed by the verifier; accumulator column is constrained to zero",
+        "baseline": "Cached NativeNtt transforms and coset factors with conventional shared powers for equal-point evaluation and Horner fallback; local table uses 16n temporary bytes, not retained across calls; not the paper's saving recursion",
+        "candidate": "Shared-powers HAL with conventional coefficient-tiled polynomial mixing and shared FRI challenge powers with parallel output chunks; not the paper's saving recursion",
+        "timing": "ns per complete proof; includes host buffer allocations/copies, commitments, constraint evaluation, DEEP/FRI and seal generation; excludes deterministic fixture generation, expected code-root computation, verification and comparisons; warm uses one prior complete proof per backend; cold includes fresh HAL and on-demand cache construction, excludes final HAL/cache and seal drops; alternating backend order; same Rayon thread count; no cache flushing; separate verification fields time the upstream verifier and fixed-statement check, excluding seal comparisons",
+        "statistics": "All raw samples retained; medians use the middle sorted sample; p10/p90 use sorted[floor((sample_count-1)*p)] and are descriptive, not confidence intervals; with three samples p90 equals the median; speedups are the baseline median divided by the candidate median within this process",
+        "memory": "Retained candidate twiddle/coset field-buffer payload only; excludes maps, Arc/Mutex, allocator overhead, proof buffers and process RSS",
+        "os": "linux",
+        "architecture": "x86_64",
+        "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+        "debug_assertions": false,
+        "config": {
+          "log_n": 16,
+          "repeats": 5,
+          "threads": 4,
+          "seed": 20261203,
+          "schedule": "linear-passes",
+          "reference": "shared-powers"
+        },
+        "proof_bytes": 145764,
+        "exact_seal_match": true,
+        "verified_all_samples": true,
+        "baseline_warm_proof": {
+          "samples_ns": [
+            117634397,
+            114867863,
+            121808412,
+            104662928,
+            110856742
+          ],
+          "median_ns": 114867863,
+          "p10_ns": 104662928,
+          "p90_ns": 117634397
+        },
+        "candidate_warm_proof": {
+          "samples_ns": [
+            100975413,
+            105500096,
+            111968031,
+            99720178,
+            103535732
+          ],
+          "median_ns": 103535732,
+          "p10_ns": 99720178,
+          "p90_ns": 105500096
+        },
+        "baseline_cold_proof": {
+          "samples_ns": [
+            114836680,
+            106933629,
+            108863190,
+            107056374,
+            103276693
+          ],
+          "median_ns": 107056374,
+          "p10_ns": 103276693,
+          "p90_ns": 108863190
+        },
+        "candidate_cold_proof": {
+          "samples_ns": [
+            107373422,
+            101464749,
+            104830116,
+            100696971,
+            90004592
+          ],
+          "median_ns": 101464749,
+          "p10_ns": 90004592,
+          "p90_ns": 104830116
+        },
+        "baseline_warm_verification": {
+          "samples_ns": [
+            1166229,
+            1073990,
+            1091907,
+            1083915,
+            1114791
+          ],
+          "median_ns": 1091907,
+          "p10_ns": 1073990,
+          "p90_ns": 1114791
+        },
+        "candidate_warm_verification": {
+          "samples_ns": [
+            1073218,
+            1196224,
+            1237436,
+            1072808,
+            1121582
+          ],
+          "median_ns": 1121582,
+          "p10_ns": 1072808,
+          "p90_ns": 1196224
+        },
+        "baseline_cold_verification": {
+          "samples_ns": [
+            1103524,
+            1310227,
+            1121152,
+            1066278,
+            1245069
+          ],
+          "median_ns": 1121152,
+          "p10_ns": 1066278,
+          "p90_ns": 1245069
+        },
+        "candidate_cold_verification": {
+          "samples_ns": [
+            1166710,
+            1065347,
+            1072538,
+            1075772,
+            1298108
+          ],
+          "median_ns": 1075772,
+          "p10_ns": 1065347,
+          "p90_ns": 1166710
+        },
+        "warm_speedup": 1.1094514017634027,
+        "cold_speedup": 1.0551090408748756,
+        "candidate_cache_payload_bytes": 3014632
+      }
+    },
+    {
+      "round": 2,
+      "position": 5,
+      "case_id": "linear-passes-upstream-log16-t4",
+      "started_at_utc": "2026-12-04T04:08:41Z",
+      "finished_at_utc": "2026-12-04T04:08:45Z",
+      "report": {
+        "schema": "finite-fourier-lab/synthetic-stark-v3",
+        "scope": "Complete synthetic core STARK seal generated by risc0-zkp 3.0.6 and accepted by its independent verifier; no zkVM execution, recursion, Groth16 wrapping, or zero-knowledge masking claim",
+        "statement": "The committed product column equals the rowwise product of two public deterministic operand columns; operand commitment and trace length independently fixed by the verifier; accumulator column is constrained to zero",
+        "baseline": "Unmodified CpuHal<BabyBear>, SHA-256, same fixed Rayon pool and exact synthetic witness",
+        "candidate": "Shared-powers HAL with conventional coefficient-tiled polynomial mixing and shared FRI challenge powers with parallel output chunks; not the paper's saving recursion",
+        "timing": "ns per complete proof; includes host buffer allocations/copies, commitments, constraint evaluation, DEEP/FRI and seal generation; excludes deterministic fixture generation, expected code-root computation, verification and comparisons; warm uses one prior complete proof per backend; cold includes fresh HAL and on-demand cache construction, excludes final HAL/cache and seal drops; alternating backend order; same Rayon thread count; no cache flushing; separate verification fields time the upstream verifier and fixed-statement check, excluding seal comparisons",
+        "statistics": "All raw samples retained; medians use the middle sorted sample; p10/p90 use sorted[floor((sample_count-1)*p)] and are descriptive, not confidence intervals; with three samples p90 equals the median; speedups are the baseline median divided by the candidate median within this process",
+        "memory": "Retained candidate twiddle/coset field-buffer payload only; excludes maps, Arc/Mutex, allocator overhead, proof buffers and process RSS",
+        "os": "linux",
+        "architecture": "x86_64",
+        "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+        "debug_assertions": false,
+        "config": {
+          "log_n": 16,
+          "repeats": 5,
+          "threads": 4,
+          "seed": 20261203,
+          "schedule": "linear-passes",
+          "reference": "upstream"
+        },
+        "proof_bytes": 145764,
+        "exact_seal_match": true,
+        "verified_all_samples": true,
+        "baseline_warm_proof": {
+          "samples_ns": [
+            188221466,
+            186067553,
+            219887845,
+            214686890,
+            197102549
+          ],
+          "median_ns": 197102549,
+          "p10_ns": 186067553,
+          "p90_ns": 214686890
+        },
+        "candidate_warm_proof": {
+          "samples_ns": [
+            145988894,
+            92314005,
+            91473076,
+            104225995,
+            86290649
+          ],
+          "median_ns": 92314005,
+          "p10_ns": 86290649,
+          "p90_ns": 104225995
+        },
+        "baseline_cold_proof": {
+          "samples_ns": [
+            197389431,
+            201312323,
+            261495566,
+            186570741,
+            202243002
+          ],
+          "median_ns": 201312323,
+          "p10_ns": 186570741,
+          "p90_ns": 202243002
+        },
+        "candidate_cold_proof": {
+          "samples_ns": [
+            99167965,
+            99427746,
+            101889259,
+            88549006,
+            96723866
+          ],
+          "median_ns": 99167965,
+          "p10_ns": 88549006,
+          "p90_ns": 99427746
+        },
+        "baseline_warm_verification": {
+          "samples_ns": [
+            1069604,
+            1070505,
+            1312350,
+            1100750,
+            1156495
+          ],
+          "median_ns": 1100750,
+          "p10_ns": 1069604,
+          "p90_ns": 1156495
+        },
+        "candidate_warm_verification": {
+          "samples_ns": [
+            1063995,
+            1079859,
+            1086308,
+            1073439,
+            1061251
+          ],
+          "median_ns": 1073439,
+          "p10_ns": 1061251,
+          "p90_ns": 1079859
+        },
+        "baseline_cold_verification": {
+          "samples_ns": [
+            1078817,
+            1077335,
+            1127171,
+            1082734,
+            1091607
+          ],
+          "median_ns": 1082734,
+          "p10_ns": 1077335,
+          "p90_ns": 1091607
+        },
+        "candidate_cold_verification": {
+          "samples_ns": [
+            1062854,
+            1124407,
+            1061471,
+            1063073,
+            1064536
+          ],
+          "median_ns": 1063073,
+          "p10_ns": 1061471,
+          "p90_ns": 1064536
+        },
+        "warm_speedup": 2.1351315978545182,
+        "cold_speedup": 2.030013654106949,
+        "candidate_cache_payload_bytes": 3014632
+      }
+    },
+    {
+      "round": 2,
+      "position": 6,
+      "case_id": "shared-powers-control-log16-t4",
+      "started_at_utc": "2026-12-04T04:08:45Z",
+      "finished_at_utc": "2026-12-04T04:08:47Z",
+      "report": {
+        "schema": "finite-fourier-lab/synthetic-stark-v3",
+        "scope": "Complete synthetic core STARK seal generated by risc0-zkp 3.0.6 and accepted by its independent verifier; no zkVM execution, recursion, Groth16 wrapping, or zero-knowledge masking claim",
+        "statement": "The committed product column equals the rowwise product of two public deterministic operand columns; operand commitment and trace length independently fixed by the verifier; accumulator column is constrained to zero",
+        "baseline": "Cached NativeNtt transforms and coset factors with conventional shared powers for equal-point evaluation and Horner fallback; local table uses 16n temporary bytes, not retained across calls; not the paper's saving recursion",
+        "candidate": "Cached NativeNtt transforms and coset factors with conventional shared powers for equal-point evaluation and Horner fallback; local table uses 16n temporary bytes, not retained across calls; not the paper's saving recursion",
+        "timing": "ns per complete proof; includes host buffer allocations/copies, commitments, constraint evaluation, DEEP/FRI and seal generation; excludes deterministic fixture generation, expected code-root computation, verification and comparisons; warm uses one prior complete proof per backend; cold includes fresh HAL and on-demand cache construction, excludes final HAL/cache and seal drops; alternating backend order; same Rayon thread count; no cache flushing; separate verification fields time the upstream verifier and fixed-statement check, excluding seal comparisons",
+        "statistics": "All raw samples retained; medians use the middle sorted sample; p10/p90 use sorted[floor((sample_count-1)*p)] and are descriptive, not confidence intervals; with three samples p90 equals the median; speedups are the baseline median divided by the candidate median within this process",
+        "memory": "Retained candidate twiddle/coset field-buffer payload only; excludes maps, Arc/Mutex, allocator overhead, proof buffers and process RSS",
+        "os": "linux",
+        "architecture": "x86_64",
+        "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+        "debug_assertions": false,
+        "config": {
+          "log_n": 16,
+          "repeats": 5,
+          "threads": 4,
+          "seed": 20261203,
+          "schedule": "shared-powers",
+          "reference": "shared-powers"
+        },
+        "proof_bytes": 145764,
+        "exact_seal_match": true,
+        "verified_all_samples": true,
+        "baseline_warm_proof": {
+          "samples_ns": [
+            112030377,
+            103588497,
+            116683366,
+            166085123,
+            94484529
+          ],
+          "median_ns": 112030377,
+          "p10_ns": 94484529,
+          "p90_ns": 116683366
+        },
+        "candidate_warm_proof": {
+          "samples_ns": [
+            102842916,
+            104297021,
+            101481473,
+            105898911,
+            97861087
+          ],
+          "median_ns": 102842916,
+          "p10_ns": 97861087,
+          "p90_ns": 104297021
+        },
+        "baseline_cold_proof": {
+          "samples_ns": [
+            100138358,
+            108794505,
+            101724690,
+            119787128,
+            108713747
+          ],
+          "median_ns": 108713747,
+          "p10_ns": 100138358,
+          "p90_ns": 108794505
+        },
+        "candidate_cold_proof": {
+          "samples_ns": [
+            96733651,
+            107997442,
+            146769575,
+            128313564,
+            120160936
+          ],
+          "median_ns": 120160936,
+          "p10_ns": 96733651,
+          "p90_ns": 128313564
+        },
+        "baseline_warm_verification": {
+          "samples_ns": [
+            1066990,
+            1085468,
+            1894057,
+            1162704,
+            1067410
+          ],
+          "median_ns": 1085468,
+          "p10_ns": 1066990,
+          "p90_ns": 1162704
+        },
+        "candidate_warm_verification": {
+          "samples_ns": [
+            1081772,
+            1059919,
+            1065237,
+            1196465,
+            1065928
+          ],
+          "median_ns": 1065928,
+          "p10_ns": 1059919,
+          "p90_ns": 1081772
+        },
+        "baseline_cold_verification": {
+          "samples_ns": [
+            1064996,
+            1114741,
+            1064876,
+            1067290,
+            1657831
+          ],
+          "median_ns": 1067290,
+          "p10_ns": 1064876,
+          "p90_ns": 1114741
+        },
+        "candidate_cold_verification": {
+          "samples_ns": [
+            1084165,
+            1068672,
+            1121682,
+            1121742,
+            1722699
+          ],
+          "median_ns": 1121682,
+          "p10_ns": 1068672,
+          "p90_ns": 1121742
+        },
+        "warm_speedup": 1.0893348940047558,
+        "cold_speedup": 0.9047345220413396,
+        "candidate_cache_payload_bytes": 3014632
+      }
+    },
+    {
+      "round": 3,
+      "position": 1,
+      "case_id": "linear-passes-shared-log13-t4",
+      "started_at_utc": "2026-12-04T04:08:47Z",
+      "finished_at_utc": "2026-12-04T04:08:48Z",
+      "report": {
+        "schema": "finite-fourier-lab/synthetic-stark-v3",
+        "scope": "Complete synthetic core STARK seal generated by risc0-zkp 3.0.6 and accepted by its independent verifier; no zkVM execution, recursion, Groth16 wrapping, or zero-knowledge masking claim",
+        "statement": "The committed product column equals the rowwise product of two public deterministic operand columns; operand commitment and trace length independently fixed by the verifier; accumulator column is constrained to zero",
+        "baseline": "Cached NativeNtt transforms and coset factors with conventional shared powers for equal-point evaluation and Horner fallback; local table uses 16n temporary bytes, not retained across calls; not the paper's saving recursion",
+        "candidate": "Shared-powers HAL with conventional coefficient-tiled polynomial mixing and shared FRI challenge powers with parallel output chunks; not the paper's saving recursion",
+        "timing": "ns per complete proof; includes host buffer allocations/copies, commitments, constraint evaluation, DEEP/FRI and seal generation; excludes deterministic fixture generation, expected code-root computation, verification and comparisons; warm uses one prior complete proof per backend; cold includes fresh HAL and on-demand cache construction, excludes final HAL/cache and seal drops; alternating backend order; same Rayon thread count; no cache flushing; separate verification fields time the upstream verifier and fixed-statement check, excluding seal comparisons",
+        "statistics": "All raw samples retained; medians use the middle sorted sample; p10/p90 use sorted[floor((sample_count-1)*p)] and are descriptive, not confidence intervals; with three samples p90 equals the median; speedups are the baseline median divided by the candidate median within this process",
+        "memory": "Retained candidate twiddle/coset field-buffer payload only; excludes maps, Arc/Mutex, allocator overhead, proof buffers and process RSS",
+        "os": "linux",
+        "architecture": "x86_64",
+        "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+        "debug_assertions": false,
+        "config": {
+          "log_n": 13,
+          "repeats": 5,
+          "threads": 4,
+          "seed": 20261203,
+          "schedule": "linear-passes",
+          "reference": "shared-powers"
+        },
+        "proof_bytes": 113380,
+        "exact_seal_match": true,
+        "verified_all_samples": true,
+        "baseline_warm_proof": {
+          "samples_ns": [
+            14912074,
+            13933428,
+            15297405,
+            15344647,
+            15521815
+          ],
+          "median_ns": 15297405,
+          "p10_ns": 13933428,
+          "p90_ns": 15344647
+        },
+        "candidate_warm_proof": {
+          "samples_ns": [
+            12478764,
+            13942842,
+            14347873,
+            13693066,
+            13571693
+          ],
+          "median_ns": 13693066,
+          "p10_ns": 12478764,
+          "p90_ns": 13942842
+        },
+        "baseline_cold_proof": {
+          "samples_ns": [
+            16516866,
+            18541014,
+            14985595,
+            13668139,
+            14316276
+          ],
+          "median_ns": 14985595,
+          "p10_ns": 13668139,
+          "p90_ns": 16516866
+        },
+        "candidate_cold_proof": {
+          "samples_ns": [
+            12209297,
+            13987486,
+            11850907,
+            12321517,
+            12829784
+          ],
+          "median_ns": 12321517,
+          "p10_ns": 11850907,
+          "p90_ns": 12829784
+        },
+        "baseline_warm_verification": {
+          "samples_ns": [
+            455186,
+            479293,
+            517971,
+            432512,
+            603270
+          ],
+          "median_ns": 479293,
+          "p10_ns": 432512,
+          "p90_ns": 517971
+        },
+        "candidate_warm_verification": {
+          "samples_ns": [
+            462057,
+            428196,
+            497621,
+            458311,
+            463940
+          ],
+          "median_ns": 462057,
+          "p10_ns": 428196,
+          "p90_ns": 463940
+        },
+        "baseline_cold_verification": {
+          "samples_ns": [
+            463660,
+            454395,
+            433584,
+            448346,
+            430610
+          ],
+          "median_ns": 448346,
+          "p10_ns": 430610,
+          "p90_ns": 454395
+        },
+        "candidate_cold_verification": {
+          "samples_ns": [
+            450069,
+            506464,
+            491292,
+            465953,
+            447815
+          ],
+          "median_ns": 465953,
+          "p10_ns": 447815,
+          "p90_ns": 491292
+        },
+        "warm_speedup": 1.1171643370447495,
+        "cold_speedup": 1.2162134743635868,
+        "candidate_cache_payload_bytes": 376808
+      }
+    },
+    {
+      "round": 3,
+      "position": 2,
+      "case_id": "linear-passes-shared-log16-t1",
+      "started_at_utc": "2026-12-04T04:08:48Z",
+      "finished_at_utc": "2026-12-04T04:08:54Z",
+      "report": {
+        "schema": "finite-fourier-lab/synthetic-stark-v3",
+        "scope": "Complete synthetic core STARK seal generated by risc0-zkp 3.0.6 and accepted by its independent verifier; no zkVM execution, recursion, Groth16 wrapping, or zero-knowledge masking claim",
+        "statement": "The committed product column equals the rowwise product of two public deterministic operand columns; operand commitment and trace length independently fixed by the verifier; accumulator column is constrained to zero",
+        "baseline": "Cached NativeNtt transforms and coset factors with conventional shared powers for equal-point evaluation and Horner fallback; local table uses 16n temporary bytes, not retained across calls; not the paper's saving recursion",
+        "candidate": "Shared-powers HAL with conventional coefficient-tiled polynomial mixing and shared FRI challenge powers with parallel output chunks; not the paper's saving recursion",
+        "timing": "ns per complete proof; includes host buffer allocations/copies, commitments, constraint evaluation, DEEP/FRI and seal generation; excludes deterministic fixture generation, expected code-root computation, verification and comparisons; warm uses one prior complete proof per backend; cold includes fresh HAL and on-demand cache construction, excludes final HAL/cache and seal drops; alternating backend order; same Rayon thread count; no cache flushing; separate verification fields time the upstream verifier and fixed-statement check, excluding seal comparisons",
+        "statistics": "All raw samples retained; medians use the middle sorted sample; p10/p90 use sorted[floor((sample_count-1)*p)] and are descriptive, not confidence intervals; with three samples p90 equals the median; speedups are the baseline median divided by the candidate median within this process",
+        "memory": "Retained candidate twiddle/coset field-buffer payload only; excludes maps, Arc/Mutex, allocator overhead, proof buffers and process RSS",
+        "os": "linux",
+        "architecture": "x86_64",
+        "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+        "debug_assertions": false,
+        "config": {
+          "log_n": 16,
+          "repeats": 5,
+          "threads": 1,
+          "seed": 20261203,
+          "schedule": "linear-passes",
+          "reference": "shared-powers"
+        },
+        "proof_bytes": 145764,
+        "exact_seal_match": true,
+        "verified_all_samples": true,
+        "baseline_warm_proof": {
+          "samples_ns": [
+            252662778,
+            260214129,
+            254717799,
+            259036733,
+            260552640
+          ],
+          "median_ns": 259036733,
+          "p10_ns": 252662778,
+          "p90_ns": 260214129
+        },
+        "candidate_warm_proof": {
+          "samples_ns": [
+            251309307,
+            284417565,
+            267566290,
+            248658037,
+            254082670
+          ],
+          "median_ns": 254082670,
+          "p10_ns": 248658037,
+          "p90_ns": 267566290
+        },
+        "baseline_cold_proof": {
+          "samples_ns": [
+            262571395,
+            272913722,
+            272099564,
+            270769127,
+            268613825
+          ],
+          "median_ns": 270769127,
+          "p10_ns": 262571395,
+          "p90_ns": 272099564
+        },
+        "candidate_cold_proof": {
+          "samples_ns": [
+            270877395,
+            261219697,
+            261395516,
+            264607231,
+            278508191
+          ],
+          "median_ns": 264607231,
+          "p10_ns": 261219697,
+          "p90_ns": 270877395
+        },
+        "baseline_warm_verification": {
+          "samples_ns": [
+            1079759,
+            1065978,
+            1067701,
+            1067420,
+            1083305
+          ],
+          "median_ns": 1067701,
+          "p10_ns": 1065978,
+          "p90_ns": 1079759
+        },
+        "candidate_warm_verification": {
+          "samples_ns": [
+            1092848,
+            3823628,
+            1063074,
+            1126419,
+            1105458
+          ],
+          "median_ns": 1105458,
+          "p10_ns": 1063074,
+          "p90_ns": 1126419
+        },
+        "baseline_cold_verification": {
+          "samples_ns": [
+            1097186,
+            1129614,
+            1074211,
+            1062032,
+            1288925
+          ],
+          "median_ns": 1097186,
+          "p10_ns": 1062032,
+          "p90_ns": 1129614
+        },
+        "candidate_cold_verification": {
+          "samples_ns": [
+            1085447,
+            1251528,
+            1640775,
+            1147581,
+            1090956
+          ],
+          "median_ns": 1147581,
+          "p10_ns": 1085447,
+          "p90_ns": 1251528
+        },
+        "warm_speedup": 1.0194978390301077,
+        "cold_speedup": 1.0232869524264816,
+        "candidate_cache_payload_bytes": 3014632
+      }
+    },
+    {
+      "round": 3,
+      "position": 3,
+      "case_id": "linear-passes-shared-log16-t4",
+      "started_at_utc": "2026-12-04T04:08:54Z",
+      "finished_at_utc": "2026-12-04T04:08:57Z",
+      "report": {
+        "schema": "finite-fourier-lab/synthetic-stark-v3",
+        "scope": "Complete synthetic core STARK seal generated by risc0-zkp 3.0.6 and accepted by its independent verifier; no zkVM execution, recursion, Groth16 wrapping, or zero-knowledge masking claim",
+        "statement": "The committed product column equals the rowwise product of two public deterministic operand columns; operand commitment and trace length independently fixed by the verifier; accumulator column is constrained to zero",
+        "baseline": "Cached NativeNtt transforms and coset factors with conventional shared powers for equal-point evaluation and Horner fallback; local table uses 16n temporary bytes, not retained across calls; not the paper's saving recursion",
+        "candidate": "Shared-powers HAL with conventional coefficient-tiled polynomial mixing and shared FRI challenge powers with parallel output chunks; not the paper's saving recursion",
+        "timing": "ns per complete proof; includes host buffer allocations/copies, commitments, constraint evaluation, DEEP/FRI and seal generation; excludes deterministic fixture generation, expected code-root computation, verification and comparisons; warm uses one prior complete proof per backend; cold includes fresh HAL and on-demand cache construction, excludes final HAL/cache and seal drops; alternating backend order; same Rayon thread count; no cache flushing; separate verification fields time the upstream verifier and fixed-statement check, excluding seal comparisons",
+        "statistics": "All raw samples retained; medians use the middle sorted sample; p10/p90 use sorted[floor((sample_count-1)*p)] and are descriptive, not confidence intervals; with three samples p90 equals the median; speedups are the baseline median divided by the candidate median within this process",
+        "memory": "Retained candidate twiddle/coset field-buffer payload only; excludes maps, Arc/Mutex, allocator overhead, proof buffers and process RSS",
+        "os": "linux",
+        "architecture": "x86_64",
+        "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+        "debug_assertions": false,
+        "config": {
+          "log_n": 16,
+          "repeats": 5,
+          "threads": 4,
+          "seed": 20261203,
+          "schedule": "linear-passes",
+          "reference": "shared-powers"
+        },
+        "proof_bytes": 145764,
+        "exact_seal_match": true,
+        "verified_all_samples": true,
+        "baseline_warm_proof": {
+          "samples_ns": [
+            101464716,
+            104392773,
+            110067344,
+            98104988,
+            139594224
+          ],
+          "median_ns": 104392773,
+          "p10_ns": 98104988,
+          "p90_ns": 110067344
+        },
+        "candidate_warm_proof": {
+          "samples_ns": [
+            99428495,
+            92095003,
+            96390592,
+            92426373,
+            105397574
+          ],
+          "median_ns": 96390592,
+          "p10_ns": 92095003,
+          "p90_ns": 99428495
+        },
+        "baseline_cold_proof": {
+          "samples_ns": [
+            113488454,
+            107954586,
+            108329997,
+            110919489,
+            97450897
+          ],
+          "median_ns": 108329997,
+          "p10_ns": 97450897,
+          "p90_ns": 110919489
+        },
+        "candidate_cold_proof": {
+          "samples_ns": [
+            107900094,
+            112803025,
+            95368330,
+            93862614,
+            83183840
+          ],
+          "median_ns": 95368330,
+          "p10_ns": 83183840,
+          "p90_ns": 107900094
+        },
+        "baseline_warm_verification": {
+          "samples_ns": [
+            1112649,
+            1098718,
+            1095362,
+            1063234,
+            1135543
+          ],
+          "median_ns": 1098718,
+          "p10_ns": 1063234,
+          "p90_ns": 1112649
+        },
+        "candidate_warm_verification": {
+          "samples_ns": [
+            1062944,
+            1067320,
+            1082914,
+            1097315,
+            1074681
+          ],
+          "median_ns": 1074681,
+          "p10_ns": 1062944,
+          "p90_ns": 1082914
+        },
+        "baseline_cold_verification": {
+          "samples_ns": [
+            1078967,
+            1608566,
+            1163005,
+            1104186,
+            1076303
+          ],
+          "median_ns": 1104186,
+          "p10_ns": 1076303,
+          "p90_ns": 1163005
+        },
+        "candidate_cold_verification": {
+          "samples_ns": [
+            1062152,
+            1083004,
+            1078096,
+            1163475,
+            1070054
+          ],
+          "median_ns": 1078096,
+          "p10_ns": 1062152,
+          "p90_ns": 1083004
+        },
+        "warm_speedup": 1.0830182783813591,
+        "cold_speedup": 1.135911649076795,
+        "candidate_cache_payload_bytes": 3014632
+      }
+    },
+    {
+      "round": 3,
+      "position": 4,
+      "case_id": "linear-passes-upstream-log16-t4",
+      "started_at_utc": "2026-12-04T04:08:57Z",
+      "finished_at_utc": "2026-12-04T04:09:00Z",
+      "report": {
+        "schema": "finite-fourier-lab/synthetic-stark-v3",
+        "scope": "Complete synthetic core STARK seal generated by risc0-zkp 3.0.6 and accepted by its independent verifier; no zkVM execution, recursion, Groth16 wrapping, or zero-knowledge masking claim",
+        "statement": "The committed product column equals the rowwise product of two public deterministic operand columns; operand commitment and trace length independently fixed by the verifier; accumulator column is constrained to zero",
+        "baseline": "Unmodified CpuHal<BabyBear>, SHA-256, same fixed Rayon pool and exact synthetic witness",
+        "candidate": "Shared-powers HAL with conventional coefficient-tiled polynomial mixing and shared FRI challenge powers with parallel output chunks; not the paper's saving recursion",
+        "timing": "ns per complete proof; includes host buffer allocations/copies, commitments, constraint evaluation, DEEP/FRI and seal generation; excludes deterministic fixture generation, expected code-root computation, verification and comparisons; warm uses one prior complete proof per backend; cold includes fresh HAL and on-demand cache construction, excludes final HAL/cache and seal drops; alternating backend order; same Rayon thread count; no cache flushing; separate verification fields time the upstream verifier and fixed-statement check, excluding seal comparisons",
+        "statistics": "All raw samples retained; medians use the middle sorted sample; p10/p90 use sorted[floor((sample_count-1)*p)] and are descriptive, not confidence intervals; with three samples p90 equals the median; speedups are the baseline median divided by the candidate median within this process",
+        "memory": "Retained candidate twiddle/coset field-buffer payload only; excludes maps, Arc/Mutex, allocator overhead, proof buffers and process RSS",
+        "os": "linux",
+        "architecture": "x86_64",
+        "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+        "debug_assertions": false,
+        "config": {
+          "log_n": 16,
+          "repeats": 5,
+          "threads": 4,
+          "seed": 20261203,
+          "schedule": "linear-passes",
+          "reference": "upstream"
+        },
+        "proof_bytes": 145764,
+        "exact_seal_match": true,
+        "verified_all_samples": true,
+        "baseline_warm_proof": {
+          "samples_ns": [
+            194321543,
+            175449480,
+            222356378,
+            183428030,
+            194450452
+          ],
+          "median_ns": 194321543,
+          "p10_ns": 175449480,
+          "p90_ns": 194450452
+        },
+        "candidate_warm_proof": {
+          "samples_ns": [
+            82922165,
+            87503747,
+            101933007,
+            101882918,
+            108608873
+          ],
+          "median_ns": 101882918,
+          "p10_ns": 82922165,
+          "p90_ns": 101933007
+        },
+        "baseline_cold_proof": {
+          "samples_ns": [
+            180250402,
+            194651706,
+            195085119,
+            197111896,
+            210364048
+          ],
+          "median_ns": 195085119,
+          "p10_ns": 180250402,
+          "p90_ns": 197111896
+        },
+        "candidate_cold_proof": {
+          "samples_ns": [
+            98074994,
+            100905743,
+            104977595,
+            102097932,
+            105576779
+          ],
+          "median_ns": 102097932,
+          "p10_ns": 98074994,
+          "p90_ns": 104977595
+        },
+        "baseline_warm_verification": {
+          "samples_ns": [
+            1083284,
+            1062794,
+            1084646,
+            1200020,
+            1075883
+          ],
+          "median_ns": 1083284,
+          "p10_ns": 1062794,
+          "p90_ns": 1084646
+        },
+        "candidate_warm_verification": {
+          "samples_ns": [
+            1062964,
+            1147571,
+            1069864,
+            1072888,
+            1282435
+          ],
+          "median_ns": 1072888,
+          "p10_ns": 1062964,
+          "p90_ns": 1147571
+        },
+        "baseline_cold_verification": {
+          "samples_ns": [
+            1076134,
+            1058256,
+            1064896,
+            1154291,
+            1085307
+          ],
+          "median_ns": 1076134,
+          "p10_ns": 1058256,
+          "p90_ns": 1085307
+        },
+        "candidate_cold_verification": {
+          "samples_ns": [
+            1100139,
+            1073629,
+            1534234,
+            1062853,
+            1134170
+          ],
+          "median_ns": 1100139,
+          "p10_ns": 1062853,
+          "p90_ns": 1134170
+        },
+        "warm_speedup": 1.9073024881364313,
+        "cold_speedup": 1.9107646470253679,
+        "candidate_cache_payload_bytes": 3014632
+      }
+    },
+    {
+      "round": 3,
+      "position": 5,
+      "case_id": "shared-powers-control-log16-t4",
+      "started_at_utc": "2026-12-04T04:09:00Z",
+      "finished_at_utc": "2026-12-04T04:09:03Z",
+      "report": {
+        "schema": "finite-fourier-lab/synthetic-stark-v3",
+        "scope": "Complete synthetic core STARK seal generated by risc0-zkp 3.0.6 and accepted by its independent verifier; no zkVM execution, recursion, Groth16 wrapping, or zero-knowledge masking claim",
+        "statement": "The committed product column equals the rowwise product of two public deterministic operand columns; operand commitment and trace length independently fixed by the verifier; accumulator column is constrained to zero",
+        "baseline": "Cached NativeNtt transforms and coset factors with conventional shared powers for equal-point evaluation and Horner fallback; local table uses 16n temporary bytes, not retained across calls; not the paper's saving recursion",
+        "candidate": "Cached NativeNtt transforms and coset factors with conventional shared powers for equal-point evaluation and Horner fallback; local table uses 16n temporary bytes, not retained across calls; not the paper's saving recursion",
+        "timing": "ns per complete proof; includes host buffer allocations/copies, commitments, constraint evaluation, DEEP/FRI and seal generation; excludes deterministic fixture generation, expected code-root computation, verification and comparisons; warm uses one prior complete proof per backend; cold includes fresh HAL and on-demand cache construction, excludes final HAL/cache and seal drops; alternating backend order; same Rayon thread count; no cache flushing; separate verification fields time the upstream verifier and fixed-statement check, excluding seal comparisons",
+        "statistics": "All raw samples retained; medians use the middle sorted sample; p10/p90 use sorted[floor((sample_count-1)*p)] and are descriptive, not confidence intervals; with three samples p90 equals the median; speedups are the baseline median divided by the candidate median within this process",
+        "memory": "Retained candidate twiddle/coset field-buffer payload only; excludes maps, Arc/Mutex, allocator overhead, proof buffers and process RSS",
+        "os": "linux",
+        "architecture": "x86_64",
+        "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+        "debug_assertions": false,
+        "config": {
+          "log_n": 16,
+          "repeats": 5,
+          "threads": 4,
+          "seed": 20261203,
+          "schedule": "shared-powers",
+          "reference": "shared-powers"
+        },
+        "proof_bytes": 145764,
+        "exact_seal_match": true,
+        "verified_all_samples": true,
+        "baseline_warm_proof": {
+          "samples_ns": [
+            105883828,
+            100985352,
+            103210995,
+            103372278,
+            100410009
+          ],
+          "median_ns": 103210995,
+          "p10_ns": 100410009,
+          "p90_ns": 103372278
+        },
+        "candidate_warm_proof": {
+          "samples_ns": [
+            115718187,
+            107645860,
+            97553856,
+            122967207,
+            120100497
+          ],
+          "median_ns": 115718187,
+          "p10_ns": 97553856,
+          "p90_ns": 120100497
+        },
+        "baseline_cold_proof": {
+          "samples_ns": [
+            98906707,
+            121771798,
+            108878128,
+            106860335,
+            110181575
+          ],
+          "median_ns": 108878128,
+          "p10_ns": 98906707,
+          "p90_ns": 110181575
+        },
+        "candidate_cold_proof": {
+          "samples_ns": [
+            114965601,
+            186533538,
+            102230931,
+            94233769,
+            97762581
+          ],
+          "median_ns": 102230931,
+          "p10_ns": 94233769,
+          "p90_ns": 114965601
+        },
+        "baseline_warm_verification": {
+          "samples_ns": [
+            1063073,
+            1127060,
+            1070415,
+            1065818,
+            1069514
+          ],
+          "median_ns": 1069514,
+          "p10_ns": 1063073,
+          "p90_ns": 1070415
+        },
+        "candidate_warm_verification": {
+          "samples_ns": [
+            1077285,
+            1097235,
+            1085968,
+            1149424,
+            1157706
+          ],
+          "median_ns": 1097235,
+          "p10_ns": 1077285,
+          "p90_ns": 1149424
+        },
+        "baseline_cold_verification": {
+          "samples_ns": [
+            1075352,
+            1061041,
+            1209004,
+            1074020,
+            1057746
+          ],
+          "median_ns": 1074020,
+          "p10_ns": 1057746,
+          "p90_ns": 1075352
+        },
+        "candidate_cold_verification": {
+          "samples_ns": [
+            1068722,
+            1074851,
+            1061492,
+            1058777,
+            1061371
+          ],
+          "median_ns": 1061492,
+          "p10_ns": 1058777,
+          "p90_ns": 1068722
+        },
+        "warm_speedup": 0.891916799560643,
+        "cold_speedup": 1.0650213877050576,
+        "candidate_cache_payload_bytes": 3014632
+      }
+    },
+    {
+      "round": 3,
+      "position": 6,
+      "case_id": "linear-passes-shared-log13-t1",
+      "started_at_utc": "2026-12-04T04:09:03Z",
+      "finished_at_utc": "2026-12-04T04:09:04Z",
+      "report": {
+        "schema": "finite-fourier-lab/synthetic-stark-v3",
+        "scope": "Complete synthetic core STARK seal generated by risc0-zkp 3.0.6 and accepted by its independent verifier; no zkVM execution, recursion, Groth16 wrapping, or zero-knowledge masking claim",
+        "statement": "The committed product column equals the rowwise product of two public deterministic operand columns; operand commitment and trace length independently fixed by the verifier; accumulator column is constrained to zero",
+        "baseline": "Cached NativeNtt transforms and coset factors with conventional shared powers for equal-point evaluation and Horner fallback; local table uses 16n temporary bytes, not retained across calls; not the paper's saving recursion",
+        "candidate": "Shared-powers HAL with conventional coefficient-tiled polynomial mixing and shared FRI challenge powers with parallel output chunks; not the paper's saving recursion",
+        "timing": "ns per complete proof; includes host buffer allocations/copies, commitments, constraint evaluation, DEEP/FRI and seal generation; excludes deterministic fixture generation, expected code-root computation, verification and comparisons; warm uses one prior complete proof per backend; cold includes fresh HAL and on-demand cache construction, excludes final HAL/cache and seal drops; alternating backend order; same Rayon thread count; no cache flushing; separate verification fields time the upstream verifier and fixed-statement check, excluding seal comparisons",
+        "statistics": "All raw samples retained; medians use the middle sorted sample; p10/p90 use sorted[floor((sample_count-1)*p)] and are descriptive, not confidence intervals; with three samples p90 equals the median; speedups are the baseline median divided by the candidate median within this process",
+        "memory": "Retained candidate twiddle/coset field-buffer payload only; excludes maps, Arc/Mutex, allocator overhead, proof buffers and process RSS",
+        "os": "linux",
+        "architecture": "x86_64",
+        "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+        "debug_assertions": false,
+        "config": {
+          "log_n": 13,
+          "repeats": 5,
+          "threads": 1,
+          "seed": 20261203,
+          "schedule": "linear-passes",
+          "reference": "shared-powers"
+        },
+        "proof_bytes": 113380,
+        "exact_seal_match": true,
+        "verified_all_samples": true,
+        "baseline_warm_proof": {
+          "samples_ns": [
+            28847615,
+            29720743,
+            30168728,
+            28748546,
+            28964011
+          ],
+          "median_ns": 28964011,
+          "p10_ns": 28748546,
+          "p90_ns": 29720743
+        },
+        "candidate_warm_proof": {
+          "samples_ns": [
+            28924141,
+            28278888,
+            30207306,
+            28334862,
+            28289473
+          ],
+          "median_ns": 28334862,
+          "p10_ns": 28278888,
+          "p90_ns": 28924141
+        },
+        "baseline_cold_proof": {
+          "samples_ns": [
+            30167807,
+            29638358,
+            29850939,
+            31401618,
+            29916088
+          ],
+          "median_ns": 29916088,
+          "p10_ns": 29638358,
+          "p90_ns": 30167807
+        },
+        "candidate_cold_proof": {
+          "samples_ns": [
+            32993489,
+            28293270,
+            28998924,
+            30964529,
+            29238124
+          ],
+          "median_ns": 29238124,
+          "p10_ns": 28293270,
+          "p90_ns": 30964529
+        },
+        "baseline_warm_verification": {
+          "samples_ns": [
+            434926,
+            437149,
+            431450,
+            432091,
+            430109
+          ],
+          "median_ns": 432091,
+          "p10_ns": 430109,
+          "p90_ns": 434926
+        },
+        "candidate_warm_verification": {
+          "samples_ns": [
+            446754,
+            431030,
+            453575,
+            431441,
+            430229
+          ],
+          "median_ns": 431441,
+          "p10_ns": 430229,
+          "p90_ns": 446754
+        },
+        "baseline_cold_verification": {
+          "samples_ns": [
+            433795,
+            433785,
+            446614,
+            438742,
+            502708
+          ],
+          "median_ns": 438742,
+          "p10_ns": 433785,
+          "p90_ns": 446614
+        },
+        "candidate_cold_verification": {
+          "samples_ns": [
+            436118,
+            430199,
+            438522,
+            436048,
+            431510
+          ],
+          "median_ns": 436048,
+          "p10_ns": 430199,
+          "p90_ns": 436118
+        },
+        "warm_speedup": 1.0222040608491405,
+        "cold_speedup": 1.0231876710010532,
+        "candidate_cache_payload_bytes": 376808
+      }
+    }
+  ],
+  "completed_processes": 18,
+  "proof_counts": {
+    "timed_proofs": 360,
+    "upstream_oracle_proofs": 18,
+    "other_warmup_proofs": 33,
+    "oracle_and_warmup_proofs": 51,
+    "total_verified_proofs": 411
+  },
+  "source_and_binary_checks_after_processes": 18,
+  "case_summaries": [
+    {
+      "case_id": "shared-powers-control-log16-t4",
+      "config": {
+        "log_n": 16,
+        "repeats": 5,
+        "threads": 4,
+        "seed": 20261203,
+        "schedule": "shared-powers",
+        "reference": "shared-powers"
+      },
+      "proof_bytes": 145764,
+      "warm": {
+        "process_ratios": [
+          0.9640630742045517,
+          0.9179913408664152,
+          1.1211808102421645
+        ],
+        "median_ratio": 0.9640630742045517,
+        "ratio_range": [
+          0.9179913408664152,
+          1.1211808102421645
+        ],
+        "median_time_reduction_percent": 3.593692579544827,
+        "median_speedup": 1.0372765296763387,
+        "actual_median_ratio_pair": {
+          "round": 1,
+          "position": 1,
+          "reference_median_ns": 118898178,
+          "candidate_median_ns": 114625343,
+          "saved_ns": 4272835,
+          "ratio": 0.9640630742045517
+        }
+      },
+      "fresh_hal": {
+        "process_ratios": [
+          0.9427622092938597,
+          1.1052966098206514,
+          0.9389482798602121
+        ],
+        "median_ratio": 0.9427622092938597,
+        "ratio_range": [
+          0.9389482798602121,
+          1.1052966098206514
+        ],
+        "median_time_reduction_percent": 5.723779070614032,
+        "median_speedup": 1.0607128607212757,
+        "actual_median_ratio_pair": {
+          "round": 1,
+          "position": 1,
+          "reference_median_ns": 118739279,
+          "candidate_median_ns": 111942905,
+          "saved_ns": 6796374,
+          "ratio": 0.9427622092938597
+        }
+      },
+      "proof_counts": {
+        "timed_proofs": 60,
+        "upstream_oracle_proofs": 3,
+        "other_warmup_proofs": 6,
+        "oracle_and_warmup_proofs": 9,
+        "total_verified_proofs": 69
+      }
+    },
+    {
+      "case_id": "linear-passes-shared-log13-t1",
+      "config": {
+        "log_n": 13,
+        "repeats": 5,
+        "threads": 1,
+        "seed": 20261203,
+        "schedule": "linear-passes",
+        "reference": "shared-powers"
+      },
+      "proof_bytes": 113380,
+      "warm": {
+        "process_ratios": [
+          0.9360977395549138,
+          0.9702156228120569,
+          0.9782782502050562
+        ],
+        "median_ratio": 0.9702156228120569,
+        "ratio_range": [
+          0.9360977395549138,
+          0.9782782502050562
+        ],
+        "median_time_reduction_percent": 2.9784377187943134,
+        "median_speedup": 1.0306987194265298,
+        "actual_median_ratio_pair": {
+          "round": 2,
+          "position": 1,
+          "reference_median_ns": 29046973,
+          "candidate_median_ns": 28181827,
+          "saved_ns": 865146,
+          "ratio": 0.9702156228120569
+        }
+      },
+      "fresh_hal": {
+        "process_ratios": [
+          0.9565158639510015,
+          1.0244961174283411,
+          0.9773378123503313
+        ],
+        "median_ratio": 0.9773378123503313,
+        "ratio_range": [
+          0.9565158639510015,
+          1.0244961174283411
+        ],
+        "median_time_reduction_percent": 2.2662187649668653,
+        "median_speedup": 1.0231876710010532,
+        "actual_median_ratio_pair": {
+          "round": 3,
+          "position": 6,
+          "reference_median_ns": 29916088,
+          "candidate_median_ns": 29238124,
+          "saved_ns": 677964,
+          "ratio": 0.9773378123503313
+        }
+      },
+      "proof_counts": {
+        "timed_proofs": 60,
+        "upstream_oracle_proofs": 3,
+        "other_warmup_proofs": 6,
+        "oracle_and_warmup_proofs": 9,
+        "total_verified_proofs": 69
+      }
+    },
+    {
+      "case_id": "linear-passes-shared-log13-t4",
+      "config": {
+        "log_n": 13,
+        "repeats": 5,
+        "threads": 4,
+        "seed": 20261203,
+        "schedule": "linear-passes",
+        "reference": "shared-powers"
+      },
+      "proof_bytes": 113380,
+      "warm": {
+        "process_ratios": [
+          0.9299943204569925,
+          0.8970313512793663,
+          0.8951234539452934
+        ],
+        "median_ratio": 0.8970313512793663,
+        "ratio_range": [
+          0.8951234539452934,
+          0.9299943204569925
+        ],
+        "median_time_reduction_percent": 10.296864872063372,
+        "median_speedup": 1.1147882385312147,
+        "actual_median_ratio_pair": {
+          "round": 2,
+          "position": 2,
+          "reference_median_ns": 14597618,
+          "candidate_median_ns": 13094521,
+          "saved_ns": 1503097,
+          "ratio": 0.8970313512793663
+        }
+      },
+      "fresh_hal": {
+        "process_ratios": [
+          0.9049686426728338,
+          0.9222113535977131,
+          0.8222240758541787
+        ],
+        "median_ratio": 0.9049686426728338,
+        "ratio_range": [
+          0.8222240758541787,
+          0.9222113535977131
+        ],
+        "median_time_reduction_percent": 9.503135732716617,
+        "median_speedup": 1.1050106631833012,
+        "actual_median_ratio_pair": {
+          "round": 1,
+          "position": 3,
+          "reference_median_ns": 14976404,
+          "candidate_median_ns": 13553176,
+          "saved_ns": 1423228,
+          "ratio": 0.9049686426728338
+        }
+      },
+      "proof_counts": {
+        "timed_proofs": 60,
+        "upstream_oracle_proofs": 3,
+        "other_warmup_proofs": 6,
+        "oracle_and_warmup_proofs": 9,
+        "total_verified_proofs": 69
+      }
+    },
+    {
+      "case_id": "linear-passes-shared-log16-t1",
+      "config": {
+        "log_n": 16,
+        "repeats": 5,
+        "threads": 1,
+        "seed": 20261203,
+        "schedule": "linear-passes",
+        "reference": "shared-powers"
+      },
+      "proof_bytes": 145764,
+      "warm": {
+        "process_ratios": [
+          1.0192154000481453,
+          0.9757749487085767,
+          0.980875056048518
+        ],
+        "median_ratio": 0.980875056048518,
+        "ratio_range": [
+          0.9757749487085767,
+          1.0192154000481453
+        ],
+        "median_time_reduction_percent": 1.912494395148201,
+        "median_speedup": 1.019497839030108,
+        "actual_median_ratio_pair": {
+          "round": 3,
+          "position": 2,
+          "reference_median_ns": 259036733,
+          "candidate_median_ns": 254082670,
+          "saved_ns": 4954063,
+          "ratio": 0.980875056048518
+        }
+      },
+      "fresh_hal": {
+        "process_ratios": [
+          0.9847254084743929,
+          0.9667019239352462,
+          0.9772429890059069
+        ],
+        "median_ratio": 0.9772429890059069,
+        "ratio_range": [
+          0.9667019239352462,
+          0.9847254084743929
+        ],
+        "median_time_reduction_percent": 2.2757010994093108,
+        "median_speedup": 1.0232869524264814,
+        "actual_median_ratio_pair": {
+          "round": 3,
+          "position": 2,
+          "reference_median_ns": 270769127,
+          "candidate_median_ns": 264607231,
+          "saved_ns": 6161896,
+          "ratio": 0.9772429890059069
+        }
+      },
+      "proof_counts": {
+        "timed_proofs": 60,
+        "upstream_oracle_proofs": 3,
+        "other_warmup_proofs": 6,
+        "oracle_and_warmup_proofs": 9,
+        "total_verified_proofs": 69
+      }
+    },
+    {
+      "case_id": "linear-passes-shared-log16-t4",
+      "config": {
+        "log_n": 16,
+        "repeats": 5,
+        "threads": 4,
+        "seed": 20261203,
+        "schedule": "linear-passes",
+        "reference": "shared-powers"
+      },
+      "proof_bytes": 145764,
+      "warm": {
+        "process_ratios": [
+          0.9627940386408431,
+          0.9013463757047522,
+          0.9233454503598635
+        ],
+        "median_ratio": 0.9233454503598635,
+        "ratio_range": [
+          0.9013463757047522,
+          0.9627940386408431
+        ],
+        "median_time_reduction_percent": 7.665454964013652,
+        "median_speedup": 1.0830182783813591,
+        "actual_median_ratio_pair": {
+          "round": 3,
+          "position": 3,
+          "reference_median_ns": 104392773,
+          "candidate_median_ns": 96390592,
+          "saved_ns": 8002181,
+          "ratio": 0.9233454503598635
+        }
+      },
+      "fresh_hal": {
+        "process_ratios": [
+          0.9128489406419861,
+          0.9477693406653209,
+          0.8803501582299499
+        ],
+        "median_ratio": 0.9128489406419861,
+        "ratio_range": [
+          0.8803501582299499,
+          0.9477693406653209
+        ],
+        "median_time_reduction_percent": 8.715105935801393,
+        "median_speedup": 1.0954715018858678,
+        "actual_median_ratio_pair": {
+          "round": 1,
+          "position": 5,
+          "reference_median_ns": 104242049,
+          "candidate_median_ns": 95157244,
+          "saved_ns": 9084805,
+          "ratio": 0.9128489406419861
+        }
+      },
+      "proof_counts": {
+        "timed_proofs": 60,
+        "upstream_oracle_proofs": 3,
+        "other_warmup_proofs": 6,
+        "oracle_and_warmup_proofs": 9,
+        "total_verified_proofs": 69
+      }
+    },
+    {
+      "case_id": "linear-passes-upstream-log16-t4",
+      "config": {
+        "log_n": 16,
+        "repeats": 5,
+        "threads": 4,
+        "seed": 20261203,
+        "schedule": "linear-passes",
+        "reference": "upstream"
+      },
+      "proof_bytes": 145764,
+      "warm": {
+        "process_ratios": [
+          0.45742147053120735,
+          0.4683552063043081,
+          0.5243006844588508
+        ],
+        "median_ratio": 0.4683552063043081,
+        "ratio_range": [
+          0.45742147053120735,
+          0.5243006844588508
+        ],
+        "median_time_reduction_percent": 53.164479369569186,
+        "median_speedup": 2.1351315978545187,
+        "actual_median_ratio_pair": {
+          "round": 2,
+          "position": 5,
+          "reference_median_ns": 197102549,
+          "candidate_median_ns": 92314005,
+          "saved_ns": 104788544,
+          "ratio": 0.4683552063043081
+        }
+      },
+      "fresh_hal": {
+        "process_ratios": [
+          0.4992705670025187,
+          0.49260752408087805,
+          0.5233506918587676
+        ],
+        "median_ratio": 0.4992705670025187,
+        "ratio_range": [
+          0.49260752408087805,
+          0.5233506918587676
+        ],
+        "median_time_reduction_percent": 50.07294329974813,
+        "median_speedup": 2.00292199478876,
+        "actual_median_ratio_pair": {
+          "round": 1,
+          "position": 6,
+          "reference_median_ns": 197522597,
+          "candidate_median_ns": 98617219,
+          "saved_ns": 98905378,
+          "ratio": 0.4992705670025187
+        }
+      },
+      "proof_counts": {
+        "timed_proofs": 60,
+        "upstream_oracle_proofs": 3,
+        "other_warmup_proofs": 3,
+        "oracle_and_warmup_proofs": 6,
+        "total_verified_proofs": 66
+      }
+    }
+  ]
+}

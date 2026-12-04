@@ -1,0 +1,493 @@
+{
+  "schema_version": 1,
+  "provenance": {
+    "script_sha256": "a4d3234c844c32f3bbfb7eca412005db2802c3313176283ebf02c00a1098d1a8",
+    "repository_revision_at_run": "64125df62fe61866915c4a66676204eb267fa348aa7f457535b05cb4cc533478",
+    "paper_revision": "3344da59991ed94f9ba711217b29c1d760badfa6",
+    "field_modulus": 2013265921
+  },
+  "source_revision": "3344da59991ed94f9ba711217b29c1d760badfa6",
+  "source_equations": {
+    "query_and_arity": "https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/preprints/The-logarithmic-exponent-of-finite-Fourier-transforms-November-24-2026/build/kernel.tex#L48-L74",
+    "hamming_and_rectangles": "https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/preprints/The-logarithmic-exponent-of-finite-Fourier-transforms-November-24-2026/build/kernel.tex#L115-L164",
+    "generic_predictor": "https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/preprints/The-logarithmic-exponent-of-finite-Fourier-transforms-November-24-2026/build/repair.tex#L64-L111",
+    "matrix_root": "https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/preprints/The-logarithmic-exponent-of-finite-Fourier-transforms-November-24-2026/build/repair.tex#L128-L175",
+    "pencil_stages": "https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/preprints/The-logarithmic-exponent-of-finite-Fourier-transforms-November-24-2026/build/repair.tex#L245-L263",
+    "hermite_repair": "https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/preprints/The-logarithmic-exponent-of-finite-Fourier-transforms-November-24-2026/build/repair.tex#L188-L240",
+    "jet_packing": "https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/preprints/The-logarithmic-exponent-of-finite-Fourier-transforms-November-24-2026/build/packing.tex#L37-L67",
+    "jet_kronecker": "https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/preprints/The-logarithmic-exponent-of-finite-Fourier-transforms-November-24-2026/build/packing.tex#L141-L161"
+  },
+  "base_field_grid": {
+    "factorization_of_p_minus_one": "3*5*2^27",
+    "available_distinct_odd_prime_axes": [
+      3,
+      5
+    ],
+    "maximum_squarefree_odd_grid_N": 15
+  },
+  "paired_kernel_oracles": [
+    {
+      "ell": 3,
+      "root": 1314723123,
+      "coefficient_checks": 162,
+      "identity": "inverse Fourier of zeta^(aXZ) equals ell^-1 zeta^((x-s)(t-y)/a)"
+    },
+    {
+      "ell": 5,
+      "root": 815036133,
+      "coefficient_checks": 2500,
+      "identity": "inverse Fourier of zeta^(aXZ) equals ell^-1 zeta^((x-s)(t-y)/a)"
+    }
+  ],
+  "minimum_literal_hamming_instances": [
+    {
+      "ell": 3,
+      "q": 2,
+      "L": 3,
+      "m": 4,
+      "charged_cost_model": "Separate 2D-call kernels per rectangle and active query power; all m*(ell-1) powers active; no fusion",
+      "labels": 8,
+      "gram_rank_D": 4,
+      "charged_rank": 4,
+      "literal_charged_rectangles": 6,
+      "A": 14,
+      "row_entries_f1": 4782969,
+      "shift_rows_lower_bound": 81,
+      "total_entries_before_matrix_root_or_extension": 3099363912,
+      "charged_calls_per_row_per_power_rank_lower_bound": "16",
+      "charged_calls_per_row_all_powers_rank_lower_bound": "32",
+      "literal_charged_calls_per_row_all_powers": "48",
+      "direct_axis_calls_per_row": 14
+    },
+    {
+      "ell": 5,
+      "q": 2,
+      "L": 5,
+      "m": 6,
+      "charged_cost_model": "Separate 2D-call kernels per rectangle and active query power; all m*(ell-1) powers active; no fusion",
+      "labels": 32,
+      "gram_rank_D": 16,
+      "charged_rank": 6,
+      "literal_charged_rectangles": 10,
+      "A": 42,
+      "row_entries_f1": 227373675443232059478759765625,
+      "shift_rows_lower_bound": 15625,
+      "total_entries_before_matrix_root_or_extension": 113686837721616029739379882812500000,
+      "charged_calls_per_row_per_power_rank_lower_bound": "36",
+      "charged_calls_per_row_all_powers_rank_lower_bound": "144",
+      "literal_charged_calls_per_row_all_powers": "240",
+      "direct_axis_calls_per_row": 42
+    }
+  ],
+  "small_geometry_oracles": [
+    {
+      "ell": 3,
+      "nondegenerate_symmetric_forms_checked": 18,
+      "forms_with_orthogonal_norm_one_pair": 6,
+      "unit_vectors_when_free_pair_exists": 4,
+      "geometry": "two orthogonal direction lines, with two signs each"
+    },
+    {
+      "ell": 5,
+      "nondegenerate_symmetric_forms_checked": 100,
+      "forms_with_orthogonal_norm_one_pair": 60,
+      "unit_vectors_when_free_pair_exists": 4,
+      "geometry": "two orthogonal direction lines, with two signs each"
+    }
+  ],
+  "published_window_gates": [
+    {
+      "ell": 3,
+      "first_prescribed_window_omitting_a_count": {
+        "m": 61,
+        "window": [
+          1,
+          121
+        ],
+        "degree_bound": 120,
+        "matrix_root_exponent": 243,
+        "hermite_pencil_stages": 1215
+      },
+      "first_prescribed_degree_bound_below_m": {
+        "m": 325,
+        "window": [
+          163,
+          487
+        ],
+        "degree_bound": 324,
+        "matrix_root_exponent": 729,
+        "hermite_pencil_stages": 3645
+      },
+      "search_domain": "m > 1, m = 1 mod ell; increasing order",
+      "minimum_row_entries_log2_at_degree_gate": 1030.2256254687516
+    },
+    {
+      "ell": 5,
+      "first_prescribed_window_omitting_a_count": {
+        "m": 61,
+        "window": [
+          2,
+          242
+        ],
+        "degree_bound": 240,
+        "matrix_root_exponent": 625,
+        "hermite_pencil_stages": 4375
+      },
+      "first_prescribed_degree_bound_below_m": {
+        "m": 1546,
+        "window": [
+          2320,
+          3864
+        ],
+        "degree_bound": 1544,
+        "matrix_root_exponent": 3125,
+        "hermite_pencil_stages": 21875
+      },
+      "search_domain": "m > 1, m = 1 mod ell; increasing order",
+      "minimum_row_entries_log2_at_degree_gate": 7179.401669391724
+    }
+  ],
+  "small_predictor_screens": [
+    {
+      "ell": 3,
+      "m": 2,
+      "count_distribution": [
+        1,
+        2,
+        3,
+        2,
+        1
+      ],
+      "windows_screened": 9,
+      "best_window_among_degree_bound_below_m": [
+        1,
+        2
+      ],
+      "degree_bound": 1,
+      "actual_bad_shifts": 4,
+      "all_shifts": 9,
+      "hermite_full_conversions_per_input": "16/9",
+      "includes_accidental_correct_counts_outside_window": true
+    },
+    {
+      "ell": 3,
+      "m": 3,
+      "count_distribution": [
+        1,
+        3,
+        6,
+        7,
+        6,
+        3,
+        1
+      ],
+      "windows_screened": 18,
+      "best_window_among_degree_bound_below_m": [
+        2,
+        4
+      ],
+      "degree_bound": 2,
+      "actual_bad_shifts": 8,
+      "all_shifts": 27,
+      "hermite_full_conversions_per_input": "32/27",
+      "includes_accidental_correct_counts_outside_window": true
+    },
+    {
+      "ell": 3,
+      "m": 4,
+      "count_distribution": [
+        1,
+        4,
+        10,
+        16,
+        19,
+        16,
+        10,
+        4,
+        1
+      ],
+      "windows_screened": 30,
+      "best_window_among_degree_bound_below_m": [
+        2,
+        5
+      ],
+      "degree_bound": 3,
+      "actual_bad_shifts": 20,
+      "all_shifts": 81,
+      "hermite_full_conversions_per_input": "80/81",
+      "includes_accidental_correct_counts_outside_window": true
+    },
+    {
+      "ell": 5,
+      "m": 2,
+      "count_distribution": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        4,
+        3,
+        2,
+        1
+      ],
+      "windows_screened": 17,
+      "best_window_among_degree_bound_below_m": [
+        3,
+        4
+      ],
+      "degree_bound": 1,
+      "actual_bad_shifts": 16,
+      "all_shifts": 25,
+      "hermite_full_conversions_per_input": "64/25",
+      "includes_accidental_correct_counts_outside_window": true
+    },
+    {
+      "ell": 5,
+      "m": 3,
+      "count_distribution": [
+        1,
+        3,
+        6,
+        10,
+        15,
+        18,
+        19,
+        18,
+        15,
+        10,
+        6,
+        3,
+        1
+      ],
+      "windows_screened": 36,
+      "best_window_among_degree_bound_below_m": [
+        5,
+        7
+      ],
+      "degree_bound": 2,
+      "actual_bad_shifts": 70,
+      "all_shifts": 125,
+      "hermite_full_conversions_per_input": "56/25",
+      "includes_accidental_correct_counts_outside_window": true
+    },
+    {
+      "ell": 5,
+      "m": 6,
+      "count_distribution": [
+        1,
+        6,
+        21,
+        56,
+        126,
+        246,
+        426,
+        666,
+        951,
+        1246,
+        1506,
+        1686,
+        1751,
+        1686,
+        1506,
+        1246,
+        951,
+        666,
+        426,
+        246,
+        126,
+        56,
+        21,
+        6,
+        1
+      ],
+      "windows_screened": 135,
+      "best_window_among_degree_bound_below_m": [
+        9,
+        14
+      ],
+      "degree_bound": 5,
+      "actual_bad_shifts": 6244,
+      "all_shifts": 15625,
+      "hermite_full_conversions_per_input": "24976/15625",
+      "includes_accidental_correct_counts_outside_window": true
+    }
+  ],
+  "jet_packing_identity_oracle": {
+    "n": 16,
+    "e": 1,
+    "r": 9,
+    "N": 15,
+    "packing_volume": 135,
+    "product_coefficients_checked": 31,
+    "input_index_pairs_checked_for_no_wrap_and_gathering": 256,
+    "transformed_synthetic_operand_pairs_checked": 1,
+    "outer_transform_root": 782564966
+  },
+  "ordinary_NTT_instantiation_of_point_products": [
+    {
+      "n": 8192,
+      "e": 1,
+      "N": 3,
+      "r": 21846,
+      "extension_degree_scope": "minimum degree for an N-th root over BabyBear",
+      "base_field_volume": 65538,
+      "jet_kronecker_operand_length": 21846,
+      "point_product_NTT_length": 65536,
+      "point_NTT_butterflies_vs_direct_product_ratio": "96/7",
+      "ratio_float": 13.714285714285714,
+      "paper_recursive_argument_6er_below_n": false
+    },
+    {
+      "n": 8192,
+      "e": 1,
+      "N": 5,
+      "r": 13108,
+      "extension_degree_scope": "minimum degree for an N-th root over BabyBear",
+      "base_field_volume": 65540,
+      "jet_kronecker_operand_length": 13108,
+      "point_product_NTT_length": 32768,
+      "point_NTT_butterflies_vs_direct_product_ratio": "75/7",
+      "ratio_float": 10.714285714285714,
+      "paper_recursive_argument_6er_below_n": false
+    },
+    {
+      "n": 8192,
+      "e": 1,
+      "N": 15,
+      "r": 4370,
+      "extension_degree_scope": "minimum degree for an N-th root over BabyBear",
+      "base_field_volume": 65550,
+      "jet_kronecker_operand_length": 4370,
+      "point_product_NTT_length": 16384,
+      "point_NTT_butterflies_vs_direct_product_ratio": "15",
+      "ratio_float": 15.0,
+      "paper_recursive_argument_6er_below_n": false
+    },
+    {
+      "n": 8192,
+      "e": 3,
+      "N": 105,
+      "r": 209,
+      "extension_degree_scope": "minimum degree for an N-th root over BabyBear",
+      "base_field_volume": 65835,
+      "jet_kronecker_operand_length": 1043,
+      "point_product_NTT_length": 4096,
+      "point_NTT_butterflies_vs_direct_product_ratio": "45/2",
+      "ratio_float": 22.5,
+      "paper_recursive_argument_6er_below_n": true
+    },
+    {
+      "n": 8192,
+      "e": 2,
+      "N": 93,
+      "r": 353,
+      "extension_degree_scope": "minimum degree for an N-th root over BabyBear",
+      "base_field_volume": 65658,
+      "jet_kronecker_operand_length": 1058,
+      "point_product_NTT_length": 4096,
+      "point_NTT_butterflies_vs_direct_product_ratio": "279/14",
+      "ratio_float": 19.928571428571427,
+      "paper_recursive_argument_6er_below_n": true
+    },
+    {
+      "n": 8192,
+      "e": 2,
+      "N": 465,
+      "r": 71,
+      "extension_degree_scope": "minimum degree for an N-th root over BabyBear",
+      "base_field_volume": 66030,
+      "jet_kronecker_operand_length": 212,
+      "point_product_NTT_length": 512,
+      "point_NTT_butterflies_vs_direct_product_ratio": "4185/448",
+      "ratio_float": 9.341517857142858,
+      "paper_recursive_argument_6er_below_n": true
+    },
+    {
+      "n": 262144,
+      "e": 1,
+      "N": 3,
+      "r": 699051,
+      "extension_degree_scope": "minimum degree for an N-th root over BabyBear",
+      "base_field_volume": 2097153,
+      "jet_kronecker_operand_length": 699051,
+      "point_product_NTT_length": 2097152,
+      "point_NTT_butterflies_vs_direct_product_ratio": "252/19",
+      "ratio_float": 13.263157894736842,
+      "paper_recursive_argument_6er_below_n": false
+    },
+    {
+      "n": 262144,
+      "e": 1,
+      "N": 5,
+      "r": 419431,
+      "extension_degree_scope": "minimum degree for an N-th root over BabyBear",
+      "base_field_volume": 2097155,
+      "jet_kronecker_operand_length": 419431,
+      "point_product_NTT_length": 1048576,
+      "point_NTT_butterflies_vs_direct_product_ratio": "200/19",
+      "ratio_float": 10.526315789473685,
+      "paper_recursive_argument_6er_below_n": false
+    },
+    {
+      "n": 262144,
+      "e": 1,
+      "N": 15,
+      "r": 139811,
+      "extension_degree_scope": "minimum degree for an N-th root over BabyBear",
+      "base_field_volume": 2097165,
+      "jet_kronecker_operand_length": 139811,
+      "point_product_NTT_length": 524288,
+      "point_NTT_butterflies_vs_direct_product_ratio": "15",
+      "ratio_float": 15.0,
+      "paper_recursive_argument_6er_below_n": false
+    },
+    {
+      "n": 262144,
+      "e": 3,
+      "N": 105,
+      "r": 6658,
+      "extension_degree_scope": "minimum degree for an N-th root over BabyBear",
+      "base_field_volume": 2097270,
+      "jet_kronecker_operand_length": 33288,
+      "point_product_NTT_length": 131072,
+      "point_NTT_butterflies_vs_direct_product_ratio": "1785/76",
+      "ratio_float": 23.486842105263158,
+      "paper_recursive_argument_6er_below_n": true
+    },
+    {
+      "n": 262144,
+      "e": 2,
+      "N": 93,
+      "r": 11276,
+      "extension_degree_scope": "minimum degree for an N-th root over BabyBear",
+      "base_field_volume": 2097336,
+      "jet_kronecker_operand_length": 33827,
+      "point_product_NTT_length": 131072,
+      "point_NTT_butterflies_vs_direct_product_ratio": "1581/76",
+      "ratio_float": 20.80263157894737,
+      "paper_recursive_argument_6er_below_n": true
+    },
+    {
+      "n": 262144,
+      "e": 2,
+      "N": 465,
+      "r": 2256,
+      "extension_degree_scope": "minimum degree for an N-th root over BabyBear",
+      "base_field_volume": 2098080,
+      "jet_kronecker_operand_length": 6767,
+      "point_product_NTT_length": 16384,
+      "point_NTT_butterflies_vs_direct_product_ratio": "3255/304",
+      "ratio_float": 10.707236842105264,
+      "paper_recursive_argument_6er_below_n": true
+    }
+  ],
+  "scope": [
+    "No implementation or timing claim for an odd-prime saving template.",
+    "No cyclic-NTT bridge is established by these tensor identities.",
+    "Bounded identities and parameter screens do not establish a uniform-f saving construction.",
+    "Charged-rank counts presume separate ordinary 2D-axis kernels per rank component.",
+    "The packing point-product ratios describe conventional full-NTT child products only.",
+    "Other predictors, fused endpoints, jet algorithms and custom geometries are not ruled out."
+  ]
+}
