@@ -1,0 +1,153 @@
+{
+  "schema": 1,
+  "files": [
+    {
+      "path": "integration/src/linear.rs",
+      "blob": "9432577bcdb18c2599b0aea0ca424682f4d7c3eb816215124f201c68f137619e",
+      "replacements": [
+        {
+          "old": "\n#[cfg(test)]\nmod tests {",
+          "new": "\n@@WIDE_FOLD_SOURCE@@\n#[cfg(test)]\nmod tests {"
+        },
+        {
+          "old": "                            let mut actual = original;\n                            fri_fold(&mut actual, &input, &mix);\n                            assert_eq!(actual.as_slice(), &*expected.as_slice(), \"count={count}\");",
+          "new": "                            for fold in [fri_fold as fn(&mut [Fp], &[Fp], &Fp4), fri_fold_wide] {\n                                let mut actual = original.clone();\n                                fold(&mut actual, &input, &mix);\n                                assert_eq!(actual.as_slice(), &*expected.as_slice(), \"count={count}\");\n                            }"
+        },
+        {
+          "old": "    #[test]\n    fn fri_rejects_invalid_shapes_before_mutation() {",
+          "new": "    #[test]\n    fn wide_fold_maximum_reduced_words() {\n        let max = Fp::new_raw(2_013_265_920);\n        for count in [1, 257] {\n            let input = vec![max; 4 * count * FRI_FOLD];\n            let mut expected = vec![Fp::ZERO; 4 * count];\n            let mut actual = expected.clone();\n            for mix in [Fp4::ZERO, Fp4::ONE, -Fp4::ONE, Fp4::from([max; 4])] {\n                fri_fold(&mut expected, &input, &mix);\n                fri_fold_wide(&mut actual, &input, &mix);\n                assert_eq!(actual, expected);\n            }\n        }\n    }\n\n    #[test]\n    fn fri_rejects_invalid_shapes_before_mutation() {"
+        },
+        {
+          "old": "            assert!(catch_unwind(AssertUnwindSafe(|| {\n                fri_fold(&mut actual, &input, &challenges()[3]);\n            }))\n            .is_err());\n            assert_eq!(actual, original);",
+          "new": "            for fold in [fri_fold as fn(&mut [Fp], &[Fp], &Fp4), fri_fold_wide] {\n                assert!(catch_unwind(AssertUnwindSafe(|| {\n                    fold(&mut actual, &input, &challenges()[3]);\n                }))\n                .is_err());\n                assert_eq!(actual, original);\n            }"
+        }
+      ]
+    },
+    {
+      "path": "integration/src/hal.rs",
+      "blob": "cac32e070a71c39dc04e683636b046a9bc6bdeaa1977bf4189e7d5478f2bde95",
+      "replacements": [
+        {
+          "old": "    LinearPasses,\n}",
+          "new": "    LinearPasses,\n    WideFri,\n}"
+        },
+        {
+          "old": "            Self::LinearPasses => \"Shared-powers HAL with conventional coefficient-tiled polynomial mixing and shared FRI challenge powers with parallel output chunks; not the paper's saving recursion\",",
+          "new": "            Self::LinearPasses => \"Shared-powers HAL with conventional coefficient-tiled polynomial mixing and shared FRI challenge powers with parallel output chunks; not the paper's saving recursion\",\n            Self::WideFri => \"Linear-passes HAL with experimental bounded wide-integer FRI dot products; not the paper's saving recursion\","
+        },
+        {
+          "old": "Self::SharedPowers | Self::ParallelMix | Self::FriPowers | Self::LinearPasses\n",
+          "new": "Self::SharedPowers | Self::ParallelMix | Self::FriPowers | Self::LinearPasses | Self::WideFri\n"
+        },
+        {
+          "old": "            \"linear-passes\" => Ok(Self::LinearPasses),",
+          "new": "            \"linear-passes\" => Ok(Self::LinearPasses),\n            \"wide-fri\" => Ok(Self::WideFri),"
+        },
+        {
+          "old": "experimental options: shared-powers, parallel-mix, fri-powers, linear-passes\"",
+          "new": "experimental options: shared-powers, parallel-mix, fri-powers, linear-passes, wide-fri\""
+        },
+        {
+          "old": "            | CandidateSchedule::LinearPasses => NativeNtt::new(n).map(Self::Native),",
+          "new": "            | CandidateSchedule::LinearPasses\n            | CandidateSchedule::WideFri => NativeNtt::new(n).map(Self::Native),"
+        },
+        {
+          "old": "CandidateSchedule::ParallelMix | CandidateSchedule::LinearPasses\n",
+          "new": "CandidateSchedule::ParallelMix | CandidateSchedule::LinearPasses | CandidateSchedule::WideFri\n"
+        },
+        {
+          "old": "    fn fri_fold(&self, output: &CpuBuffer<Fp>, input: &CpuBuffer<Fp>, mix: &Fp4) {\n        if matches!(",
+          "new": "    fn fri_fold(&self, output: &CpuBuffer<Fp>, input: &CpuBuffer<Fp>, mix: &Fp4) {\n        if self.schedule == CandidateSchedule::WideFri {\n            linear::fri_fold_wide(&mut output.as_slice_mut(), &input.as_slice(), mix);\n        } else if matches!("
+        },
+        {
+          "old": "                        CandidateSchedule::LinearPasses,\n                    ]",
+          "new": "                        CandidateSchedule::LinearPasses,\n                        CandidateSchedule::WideFri,\n                    ]"
+        }
+      ]
+    },
+    {
+      "path": "integration/src/main.rs",
+      "blob": "b598f443f1d6952f64adc0c67e8d0e11a7ac3866dd62582fb0e8f5eaa286aaca",
+      "replacements": [
+        {
+          "old": "    SharedPowers,\n}",
+          "new": "    SharedPowers,\n    LinearPasses,\n    WideFri,\n}"
+        },
+        {
+          "old": "            \"shared-powers\" => Ok(Self::SharedPowers),",
+          "new": "            \"shared-powers\" => Ok(Self::SharedPowers),\n            \"linear-passes\" => Ok(Self::LinearPasses),\n            \"wide-fri\" => Ok(Self::WideFri),"
+        },
+        {
+          "old": "reference must be upstream or native; additional reference: shared-powers",
+          "new": "reference must be upstream or native; additional reference: shared-powers, linear-passes, wide-fri"
+        },
+        {
+          "old": "    SharedPowers(PlannedCpuHal),\n}",
+          "new": "    SharedPowers(PlannedCpuHal),\n    LinearPasses(PlannedCpuHal),\n    WideFri(PlannedCpuHal),\n}"
+        },
+        {
+          "old": "            ReferenceKind::SharedPowers => {\n                Self::SharedPowers(PlannedCpuHal::new(suite, CandidateSchedule::SharedPowers))\n            }",
+          "new": "            ReferenceKind::SharedPowers => {\n                Self::SharedPowers(PlannedCpuHal::new(suite, CandidateSchedule::SharedPowers))\n            }\n            ReferenceKind::LinearPasses => {\n                Self::LinearPasses(PlannedCpuHal::new(suite, CandidateSchedule::LinearPasses))\n            }\n            ReferenceKind::WideFri => {\n                Self::WideFri(PlannedCpuHal::new(suite, CandidateSchedule::WideFri))\n            }"
+        },
+        {
+          "old": "Self::Native(hal) | Self::SharedPowers(hal) => prove(hal, witness),",
+          "new": "Self::Native(hal) | Self::SharedPowers(hal) | Self::LinearPasses(hal) | Self::WideFri(hal) => prove(hal, witness),"
+        },
+        {
+          "old": "            Self::SharedPowers(_) => CandidateSchedule::SharedPowers.description(),",
+          "new": "            Self::SharedPowers(_) => CandidateSchedule::SharedPowers.description(),\n            Self::LinearPasses(_) => CandidateSchedule::LinearPasses.description(),\n            Self::WideFri(_) => CandidateSchedule::WideFri.description(),"
+        },
+        {
+          "old": "parallel-mix|fri-powers|linear-passes] [--reference upstream|native|shared-powers]",
+          "new": "parallel-mix|fri-powers|linear-passes|wide-fri] [--reference upstream|native|shared-powers|linear-passes|wide-fri]"
+        },
+        {
+          "old": "Use native or shared-powers as the reference",
+          "new": "Use native, shared-powers, linear-passes or wide-fri as the reference"
+        },
+        {
+          "old": "ReferenceKind::Native | ReferenceKind::SharedPowers => {",
+          "new": "ReferenceKind::Native | ReferenceKind::SharedPowers | ReferenceKind::LinearPasses | ReferenceKind::WideFri => {"
+        }
+      ]
+    },
+    {
+      "path": "integration/src/bin/stark-profile.rs",
+      "blob": "cecc718ec2a34b57044ced8840aa09de218365903cf148694bb83ed7131163dd",
+      "replacements": [
+        {
+          "old": "parallel-mix|fri-powers|linear-passes]",
+          "new": "parallel-mix|fri-powers|linear-passes|wide-fri]"
+        }
+      ]
+    },
+    {
+      "path": "integration/tests/profile.rs",
+      "blob": "24817b84f8e640781f79317cf448a176e9739564eca030b1bad05700a0a16c83",
+      "replacements": [
+        {
+          "old": "for schedule in [\"native\", \"shared-powers\", \"linear-passes\"]",
+          "new": "for schedule in [\"native\", \"shared-powers\", \"linear-passes\", \"wide-fri\"]"
+        }
+      ]
+    },
+    {
+      "path": "integration/tests/report.rs",
+      "blob": "4f2bfe46a8c34fbf0104ff48c660817fc0cf5aa1cbb142b462b7488c485aa646",
+      "replacements": [
+        {
+          "old": "        \"shared-powers\" => \"conventional shared powers\",",
+          "new": "        \"shared-powers\" => \"conventional shared powers\",\n        \"linear-passes\" => \"coefficient-tiled polynomial mixing and shared FRI challenge powers\",\n        \"wide-fri\" => \"bounded wide-integer FRI dot products\","
+        },
+        {
+          "old": "        (\n            \"linear-passes\",\n            \"coefficient-tiled polynomial mixing and shared FRI challenge powers\",\n        ),\n    ];",
+          "new": "        (\n            \"linear-passes\",\n            \"coefficient-tiled polynomial mixing and shared FRI challenge powers\",\n        ),\n        (\"wide-fri\", \"bounded wide-integer FRI dot products\"),\n    ];"
+        },
+        {
+          "old": "            \"shared-powers\",\n            \"linear-passes\",\n            \"coefficient-tiled polynomial mixing and shared FRI challenge powers\",\n        ),\n    ] {",
+          "new": "            \"shared-powers\",\n            \"linear-passes\",\n            \"coefficient-tiled polynomial mixing and shared FRI challenge powers\",\n        ),\n        (\"linear-passes\", \"wide-fri\", \"bounded wide-integer FRI dot products\"),\n        (\"wide-fri\", \"wide-fri\", \"bounded wide-integer FRI dot products\"),\n    ] {"
+        }
+      ]
+    }
+  ]
+}
