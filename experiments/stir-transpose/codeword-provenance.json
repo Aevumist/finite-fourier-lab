@@ -1,0 +1,58 @@
+{
+  "base": "9b0720be71fc077edb108ce974f5b7221d8903401f024e70120792fc2657dc88",
+  "compiler": "GCC 14.2.0",
+  "executables_sha256": {
+    "chain": "56d854fca94870bb5e2e15a61608e1ae1b18570c30e439e61da71f8888763f20",
+    "chain-san": "f0853cdf79fa1d9c5e504856b8df3129e4dbdcede79c511334ca82aaa4262908",
+    "fold": "9889442913e07b2419b194a93770fe40cca2ed4a4c20c4446e78f6ec89ad4330",
+    "fold-san": "66dffd8a115df0bb093c944e1d21fe19b41960cd0dfa4cdbb02c4c0436e02bde"
+  },
+  "historical_sources": {
+    "newton.c": {
+      "git_blob": "7b3001be9b29a5c7dac495a4b806ea542f340a96bf5f5b1c1722702ecdd7f6be",
+      "sha256": "d873bc5d65db32cdb3f6d80a638976e2fb128ad803fb35c5974658607fa1ad6d"
+    },
+    "overlap.h": {
+      "git_blob": "a3967f8abcddfbb24a37d13f48f6528a6acb4f7757ddd7d0e7bf7c6809d69f62",
+      "sha256": "1c12ea177a46cca3985f578a67111073405acacbedb19dfe7dd57c7c91679590"
+    },
+    "persistent.c": {
+      "git_blob": "22742c74d65c3e86c558ee2c05010a91d35150a01676170edbf1472b7c12b23b",
+      "sha256": "d842e85006bf7d8b0f4a9ae40b3261c44087c5b792f30b4ca58b278f905bf7bc"
+    },
+    "series.c": {
+      "git_blob": "f023ec5fdc9dad6fa6be49f08ca028520c5b030f1f04853c20ad5ffd8613aba4",
+      "sha256": "cc3e086c2e4a8c1489037e7af0ba897d6cc333612d56b97dedf0e60fc3d09b6b"
+    },
+    "stir.c": {
+      "git_blob": "fe61161a9bbd4e06eda68d8d3bf922a20aec4fea9ad39b311f1eb29701ea9024",
+      "sha256": "6fbeaf9c009952850de34bfb8d9016802c488aa300090051586a00e6851dcb13"
+    }
+  },
+  "platform": "Linux x86_64, single-thread",
+  "plonky3": "5ccd557f5f1a21f5a4c4b0bad83da8729ba2f091",
+  "release_flags": "-O3 -march=native -Wall -Wextra -Werror",
+  "sanitizer_flags": "-O1 -g -fsanitize=address,undefined -fno-omit-frame-pointer -Wall -Wextra -Werror",
+  "source_and_data_sha256": {
+    "chain-compress.jsonl": "f2b47b3e4ff4f0eb6d643c594d5d246892918112213b82a9fddde87e1cff5078",
+    "chain-core.jsonl": "066a6ca67756fcbfb9f5102dd43eb86a1388e4a602e37973dfed44dc6e0ccfe7",
+    "codeword-chain.c": "7109021872ad025272405ae0adeeb0c790a6edf5676fe0d73cd1b0e34d5909ea",
+    "codeword-compress.jsonl": "9ce688ee22c2bd91e10afe9caa3a142f8d5c0bef320fde958e027932f543fea0",
+    "codeword-core.jsonl": "0df2bd100b257a4d1fcef5cbfeef66e92774f5d1d322b957054b5ae9ad3db958",
+    "codeword-fold.c": "caea5ef7eaa8592fb76399b7fb24d8359cdddbea78b6e5bd3ed1db8fc4d0bcd8",
+    "codeword-report.py": "5751b2003bd90772d45d5f04488d915a39d390e5cb63541a690b4cb3d8aaabff",
+    "codeword-summary.json": "b34610233b5ae79dbcc028cba8d856648253ebb60d57516f4c7ec218011e3c17",
+    "codeword.md": "e7a12724435e17cc5f7beed7537dcb3c623ce998ef10b7ed21bdc6caa524d660"
+  },
+  "verification": {
+    "count_reproduced": 42,
+    "full_proof": false,
+    "rust_build": false,
+    "sanitizer_chain_shapes_seed_1701": 2,
+    "sanitizer_small": true,
+    "single_small": 520,
+    "timed_exact": 216,
+    "two_batch_small": 60
+  },
+  "ziren": "45d5232d713fc5dc4fd258f768fc516b929f2b50"
+}
