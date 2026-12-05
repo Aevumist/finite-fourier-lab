@@ -1,0 +1,565 @@
+{
+  "compile_flags": [
+    "-O3",
+    "-std=c11",
+    "-Wall",
+    "-Wextra",
+    "-Werror"
+  ],
+  "compiler": "GCC 14.2.0",
+  "count_executable_sha256": "a9ec904ad22980c61b80aec8f5d04defe74586ee9f1737a5e8d952a6730c167b",
+  "count_flags": [
+    "-DCOUNT_OPS"
+  ],
+  "counts": {
+    "base": "947629f6fea4a25529c3120b04ca90447f1a7cee8a80076cb467ed3c2b4b9e57",
+    "basis_and_random_cases": 258,
+    "cases": [
+      {
+        "baseline_add": 8781824,
+        "baseline_mul": 4259860,
+        "coefficient_outputs": 131072,
+        "coset_scratch_bytes": 32768,
+        "coset_twist_bytes": 98304,
+        "evaluation_outputs": 524288,
+        "exact": true,
+        "executed_counts": [
+          [
+            8781824,
+            4259860
+          ],
+          [
+            8781824,
+            4259860
+          ],
+          [
+            7077888,
+            3670020
+          ],
+          [
+            7077888,
+            3670020
+          ],
+          [
+            8781824,
+            4259860
+          ],
+          [
+            8781824,
+            4259860
+          ]
+        ],
+        "independent_inputs": 131072,
+        "n": 8192,
+        "ntt_plan_bytes": 262136,
+        "planes": 4,
+        "pruned_extra_scratch_bytes": 0,
+        "reuse_add": 7077888,
+        "reuse_mul": 3670020,
+        "seed": 20261205
+      },
+      {
+        "baseline_add": 85983232,
+        "baseline_mul": 41943060,
+        "coefficient_outputs": 1048576,
+        "coset_scratch_bytes": 262144,
+        "coset_twist_bytes": 786432,
+        "evaluation_outputs": 4194304,
+        "exact": true,
+        "executed_counts": [
+          [
+            85983232,
+            41943060
+          ],
+          [
+            85983232,
+            41943060
+          ],
+          [
+            69206016,
+            35651588
+          ],
+          [
+            69206016,
+            35651588
+          ],
+          [
+            85983232,
+            41943060
+          ],
+          [
+            85983232,
+            41943060
+          ]
+        ],
+        "independent_inputs": 1048576,
+        "n": 65536,
+        "ntt_plan_bytes": 2097144,
+        "planes": 4,
+        "pruned_extra_scratch_bytes": 0,
+        "reuse_add": 69206016,
+        "reuse_mul": 35651588,
+        "seed": 20261206
+      }
+    ],
+    "methods": [
+      "expanded-native",
+      "all-cosets",
+      "reuse-cosets",
+      "reuse-pruned",
+      "expanded-control",
+      "grouped-full"
+    ],
+    "repeats": 3,
+    "rotation": 0,
+    "schema": 3,
+    "upstream": "22c5fb90522cb4d9427d4af6c05e747d20be2b7f"
+  },
+  "platform": "Linux x86_64",
+  "runs": [
+    {
+      "base": "947629f6fea4a25529c3120b04ca90447f1a7cee8a80076cb467ed3c2b4b9e57",
+      "basis_and_random_cases": 258,
+      "cases": [
+        {
+          "baseline_add": 8781824,
+          "baseline_mul": 4259860,
+          "coefficient_outputs": 131072,
+          "coset_scratch_bytes": 32768,
+          "coset_twist_bytes": 98304,
+          "evaluation_outputs": 524288,
+          "exact": true,
+          "independent_inputs": 131072,
+          "n": 8192,
+          "ntt_plan_bytes": 262136,
+          "planes": 4,
+          "pruned_extra_scratch_bytes": 0,
+          "reuse_add": 7077888,
+          "reuse_mul": 3670020,
+          "samples_ms": [
+            [
+              38.677708,
+              42.375207,
+              37.947858,
+              51.836868,
+              41.392635
+            ],
+            [
+              39.686323,
+              36.131876,
+              37.813302,
+              41.049603,
+              39.818551
+            ],
+            [
+              35.216026,
+              33.281263,
+              34.20772,
+              31.347165,
+              28.32637
+            ],
+            [
+              18.569544,
+              21.126001,
+              19.543134,
+              28.65201,
+              19.627766
+            ],
+            [
+              39.914357,
+              40.770061,
+              37.694953,
+              37.791062,
+              46.935045
+            ],
+            [
+              22.638652,
+              20.469211,
+              21.888357,
+              20.719327,
+              22.586607
+            ]
+          ],
+          "seed": 20261205,
+          "setup_ms": 0.738593
+        },
+        {
+          "baseline_add": 85983232,
+          "baseline_mul": 41943060,
+          "coefficient_outputs": 1048576,
+          "coset_scratch_bytes": 262144,
+          "coset_twist_bytes": 786432,
+          "evaluation_outputs": 4194304,
+          "exact": true,
+          "independent_inputs": 1048576,
+          "n": 65536,
+          "ntt_plan_bytes": 2097144,
+          "planes": 4,
+          "pruned_extra_scratch_bytes": 0,
+          "reuse_add": 69206016,
+          "reuse_mul": 35651588,
+          "samples_ms": [
+            [
+              402.887507,
+              401.64418,
+              406.45715,
+              443.348537,
+              399.144638
+            ],
+            [
+              397.75618,
+              399.317805,
+              395.100002,
+              401.031938,
+              413.212367
+            ],
+            [
+              310.78535,
+              311.915525,
+              323.272923,
+              311.917209,
+              319.709652
+            ],
+            [
+              191.342197,
+              189.7592,
+              194.629378,
+              196.758287,
+              189.187368
+            ],
+            [
+              414.603016,
+              408.706183,
+              407.101521,
+              400.304505,
+              404.529576
+            ],
+            [
+              193.933256,
+              206.494358,
+              203.218344,
+              202.322137,
+              201.385538
+            ]
+          ],
+          "seed": 20261206,
+          "setup_ms": 4.034966
+        }
+      ],
+      "methods": [
+        "expanded-native",
+        "all-cosets",
+        "reuse-cosets",
+        "reuse-pruned",
+        "expanded-control",
+        "grouped-full"
+      ],
+      "repeats": 5,
+      "rotation": 0,
+      "schema": 3,
+      "upstream": "22c5fb90522cb4d9427d4af6c05e747d20be2b7f"
+    },
+    {
+      "base": "947629f6fea4a25529c3120b04ca90447f1a7cee8a80076cb467ed3c2b4b9e57",
+      "basis_and_random_cases": 258,
+      "cases": [
+        {
+          "baseline_add": 8781824,
+          "baseline_mul": 4259860,
+          "coefficient_outputs": 131072,
+          "coset_scratch_bytes": 32768,
+          "coset_twist_bytes": 98304,
+          "evaluation_outputs": 524288,
+          "exact": true,
+          "independent_inputs": 131072,
+          "n": 8192,
+          "ntt_plan_bytes": 262136,
+          "planes": 4,
+          "pruned_extra_scratch_bytes": 0,
+          "reuse_add": 7077888,
+          "reuse_mul": 3670020,
+          "samples_ms": [
+            [
+              72.766277,
+              40.474069,
+              40.840998,
+              39.671329,
+              40.644254
+            ],
+            [
+              36.095512,
+              41.136206,
+              43.500984,
+              38.356491,
+              41.120211
+            ],
+            [
+              30.542475,
+              33.243097,
+              46.423641,
+              28.435006,
+              32.160132
+            ],
+            [
+              17.841544,
+              19.090858,
+              18.867948,
+              20.872274,
+              19.599518
+            ],
+            [
+              40.722611,
+              39.427117,
+              38.498391,
+              39.431771,
+              40.751289
+            ],
+            [
+              20.524923,
+              20.027424,
+              20.580677,
+              18.756866,
+              21.815425
+            ]
+          ],
+          "seed": 20261205,
+          "setup_ms": 0.779462
+        },
+        {
+          "baseline_add": 85983232,
+          "baseline_mul": 41943060,
+          "coefficient_outputs": 1048576,
+          "coset_scratch_bytes": 262144,
+          "coset_twist_bytes": 786432,
+          "evaluation_outputs": 4194304,
+          "exact": true,
+          "independent_inputs": 1048576,
+          "n": 65536,
+          "ntt_plan_bytes": 2097144,
+          "planes": 4,
+          "pruned_extra_scratch_bytes": 0,
+          "reuse_add": 69206016,
+          "reuse_mul": 35651588,
+          "samples_ms": [
+            [
+              439.264643,
+              414.635682,
+              412.761333,
+              399.103797,
+              402.097453
+            ],
+            [
+              397.498598,
+              407.328713,
+              406.400808,
+              413.996184,
+              392.851401
+            ],
+            [
+              342.407658,
+              318.086263,
+              318.42026,
+              369.474385,
+              305.017432
+            ],
+            [
+              195.239438,
+              194.713517,
+              188.111532,
+              192.455978,
+              193.094055
+            ],
+            [
+              425.942891,
+              413.019898,
+              409.476684,
+              411.317594,
+              424.566075
+            ],
+            [
+              198.261474,
+              196.63698,
+              199.188835,
+              198.318396,
+              196.223326
+            ]
+          ],
+          "seed": 20261206,
+          "setup_ms": 4.387731
+        }
+      ],
+      "methods": [
+        "expanded-native",
+        "all-cosets",
+        "reuse-cosets",
+        "reuse-pruned",
+        "expanded-control",
+        "grouped-full"
+      ],
+      "repeats": 5,
+      "rotation": 2,
+      "schema": 3,
+      "upstream": "22c5fb90522cb4d9427d4af6c05e747d20be2b7f"
+    },
+    {
+      "base": "947629f6fea4a25529c3120b04ca90447f1a7cee8a80076cb467ed3c2b4b9e57",
+      "basis_and_random_cases": 258,
+      "cases": [
+        {
+          "baseline_add": 8781824,
+          "baseline_mul": 4259860,
+          "coefficient_outputs": 131072,
+          "coset_scratch_bytes": 32768,
+          "coset_twist_bytes": 98304,
+          "evaluation_outputs": 524288,
+          "exact": true,
+          "independent_inputs": 131072,
+          "n": 8192,
+          "ntt_plan_bytes": 262136,
+          "planes": 4,
+          "pruned_extra_scratch_bytes": 0,
+          "reuse_add": 7077888,
+          "reuse_mul": 3670020,
+          "samples_ms": [
+            [
+              45.591319,
+              54.378544,
+              39.256174,
+              38.688974,
+              43.149205
+            ],
+            [
+              42.16828,
+              38.516233,
+              39.28422,
+              39.711861,
+              41.900098
+            ],
+            [
+              32.03438,
+              30.26289,
+              28.812524,
+              33.155114,
+              29.232052
+            ],
+            [
+              19.864222,
+              18.680934,
+              19.350328,
+              20.928826,
+              19.169614
+            ],
+            [
+              42.646777,
+              42.644444,
+              37.850968,
+              42.186718,
+              41.441482
+            ],
+            [
+              20.738477,
+              20.399994,
+              20.548004,
+              21.085878,
+              26.433843
+            ]
+          ],
+          "seed": 20261205,
+          "setup_ms": 0.520572
+        },
+        {
+          "baseline_add": 85983232,
+          "baseline_mul": 41943060,
+          "coefficient_outputs": 1048576,
+          "coset_scratch_bytes": 262144,
+          "coset_twist_bytes": 786432,
+          "evaluation_outputs": 4194304,
+          "exact": true,
+          "independent_inputs": 1048576,
+          "n": 65536,
+          "ntt_plan_bytes": 2097144,
+          "planes": 4,
+          "pruned_extra_scratch_bytes": 0,
+          "reuse_add": 69206016,
+          "reuse_mul": 35651588,
+          "samples_ms": [
+            [
+              413.033195,
+              406.660314,
+              400.880282,
+              430.275893,
+              409.317553
+            ],
+            [
+              411.622088,
+              415.782044,
+              401.567435,
+              413.370212,
+              411.584528
+            ],
+            [
+              313.510658,
+              322.722651,
+              323.732891,
+              323.066001,
+              315.108074
+            ],
+            [
+              197.449922,
+              188.517103,
+              197.791818,
+              189.134538,
+              202.706401
+            ],
+            [
+              415.607309,
+              401.608021,
+              402.292151,
+              411.999633,
+              413.118979
+            ],
+            [
+              203.053241,
+              214.458106,
+              194.504832,
+              211.401102,
+              198.162384
+            ]
+          ],
+          "seed": 20261206,
+          "setup_ms": 4.282181
+        }
+      ],
+      "methods": [
+        "expanded-native",
+        "all-cosets",
+        "reuse-cosets",
+        "reuse-pruned",
+        "expanded-control",
+        "grouped-full"
+      ],
+      "repeats": 5,
+      "rotation": 4,
+      "schema": 3,
+      "upstream": "22c5fb90522cb4d9427d4af6c05e747d20be2b7f"
+    }
+  ],
+  "schema": "check-split-reuse-study-v1",
+  "scope": "Standalone serial C check-polynomial coefficient and expanded-evaluation pipeline; not Rust HAL or STARK proof timings.",
+  "source_sha256": "33f2d294c681147052b7efec0bbc6b1468924fee749085e1b829bb809b1d0702",
+  "timed_executable_sha256": "f933c5a26aa9f30daac6006f6b6b00ae67b3a900ae4ece250a15ef4dd248aaeb",
+  "validation": {
+    "asan_ubsan_instrumented_counts_reproduced_byte_for_byte": true,
+    "instrumented_counts_reproduced_byte_for_byte": true,
+    "sanitizer_flags": [
+      "-O1",
+      "-std=c11",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-DCOUNT_OPS",
+      "-fsanitize=undefined,address",
+      "-fno-omit-frame-pointer"
+    ]
+  }
+}
