@@ -1,0 +1,32 @@
+{
+  "upstream_ziren": "45d5232d713fc5dc4fd258f768fc516b929f2b50",
+  "upstream_plonky3": "5ccd557f5f1a21f5a4c4b0bad83da8729ba2f091",
+  "compiler": "GCC 14.2.0",
+  "architecture": "x86_64",
+  "timing_threads": 1,
+  "build_flags": "-O3 -march=native -Wall -Wextra -Werror",
+  "sanitizer_flags": "-O1 -g -fsanitize=address,undefined -fno-omit-frame-pointer -Wall -Wextra -Werror",
+  "raw_sha256": {
+    "README.md": "8c1518f3d48631e1de1561ccbc6df72eb2dbebfc833fbc30b7bb6e2bce8b473d",
+    "rs_model.py": "ea0c7d5b64850c09f0c56c09282838dc8a4868d35498c9cdea7f13b6538e816e",
+    "result.json": "ed80b5961bdcab9fbc481972c556ef7ec94667b20bd9c3f98524a7827c911fc4",
+    "project.c": "022745ea37cc51916796f0bea438a991454795ec42c9b5fe97d630d66e85fc2e",
+    "overlap.c": "7ce4ddedb7e7b7319832cfefe6ca480419d2affab7d7d8bdbbca8be39b724ca1",
+    "rank4.jsonl": "0162bd71d89689380d9ad711bae09bd10643ddd0a2577ecbc1f7a082e2747f46",
+    "rank3.jsonl": "99f46d0024333a7abe785ecadca6f14d8adf0d5adbd39a437e28dd0de1f5e9cb",
+    "overlap-1.jsonl": "e203c554582a71292c4c5d6a5e222275836780dcfbb93afa2e5b1d298088aa3f",
+    "overlap-2.jsonl": "793ce45c0d4bf9d24d4b696768808df9c2908fe7a850ea85f63bb45eb6071e65",
+    "report.py": "f019cfa2b72179123f3ffec647686010a3bed60525bb7ae3f81855f33297cf1b",
+    "summary.json": "ec146561ff8e874f586656faf42f377a8a7727608ab7d5fa9b0e5532d81e8990"
+  },
+  "executable_sha256": {
+    "project": "de8a73a9e4d4c356d51a1354e9a5960a7de52e338895d1247b3efa04a24cd31a",
+    "overlap": "6d3137add4c7a9ea9beceac99c5badafc1790687e97714678b4fefc462d2e0f0"
+  },
+  "exact_json_replay": true,
+  "python_cases": 324,
+  "coset_rank_cases": 28,
+  "sanitizer_profiles": 25,
+  "paired_records": 108,
+  "scope": "selected-coset exact synthetic C/Python; not Rust, full matrix, or full proof"
+}

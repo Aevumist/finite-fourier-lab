@@ -1,0 +1,312 @@
+{
+  "exact_cases": 324,
+  "profiles": [
+    {
+      "profile": "core",
+      "transition": 0,
+      "fold_width": 8,
+      "next_width": 64,
+      "degree": 4096,
+      "old_rate": 2,
+      "new_rate": 16,
+      "old_rows": 524288,
+      "overlap_ops": 45875520,
+      "full_ops": 376176960,
+      "recover_ops": 23633920,
+      "later_free_mult_ops": null,
+      "later_add_only_ops": null,
+      "first_stripe_cases": [
+        {
+          "stripes": 1,
+          "cost": 62955520,
+          "saving": -17080000
+        },
+        {
+          "stripes": 2,
+          "cost": 104898560,
+          "saving": -59023040
+        },
+        {
+          "stripes": 3,
+          "cost": 146841600,
+          "saving": -100966080
+        },
+        {
+          "stripes": 4,
+          "cost": 188784640,
+          "saving": -142909120
+        },
+        {
+          "stripes": 544,
+          "cost": 22838026240,
+          "saving": -22792150720
+        }
+      ],
+      "rank_cases": [
+        {
+          "rank": 1,
+          "cost": 92012608,
+          "saving": 284164352
+        },
+        {
+          "rank": 2,
+          "cost": 188219520,
+          "saving": 187957440
+        },
+        {
+          "rank": 3,
+          "cost": 267649216,
+          "saving": 108527744
+        },
+        {
+          "rank": 4,
+          "cost": 330301696,
+          "saving": 45875264
+        },
+        {
+          "rank": 5,
+          "cost": 376176960,
+          "saving": 0
+        }
+      ]
+    },
+    {
+      "profile": "core",
+      "transition": 1,
+      "fold_width": 64,
+      "next_width": 64,
+      "degree": 64,
+      "old_rate": 16,
+      "new_rate": 128,
+      "old_rows": 65536,
+      "overlap_ops": 2928960,
+      "full_ops": 23572800,
+      "recover_ops": 2954240,
+      "later_free_mult_ops": 23598080,
+      "later_add_only_ops": 22609920,
+      "first_stripe_cases": [],
+      "rank_cases": [
+        {
+          "rank": 1,
+          "cost": 6811712,
+          "saving": 16761088
+        },
+        {
+          "rank": 2,
+          "cost": 14147712,
+          "saving": 9425088
+        },
+        {
+          "rank": 3,
+          "cost": 19386560,
+          "saving": 4186240
+        },
+        {
+          "rank": 4,
+          "cost": 22528256,
+          "saving": 1044544
+        },
+        {
+          "rank": 5,
+          "cost": 23572800,
+          "saving": 0
+        }
+      ]
+    },
+    {
+      "profile": "compress",
+      "transition": 0,
+      "fold_width": 4,
+      "next_width": 16,
+      "degree": 32768,
+      "old_rate": 32,
+      "new_rate": 256,
+      "old_rows": 16777216,
+      "overlap_ops": 1884815440,
+      "full_ops": 15096873040,
+      "recover_ops": 508559360,
+      "later_free_mult_ops": null,
+      "later_add_only_ops": null,
+      "first_stripe_cases": [
+        {
+          "stripes": 1,
+          "cost": 1095761920,
+          "saving": 789053520
+        },
+        {
+          "stripes": 2,
+          "cost": 1766850560,
+          "saving": 117964880
+        },
+        {
+          "stripes": 3,
+          "cost": 2437939200,
+          "saving": -553123760
+        },
+        {
+          "stripes": 4,
+          "cost": 3109027840,
+          "saving": -1224212400
+        },
+        {
+          "stripes": 544,
+          "cost": 365496893440,
+          "saving": -363612078000
+        }
+      ],
+      "rank_cases": [
+        {
+          "rank": 1,
+          "cost": 3556245520,
+          "saving": 11540627520
+        },
+        {
+          "rank": 2,
+          "cost": 7246708768,
+          "saving": 7850164272
+        },
+        {
+          "rank": 3,
+          "cost": 10400301104,
+          "saving": 4696571936
+        },
+        {
+          "rank": 4,
+          "cost": 13017022528,
+          "saving": 2079850512
+        },
+        {
+          "rank": 5,
+          "cost": 15096873040,
+          "saving": 0
+        }
+      ]
+    },
+    {
+      "profile": "compress",
+      "transition": 1,
+      "fold_width": 16,
+      "next_width": 16,
+      "degree": 2048,
+      "old_rate": 256,
+      "new_rate": 2048,
+      "old_rows": 8388608,
+      "overlap_ops": 691896400,
+      "full_ops": 5536317520,
+      "recover_ops": 254279680,
+      "later_free_mult_ops": 883425280,
+      "later_add_only_ops": 796917760,
+      "first_stripe_cases": [],
+      "rank_cases": [
+        {
+          "rank": 1,
+          "cost": 1375698960,
+          "saving": 4160618560
+        },
+        {
+          "rank": 2,
+          "cost": 2818506784,
+          "saving": 2717810736
+        },
+        {
+          "rank": 3,
+          "cost": 3992879152,
+          "saving": 1543438368
+        },
+        {
+          "rank": 4,
+          "cost": 4898816064,
+          "saving": 637501456
+        },
+        {
+          "rank": 5,
+          "cost": 5536317520,
+          "saving": 0
+        }
+      ]
+    },
+    {
+      "profile": "compress",
+      "transition": 2,
+      "fold_width": 16,
+      "next_width": 16,
+      "degree": 128,
+      "old_rate": 2048,
+      "new_rate": 16384,
+      "old_rows": 4194304,
+      "overlap_ops": 220190800,
+      "full_ops": 1761597520,
+      "recover_ops": 127139840,
+      "later_free_mult_ops": 441712640,
+      "later_add_only_ops": 398458880,
+      "first_stripe_cases": [],
+      "rank_cases": [
+        {
+          "rank": 1,
+          "cost": 486537232,
+          "saving": 1275060288
+        },
+        {
+          "rank": 2,
+          "cost": 1006628896,
+          "saving": 754968624
+        },
+        {
+          "rank": 3,
+          "cost": 1392502832,
+          "saving": 369094688
+        },
+        {
+          "rank": 4,
+          "cost": 1644159040,
+          "saving": 117438480
+        },
+        {
+          "rank": 5,
+          "cost": 1761597520,
+          "saving": 0
+        }
+      ]
+    }
+  ],
+  "coset_rank": {
+    "exact_cases": 28,
+    "profiles": [
+      {
+        "profile": "core",
+        "transition": 0,
+        "degree": 4096,
+        "max_prior_cosets": 15,
+        "residual_rank_min": 4081
+      },
+      {
+        "profile": "core",
+        "transition": 1,
+        "degree": 64,
+        "max_prior_cosets": 127,
+        "residual_rank_min": 0
+      },
+      {
+        "profile": "compress",
+        "transition": 0,
+        "degree": 32768,
+        "max_prior_cosets": 255,
+        "residual_rank_min": 32513
+      },
+      {
+        "profile": "compress",
+        "transition": 1,
+        "degree": 2048,
+        "max_prior_cosets": 2047,
+        "residual_rank_min": 1
+      },
+      {
+        "profile": "compress",
+        "transition": 2,
+        "degree": 128,
+        "max_prior_cosets": 16383,
+        "residual_rank_min": 0
+      }
+    ]
+  }
+}
