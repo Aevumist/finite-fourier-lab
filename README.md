@@ -5,9 +5,15 @@ with the BabyBear NTT used by RISC Zero.
 
 The lab separates two questions: what the finite-Fourier paper's construction
 requires, and which conventional kernel changes improve practical NTT runtime.
-Both experiments use the same pinned BabyBear arithmetic and exact comparisons.
+The original experiments use pinned BabyBear arithmetic; the WHIR studies use pinned KoalaBear arithmetic. Both use exact comparisons.
 
 This is an independent project, unaffiliated with OpenAI, RISC Zero, or Succinct.
+
+**Latest WHIR research (KoalaBear):** [committed codeword row reuse](experiments/stir-transpose/codeword.md) removes the standalone dense STIR weight transform from its post-commit sumcheck consumer. In exact synthetic quintic-extension C experiments, paired median post-round-0 arithmetic-chain time falls by 12.99% for the core hybrid and 29.98% for the compress all-row route against strong dense controls. All 216 timed results match; all 42 count records reproduce. The core uses complete encoded matrices; compress uses selected-row oracles. Encoding, Merkle hashing, grinding and whole-proof costs are excluded. The pinned Ziren host integration remains unimplemented. This is conventional exact algebra, not the paper's saving recursion.
+
+**Earlier WHIR arithmetic:** [transposed sparse evaluation](experiments/stir-transpose/README.md) and [persistent reciprocal spectra](experiments/stir-transpose/persistent.md) compare sparse FFT, rational series and joint short-filter lifting. Core favors sparse FFT; compress favors the joint cached route. The latter's roughly 20% inverse-output arithmetic saving gate applies to the standalone model, not the new codeword consumer. Do not optimize a transform that can be removed.
+
+**Catalytic-network barrier:** [conditional saving and independent-role volume](experiments/catalytic-frames/README.md) records a conditional positive call budget at 23 axes, not a completed saving template. Even the smallest positive-budget profile in the declared independent-role schedule requires about 18.35 TB of input at four bytes per element, before workspace; the scalar toll separately rules out practical sizes. No full positive-saving transform was executed.
 
 **Latest linear-kernel measurements:** the [new confirmation series](results/linear-passes.md)
 observes **7.67% less warm proving time** and **8.72% less fresh-HAL time**
@@ -224,8 +230,7 @@ control does not establish a performance bound for other constructions from the 
    STARK baselines. Further conventional proof-phase profiling and actual zkVM
    workloads are separate engineering work, not prerequisites to paper reproduction.
 
-KoalaBear/SP1, GPU kernels, actual zkVM integration and the new saving recursion
-remain future work. The experimental CPU HAL wrapper and synthetic core STARK
+The KoalaBear WHIR arithmetic studies are standalone; real Ziren host integration, SP1, GPU kernels, actual zkVM integration and the new saving recursion remain future work. For the next mathematical study, profile unavoidable interleaved Reed–Solomon encoding and explore exact joint/cross-round operators with fully charged residual and workspace costs. The experimental CPU HAL wrapper and synthetic core STARK
 have passed complete-proof performance confirmation on the measured synthetic
 circuit. No proof-size reduction follows from replacing an NTT with an equivalent
 kernel.

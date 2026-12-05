@@ -1,4 +1,20 @@
-# Experiment status: compressed repair executed; paper saving gate not met
+# Experiment status: WHIR consumer reuse executed; paper saving gate not met
+
+## WHIR consumer: symbolic monomial terms and committed row reuse
+
+[Codeword row reuse](experiments/stir-transpose/codeword.md), source `97abf62`, is the latest executed candidate. The geometric STIR weight terms remain closed under adjacent Lagrange folding; interleaved rows from an already committed codeword supply the corresponding sumcheck inner products. Exact synthetic KoalaBear quintic arithmetic: 520 single-batch and 60 two-batch cases; 216 timed comparisons, 42 independently reproduced count records and sanitizer checks pass. Core post-round-0 chain hybrid/dense paired median 0.87013, compress all-row/dense 0.70016. The core uses full codewords; compress uses selected-row Horner oracles outside timing. Encoding, commitment, grinding and other prover stages are not measured. No actual upstream Rust host/GPU integration, proof bytes or whole-proof comparison yet. Preserve the exact transcript, validate row/domain/layout/field identity and fallback, and admit the candidate only after real independent proof verification and paired timings. This is conventional producer-consumer reuse, not a paper-derived strict saving recursion.
+
+## WHIR transposed sparse evaluation and persistent lifting
+
+[Transposed evaluation](experiments/stir-transpose/README.md), `7844c65`, and [persistent lifting](experiments/stir-transpose/persistent.md), `9b0720b`, establish strong arithmetic controls for the standalone STIR weight model. Sparse FFT remains stronger in the core shape; joint persistent Newton beats the sparse and prior Newton controls in compress. Persistent lifting has 1,296 small cases, 180 exact timed comparisons and 42 independently reproduced count records. In core even free remaining input FFTs cannot beat sparse; the measured output inverse would need 19.80–20.34% fewer logical operations with other costs fixed. This is a scoped budget for a superseded consumer model, not a universal lower bound. Do not keep optimizing the removed transform instead of measuring unavoidable encoding.
+
+## Catalytic networks: conditional call saving and independent-role barrier
+
+[Frame network evidence](experiments/catalytic-frames/README.md), `7844c65`, retains the exact local and small-cover checks plus conditional 23-axis positive call budgets. No positive-saving full transform or all-width recurrence is established. Even the optimistic role-count bound for the smallest positive-budget profile requires 4,587,159,289,856 independent input elements (18.35 TB at four bytes per element) before workspace; the declared word's scalar toll rules out practical widths independently. Do not instantiate the conceptual full group cover. Seek a changed operator or input-dependence model rather than tuning this independent-role schedule.
+
+## Current continuation
+
+The original strict paper-saving goal remains open. The next mathematical workload is actual interleaved Reed–Solomon encoding, especially shared-domain batches and exact cross-round relations, after source and profile verification. Distinguish a candidate's algebraic savings from actual runtime and complete proof generation. The real codeword-reuse host trial is a separate qualification task; no protocol or security changes are required or authorized by the standalone experiments. The older remaining-research section below retains its historical scoped observations.
 
 ## FRI cross-round reuse and bounded wide folding (standalone arithmetic timing)
 
