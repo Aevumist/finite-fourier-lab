@@ -1,0 +1,29 @@
+{
+  "base_commit": "7844c65b4cfe5daf503245311cd2bce3a92bf19bc6b3e0b83a985d916a2d768e",
+  "compiler": "GCC 14.2.0",
+  "environment": "Linux x86_64",
+  "flags": "-O3 -march=native -Wall -Wextra -Werror",
+  "generated_driver_sha256": "733834fee1c8c53057e037380f551415709c3f53a934150cb7bf94998f41f126",
+  "release_executable_sha256": "32d1a2290dc7004c8cb1ba0a4b9a287b6b64a7d14b88a90fa64dac579cd549b7",
+  "sanitized_executable_sha256": "76f56bb5e6b2a8ff16543b69dc8240f54d666169b93e886dd375ce61cb28a3ff",
+  "scope": "synthetic arithmetic; no upstream prover or proof measurement",
+  "source_sha256": {
+    "newton.c": "d873bc5d65db32cdb3f6d80a638976e2fb128ad803fb35c5974658607fa1ad6d",
+    "overlap.h": "1c12ea177a46cca3985f578a67111073405acacbedb19dfe7dd57c7c91679590",
+    "persistent-compress.jsonl": "c51844c5c1413a652d89ca50e5a2cda382b668e003c681d427f2fdb96ae6337b",
+    "persistent-core.jsonl": "f74d733209f370a889cfe6a6eb3c44df512bd4908e9372230a6a73e038f5f0ce",
+    "persistent-summary.json": "58e1b0b8dd8a157cf6be10b6be2705a21fe01bedc6497f03092a84d3d059c540",
+    "persistent.c": "d842e85006bf7d8b0f4a9ae40b3261c44087c5b792f30b4ca58b278f905bf7bc",
+    "persistent_report.py": "d47fb84b2e2d2e6ae992215a529482f2070f955d2236b2285b5e83fb70b73986",
+    "series.c": "cc3e086c2e4a8c1489037e7af0ba897d6cc333612d56b97dedf0e60fc3d09b6b",
+    "stir.c": "6fbeaf9c009952850de34bfb8d9016802c488aa300090051586a00e6851dcb13"
+  },
+  "validation": {
+    "asan_ubsan": "pass",
+    "count_records_reproduced": 42,
+    "new_routes_per_fixture": 4,
+    "normal": "pass",
+    "small_fixtures": 1296,
+    "timed_calls": 180
+  }
+}

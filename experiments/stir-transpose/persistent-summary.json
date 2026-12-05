@@ -1,0 +1,222 @@
+{
+  "compress": {
+    "count_records": 21,
+    "fft_length": 256,
+    "finite_gates": [
+      {
+        "compressed_phase": 238992130,
+        "free_all_window_ffts": 44752805,
+        "joint_pruned": 48271238,
+        "max_inverse_ops_for_strict_win": 228531946,
+        "other_ops": 10460183,
+        "required_inverse_saving_fraction": 0.0,
+        "seed": 1601,
+        "sparse": 256347255
+      },
+      {
+        "compressed_phase": 230513946,
+        "free_all_window_ffts": 44753910,
+        "joint_pruned": 48272343,
+        "max_inverse_ops_for_strict_win": 220052657,
+        "other_ops": 10461288,
+        "required_inverse_saving_fraction": 0.0,
+        "seed": 1602,
+        "sparse": 241468040
+      },
+      {
+        "compressed_phase": 236341179,
+        "free_all_window_ffts": 44757210,
+        "joint_pruned": 48275643,
+        "max_inverse_ops_for_strict_win": 225876590,
+        "other_ops": 10464588,
+        "required_inverse_saving_fraction": 0.0,
+        "seed": 1603,
+        "sparse": 254906220
+      }
+    ],
+    "forward_ops_per_window": 2817,
+    "full_inverse_ops": 38432331,
+    "inverse_calls": 13643,
+    "median_ms": {
+      "compressed_phase": 238.079829,
+      "joint": 113.93761099999999,
+      "joint_aa": 111.04317599999999,
+      "joint_pruned": 109.196708,
+      "joint_uncached": 124.222935,
+      "pruned_aa": 108.298728,
+      "saved_newton": 154.572543,
+      "short_newton": 156.289807,
+      "sparse": 215.47250000000003,
+      "sparse_aa": 211.944092
+    },
+    "n": 524288,
+    "paired_ratios": {
+      "compressed_phase/sparse": {
+        "max": 1.636801459263918,
+        "median": 1.1049197879079695,
+        "min": 0.8838578140552077
+      },
+      "joint/joint_uncached": {
+        "max": 1.1578761922753322,
+        "median": 0.9167934897072412,
+        "min": 0.9009978835911473
+      },
+      "joint/saved_newton": {
+        "max": 0.9020113252559777,
+        "median": 0.7659539506941377,
+        "min": 0.6351143623640624
+      },
+      "joint/short_newton": {
+        "max": 0.8976372278052226,
+        "median": 0.737095407321711,
+        "min": 0.603059214746549
+      },
+      "joint/sparse": {
+        "max": 0.6535383494413439,
+        "median": 0.5262899661395398,
+        "min": 0.46273141910811
+      },
+      "joint_aa/joint": {
+        "max": 1.0122606698475085,
+        "median": 0.9864305891194025,
+        "min": 0.8082167246361305
+      },
+      "joint_pruned/joint": {
+        "max": 1.261040740480404,
+        "median": 0.9583903597908509,
+        "min": 0.7875270962037357
+      },
+      "joint_pruned/sparse": {
+        "max": 0.6465669141962298,
+        "median": 0.5146791585933239,
+        "min": 0.44494076151524214
+      },
+      "pruned_aa/joint_pruned": {
+        "max": 1.1226432613885862,
+        "median": 0.9917764920165908,
+        "min": 0.7693166470196966
+      },
+      "sparse_aa/sparse": {
+        "max": 1.1183481280420313,
+        "median": 1.0028933891914957,
+        "min": 0.8213186404359762
+      }
+    },
+    "pruned_inverse_ops": 37811055,
+    "q": 45,
+    "raw_sha256": "c51844c5c1413a652d89ca50e5a2cda382b668e003c681d427f2fdb96ae6337b",
+    "timed_calls": 90,
+    "valid_window": 212,
+    "window_visits": 2480
+  },
+  "core": {
+    "count_records": 21,
+    "fft_length": 1024,
+    "finite_gates": [
+      {
+        "compressed_phase": 31464034,
+        "free_all_window_ffts": 34183036,
+        "joint_pruned": 36763696,
+        "max_inverse_ops_for_strict_win": 21469278,
+        "other_ops": 9994755,
+        "required_inverse_saving_fraction": 0.19797805972227292,
+        "seed": 1601,
+        "sparse": 31718305
+      },
+      {
+        "compressed_phase": 31367553,
+        "free_all_window_ffts": 34163091,
+        "joint_pruned": 36743751,
+        "max_inverse_ops_for_strict_win": 21392742,
+        "other_ops": 9974810,
+        "required_inverse_saving_fraction": 0.20083719411985704,
+        "seed": 1602,
+        "sparse": 31640760
+      },
+      {
+        "compressed_phase": 31321610,
+        "free_all_window_ffts": 34186031,
+        "joint_pruned": 36766691,
+        "max_inverse_ops_for_strict_win": 21323859,
+        "other_ops": 9997750,
+        "required_inverse_saving_fraction": 0.20341043749171847,
+        "seed": 1603,
+        "sparse": 31691860
+      }
+    ],
+    "forward_ops_per_window": 14337,
+    "full_inverse_ops": 27311985,
+    "inverse_calls": 1905,
+    "median_ms": {
+      "compressed_phase": 23.84689,
+      "joint": 83.446996,
+      "joint_aa": 82.78824399999999,
+      "joint_pruned": 81.414637,
+      "joint_uncached": 89.608103,
+      "pruned_aa": 81.240745,
+      "saved_newton": 108.581555,
+      "short_newton": 106.283395,
+      "sparse": 23.95288,
+      "sparse_aa": 24.150855
+    },
+    "n": 262144,
+    "paired_ratios": {
+      "compressed_phase/sparse": {
+        "max": 1.73911308368764,
+        "median": 0.9856880510058614,
+        "min": 0.9164245117378532
+      },
+      "joint/joint_uncached": {
+        "max": 1.0684545343996796,
+        "median": 0.9299374668673513,
+        "min": 0.873490164009087
+      },
+      "joint/saved_newton": {
+        "max": 0.9068693012771877,
+        "median": 0.7752175463057779,
+        "min": 0.7509504183155195
+      },
+      "joint/short_newton": {
+        "max": 0.8364011872552836,
+        "median": 0.7740947667283387,
+        "min": 0.6823836960555669
+      },
+      "joint/sparse": {
+        "max": 4.120114073965219,
+        "median": 3.4492005812721875,
+        "min": 3.1901864179059807
+      },
+      "joint_aa/joint": {
+        "max": 1.1002348435567924,
+        "median": 0.9936581977905102,
+        "min": 0.8837147732101737
+      },
+      "joint_pruned/joint": {
+        "max": 1.25839830470864,
+        "median": 0.9859570723677406,
+        "min": 0.8468510921596029
+      },
+      "joint_pruned/sparse": {
+        "max": 4.202046743802456,
+        "median": 3.4627622209277242,
+        "min": 3.1453868609059104
+      },
+      "pruned_aa/joint_pruned": {
+        "max": 1.3907744605939925,
+        "median": 0.9961006991727247,
+        "min": 0.8151699273220476
+      },
+      "sparse_aa/sparse": {
+        "max": 1.0730380608027517,
+        "median": 1.017614992612989,
+        "min": 0.9089476987766963
+      }
+    },
+    "pruned_inverse_ops": 26768941,
+    "q": 256,
+    "raw_sha256": "f74d733209f370a889cfe6a6eb3c44df512bd4908e9372230a6a73e038f5f0ce",
+    "timed_calls": 90,
+    "valid_window": 769,
+    "window_visits": 346
+  }
+}
