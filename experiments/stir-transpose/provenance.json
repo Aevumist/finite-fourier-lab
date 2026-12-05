@@ -1,0 +1,32 @@
+{
+  "base": "1f39b28bdfd2d3f3230639dc0edf4975bfda9270314b1dee31d6b6a59fd4afb4",
+  "compiler": "GCC 14.2.0",
+  "executable_sha256": {
+    "newton": "d81227e6249b71c488cc0becd37a347606abb0b56de931a8caed0e115a01dbcb",
+    "series": "d2ba77251bc56ff312e498225d566b60b6daabeaca8ff385bdf96983aaa9b038",
+    "stir": "f90f83dc85885d38e0d6182617b88c2eb79a5922d21ddb825e23dd51e10f9850"
+  },
+  "flags": "-O3 -march=native -Wall -Wextra -Werror",
+  "platform": "Linux x86_64",
+  "raw_sha256": {
+    "dense-core.jsonl": "b19ef01881c291e2bc3b5dbc895f763d1e799a42278501f8b8088d3f3d394f66",
+    "paired-compress.jsonl": "c4a200f89501bbe698aed097a501b2920474696da11d13be3a95298021e90a40",
+    "paired-core.jsonl": "63f93f192b1e35ca04850fe0d09b6416b88d9610c2f86ee2e95c2783c65c47f7"
+  },
+  "source_sha256": {
+    "newton.c": "d873bc5d65db32cdb3f6d80a638976e2fb128ad803fb35c5974658607fa1ad6d",
+    "overlap.h": "1c12ea177a46cca3985f578a67111073405acacbedb19dfe7dd57c7c91679590",
+    "series.c": "cc3e086c2e4a8c1489037e7af0ba897d6cc333612d56b97dedf0e60fc3d09b6b",
+    "stir.c": "6fbeaf9c009952850de34bfb8d9016802c488aa300090051586a00e6851dcb13"
+  },
+  "upstream": "45d5232d713fc5dc4fd258f768fc516b929f2b50",
+  "validation": {
+    "dense_full_timed_matches": 18,
+    "newton_cases_per_variant": 704,
+    "normal_and_asan_ubsan": true,
+    "paired_count_records_exact_replay": 36,
+    "paired_full_timed_matches": 126,
+    "series_oracle_cases": 704,
+    "stir_oracle_cases": 704
+  }
+}

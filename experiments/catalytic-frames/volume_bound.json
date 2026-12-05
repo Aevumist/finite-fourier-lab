@@ -1,0 +1,311 @@
+{
+  "families": [
+    {
+      "h": 7,
+      "labels": 63,
+      "ordered_side_roles": 2016,
+      "rank": 7
+    },
+    {
+      "h": 9,
+      "labels": 120,
+      "ordered_side_roles": 6720,
+      "rank": 8
+    },
+    {
+      "h": 11,
+      "labels": 231,
+      "ordered_side_roles": 25080,
+      "rank": 11
+    },
+    {
+      "h": 13,
+      "labels": 377,
+      "ordered_side_roles": 67964,
+      "rank": 13
+    },
+    {
+      "h": 15,
+      "labels": 575,
+      "ordered_side_roles": 163520,
+      "rank": 15
+    }
+  ],
+  "field": 2013265921,
+  "profiles": [
+    {
+      "axes": 13,
+      "center_roles": 14,
+      "conditional_saved_calls": -35,
+      "entries_f1": 34177024,
+      "h": [
+        7,
+        7
+      ],
+      "invocations": [
+        1,
+        1
+      ],
+      "ports": 63,
+      "rows": 4172,
+      "side_roles": 4032
+    },
+    {
+      "axes": 15,
+      "center_roles": 448,
+      "conditional_saved_calls": -952,
+      "entries_f1": 7446462464,
+      "h": [
+        7,
+        9
+      ],
+      "invocations": [
+        40,
+        21
+      ],
+      "ports": 2520,
+      "rows": 227248,
+      "side_roles": 221760
+    },
+    {
+      "axes": 17,
+      "center_roles": 110,
+      "conditional_saved_calls": -209,
+      "entries_f1": 12964593664,
+      "h": [
+        7,
+        11
+      ],
+      "invocations": [
+        11,
+        3
+      ],
+      "ports": 693,
+      "rows": 98912,
+      "side_roles": 97416
+    },
+    {
+      "axes": 19,
+      "center_roles": 3458,
+      "conditional_saved_calls": -5369,
+      "entries_f1": 2670054080512,
+      "h": [
+        7,
+        13
+      ],
+      "invocations": [
+        377,
+        63
+      ],
+      "ports": 23751,
+      "rows": 5092724,
+      "side_roles": 5041764
+    },
+    {
+      "axes": 21,
+      "center_roles": 4970,
+      "conditional_saved_calls": -6125,
+      "entries_f1": 24197736693760,
+      "h": [
+        7,
+        15
+      ],
+      "invocations": [
+        575,
+        63
+      ],
+      "ports": 36225,
+      "rows": 11538380,
+      "side_roles": 11460960
+    },
+    {
+      "axes": 17,
+      "center_roles": 16,
+      "conditional_saved_calls": -24,
+      "entries_f1": 1795162112,
+      "h": [
+        9,
+        9
+      ],
+      "invocations": [
+        1,
+        1
+      ],
+      "ports": 120,
+      "rows": 13696,
+      "side_roles": 13440
+    },
+    {
+      "axes": 19,
+      "center_roles": 1056,
+      "conditional_saved_calls": -1144,
+      "entries_f1": 807495794688,
+      "h": [
+        9,
+        11
+      ],
+      "invocations": [
+        77,
+        40
+      ],
+      "ports": 9240,
+      "rows": 1540176,
+      "side_roles": 1520640
+    },
+    {
+      "axes": 21,
+      "center_roles": 4576,
+      "conditional_saved_calls": -2184,
+      "entries_f1": 22616056266752,
+      "h": [
+        9,
+        13
+      ],
+      "invocations": [
+        377,
+        120
+      ],
+      "ports": 45240,
+      "rows": 10784176,
+      "side_roles": 10689120
+    },
+    {
+      "address_bits_at_necessary_width": 1801958,
+      "axes": 23,
+      "center_roles": 1280,
+      "conditional_saved_calls": 120,
+      "entries_f1": 39645903585280,
+      "h": [
+        9,
+        15
+      ],
+      "invocations": [
+        115,
+        24
+      ],
+      "necessary_width_for_strict_saving": 78346,
+      "ports": 13800,
+      "rows": 4726160,
+      "scalar_add_toll_per_address": 18802920,
+      "side_roles": 4697280
+    },
+    {
+      "axes": 21,
+      "center_roles": 22,
+      "conditional_saved_calls": -11,
+      "entries_f1": 106208165888,
+      "h": [
+        11,
+        11
+      ],
+      "invocations": [
+        1,
+        1
+      ],
+      "ports": 231,
+      "rows": 50644,
+      "side_roles": 50160
+    },
+    {
+      "address_bits_at_necessary_width": 476399,
+      "axes": 23,
+      "center_roles": 7150,
+      "conditional_saved_calls": 2431,
+      "entries_f1": 212535181574144,
+      "h": [
+        11,
+        13
+      ],
+      "invocations": [
+        377,
+        231
+      ],
+      "necessary_width_for_strict_saving": 20713,
+      "ports": 87087,
+      "rows": 25336168,
+      "scalar_add_toll_per_address": 100706463,
+      "side_roles": 25154844
+    },
+    {
+      "address_bits_at_necessary_width": 231625,
+      "axes": 25,
+      "center_roles": 9790,
+      "conditional_saved_calls": 11275,
+      "entries_f1": 1760586283089920,
+      "h": [
+        11,
+        15
+      ],
+      "invocations": [
+        575,
+        231
+      ],
+      "necessary_width_for_strict_saving": 9265,
+      "ports": 132825,
+      "rows": 52469560,
+      "scalar_add_toll_per_address": 208909305,
+      "side_roles": 52194120
+    },
+    {
+      "address_bits_at_necessary_width": 174400,
+      "axes": 25,
+      "center_roles": 26,
+      "conditional_saved_calls": 39,
+      "entries_f1": 4587159289856,
+      "h": [
+        13,
+        13
+      ],
+      "invocations": [
+        1,
+        1
+      ],
+      "necessary_width_for_strict_saving": 6976,
+      "ports": 377,
+      "rows": 136708,
+      "scalar_add_toll_per_address": 544089,
+      "side_roles": 135928
+    },
+    {
+      "address_bits_at_necessary_width": 156519,
+      "axes": 27,
+      "center_roles": 13130,
+      "conditional_saved_calls": 34775,
+      "entries_f1": 13579212879298560,
+      "h": [
+        13,
+        15
+      ],
+      "invocations": [
+        575,
+        377
+      ],
+      "necessary_width_for_strict_saving": 5797,
+      "ports": 216775,
+      "rows": 101173020,
+      "scalar_add_toll_per_address": 403122135,
+      "side_roles": 100726340
+    },
+    {
+      "address_bits_at_necessary_width": 151815,
+      "axes": 29,
+      "center_roles": 30,
+      "conditional_saved_calls": 125,
+      "entries_f1": 176211770736640,
+      "h": [
+        15,
+        15
+      ],
+      "invocations": [
+        1,
+        1
+      ],
+      "necessary_width_for_strict_saving": 5235,
+      "ports": 575,
+      "rows": 328220,
+      "scalar_add_toll_per_address": 1308735,
+      "side_roles": 327040
+    }
+  ],
+  "scope": "conditional budget; lower bounds for the specified fixed-degree independent-side-role schedule only"
+}

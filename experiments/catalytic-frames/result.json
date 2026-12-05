@@ -1,0 +1,368 @@
+{
+  "base": "1f39b28bdfd2d3f3230639dc0edf4975bfda9270314b1dee31d6b6a59fd4afb4",
+  "certificates": {
+    "families": {
+      "7": {
+        "center_copy_loss": 49,
+        "labels": 63,
+        "pairs_checked": 3969,
+        "rank": 7,
+        "sides": 2016
+      },
+      "9": {
+        "center_copy_loss": 72,
+        "labels": 120,
+        "pairs_checked": 14400,
+        "rank": 8,
+        "sides": 6720
+      },
+      "11": {
+        "center_copy_loss": 121,
+        "labels": 231,
+        "pairs_checked": 53361,
+        "rank": 11,
+        "sides": 25080
+      },
+      "13": {
+        "center_copy_loss": 169,
+        "labels": 377,
+        "pairs_checked": 142129,
+        "rank": 13,
+        "sides": 67964
+      },
+      "15": {
+        "center_copy_loss": 225,
+        "labels": 575,
+        "pairs_checked": 330625,
+        "rank": 15,
+        "sides": 163520
+      }
+    },
+    "profiles": [
+      {
+        "arity": 13,
+        "center_loss_per_group": 6174,
+        "full_input_entries_at_f1": "448102555026488821443006038016000",
+        "full_rows_bits": 96,
+        "group_order": "208114637736580743168000",
+        "h": [
+          7,
+          7
+        ],
+        "ports_per_group": 3969,
+        "relative_saving": "-5/7748",
+        "rows_per_group": 262836,
+        "saved_calls_per_group": -2205
+      },
+      {
+        "arity": 15,
+        "center_loss_per_group": 10416,
+        "full_input_entries_at_f1": "623960735952772803122898866848520994816000",
+        "full_rows_bits": 124,
+        "group_order": "27930968965434591767112450048000",
+        "h": [
+          7,
+          9
+        ],
+        "ports_per_group": 7560,
+        "relative_saving": "-17/60870",
+        "rows_per_group": 681744,
+        "saved_calls_per_group": -2856
+      },
+      {
+        "arity": 17,
+        "center_loss_per_group": 18942,
+        "full_input_entries_at_f1": "16330047402223151016733698681096815777690482114560000",
+        "full_rows_bits": 157,
+        "group_order": "59980383884075203672726385914533642240000",
+        "h": [
+          7,
+          11
+        ],
+        "ports_per_group": 14553,
+        "relative_saving": "-19/152864",
+        "rows_per_group": 2077152,
+        "saved_calls_per_group": -4389
+      },
+      {
+        "arity": 19,
+        "center_loss_per_group": 29120,
+        "full_input_entries_at_f1": "5502720958031709460355548976212516838728030868563349188116480000",
+        "full_rows_bits": 193,
+        "group_order": "2060902435720151186326095525680721766346957783040000",
+        "h": [
+          7,
+          13
+        ],
+        "ports_per_group": 23751,
+        "relative_saving": "-59/1063316",
+        "rows_per_group": 5092724,
+        "saved_calls_per_group": -5369
+      },
+      {
+        "arity": 21,
+        "center_loss_per_group": 42350,
+        "full_input_entries_at_f1": "27415842464459290977573283554745354539627219410661195097358630482083840000000",
+        "full_rows_bits": 233,
+        "group_order": "1132992015386677099994486205757869431795095310094129168384000000",
+        "h": [
+          7,
+          15
+        ],
+        "ports_per_group": 36225,
+        "relative_saving": "-25/989004",
+        "rows_per_group": 11538380,
+        "saved_calls_per_group": -6125
+      },
+      {
+        "arity": 17,
+        "center_loss_per_group": 17280,
+        "full_input_entries_at_f1": "12920941513428864695035398688375351763833297305600000",
+        "full_rows_bits": 157,
+        "group_order": "59980383884075203672726385914533642240000",
+        "h": [
+          9,
+          9
+        ],
+        "ports_per_group": 14400,
+        "relative_saving": "-3/29104",
+        "rows_per_group": 1643520,
+        "saved_calls_per_group": -2880
+      },
+      {
+        "arity": 19,
+        "center_loss_per_group": 31152,
+        "full_input_entries_at_f1": "4992510150318834959333689396865266604633267189241214465474560000",
+        "full_rows_bits": 193,
+        "group_order": "2060902435720151186326095525680721766346957783040000",
+        "h": [
+          9,
+          11
+        ],
+        "ports_per_group": 27720,
+        "relative_saving": "-13/332538",
+        "rows_per_group": 4620528,
+        "saved_calls_per_group": -3432
+      },
+      {
+        "arity": 21,
+        "center_loss_per_group": 47424,
+        "full_input_entries_at_f1": "25623811169765837035819789498376681868489242728631454701635117428768768000000",
+        "full_rows_bits": 233,
+        "group_order": "1132992015386677099994486205757869431795095310094129168384000000",
+        "h": [
+          9,
+          13
+        ],
+        "ports_per_group": 45240,
+        "relative_saving": "-1/103694",
+        "rows_per_group": 10784176,
+        "saved_calls_per_group": -2184
+      },
+      {
+        "arity": 23,
+        "center_loss_per_group": 68400,
+        "full_input_entries_at_f1": "1975535708254137671394466096846311394489125088781380313887466760348036146119940505600000000",
+        "full_rows_bits": 277,
+        "group_order": "9965900784703658358028471582104169283870185004809555811165570548629504000000",
+        "h": [
+          9,
+          15
+        ],
+        "ports_per_group": 69000,
+        "relative_saving": "3/2717542",
+        "rows_per_group": 23630800,
+        "saved_calls_per_group": 600
+      },
+      {
+        "arity": 21,
+        "center_loss_per_group": 55902,
+        "full_input_entries_at_f1": "27796923905512527127201490764912143893287228177746304542054919440433152000000",
+        "full_rows_bits": 233,
+        "group_order": "1132992015386677099994486205757869431795095310094129168384000000",
+        "h": [
+          11,
+          11
+        ],
+        "ports_per_group": 53361,
+        "relative_saving": "-1/96684",
+        "rows_per_group": 11698764,
+        "saved_calls_per_group": -2541
+      },
+      {
+        "arity": 23,
+        "center_loss_per_group": 84656,
+        "full_input_entries_at_f1": "2118104532826896200618641235167764767637606319819048314257053969167086271652561944576000000",
+        "full_rows_bits": 278,
+        "group_order": "9965900784703658358028471582104169283870185004809555811165570548629504000000",
+        "h": [
+          11,
+          13
+        ],
+        "ports_per_group": 87087,
+        "relative_saving": "17/4075048",
+        "rows_per_group": 25336168,
+        "saved_calls_per_group": 2431
+      },
+      {
+        "arity": 25,
+        "center_loss_per_group": 121550,
+        "full_input_entries_at_f1": "2469355647637702706509149147376763136586873972547332219355295299287093558031893281229389514250649600000000",
+        "full_rows_bits": 326,
+        "group_order": "1402575762037550245974927108561766348252867730943485007822736244380743658751530106880000000",
+        "h": [
+          11,
+          15
+        ],
+        "ports_per_group": 132825,
+        "relative_saving": "41/4769960",
+        "rows_per_group": 52469560,
+        "saved_calls_per_group": 11275
+      },
+      {
+        "arity": 25,
+        "center_loss_per_group": 127426,
+        "full_input_entries_at_f1": "2425557090582142450284463813649716438415862918875310966538429874105145436164261204825157346588098560000000",
+        "full_rows_bits": 326,
+        "group_order": "1402575762037550245974927108561766348252867730943485007822736244380743658751530106880000000",
+        "h": [
+          13,
+          13
+        ],
+        "ports_per_group": 142129,
+        "relative_saving": "3/262900",
+        "rows_per_group": 51538916,
+        "saved_calls_per_group": 14703
+      },
+      {
+        "arity": 27,
+        "center_loss_per_group": 182000,
+        "full_input_entries_at_f1": "42887496804250394696272667980856534793009202308572241674770182220195148422393354578884226307108896237587859819724800000000",
+        "full_rows_bits": 378,
+        "group_order": "3158319792572967346511990921552877644040826967520685878139638688877923871558001931799000648861614080000000",
+        "h": [
+          13,
+          15
+        ],
+        "ports_per_group": 216775,
+        "relative_saving": "535/42025716",
+        "rows_per_group": 101173020,
+        "saved_calls_per_group": 34775
+      },
+      {
+        "arity": 29,
+        "center_loss_per_group": 258750,
+        "full_input_entries_at_f1": "11529450841897132178858709703665465641320107210994498750544963099497361181088871000340356390068076725781365908568921681381923225600000000000",
+        "full_rows_bits": 433,
+        "group_order": "113790462303685316838654617935741714608151027229281483288102854740433713015166418135577258453604985756921017611059200000000",
+        "h": [
+          15,
+          15
+        ],
+        "ports_per_group": 330625,
+        "relative_saving": "25/1903676",
+        "rows_per_group": 188726500,
+        "saved_calls_per_group": 71875
+      }
+    ]
+  },
+  "community": "80ed882d2a2352529f5be06672459cedf856c1eb",
+  "cover": [
+    {
+      "add_sub": 73440,
+      "child_calls": 1030,
+      "copied_entries": 1600,
+      "direct_calls": 1000,
+      "entries": 6400,
+      "f": 1,
+      "loss": 60,
+      "mul": 16480,
+      "neg": 960,
+      "ports": 30,
+      "rows": 200,
+      "seed": 20261205
+    },
+    {
+      "add_sub": 3932160,
+      "child_calls": 1030,
+      "copied_entries": 51200,
+      "direct_calls": 1000,
+      "entries": 204800,
+      "f": 2,
+      "loss": 60,
+      "mul": 1054720,
+      "neg": 30720,
+      "ports": 30,
+      "rows": 200,
+      "seed": 20261205
+    },
+    {
+      "add_sub": 3932160,
+      "child_calls": 1030,
+      "copied_entries": 51200,
+      "direct_calls": 1000,
+      "entries": 204800,
+      "f": 2,
+      "loss": 60,
+      "mul": 1054720,
+      "neg": 30720,
+      "ports": 30,
+      "rows": 200,
+      "seed": 20261206
+    }
+  ],
+  "field": 2013265921,
+  "local": [
+    {
+      "add_sub": 4040064,
+      "child_calls": 14966,
+      "copied_entries": 896,
+      "entries": 275072,
+      "f": 1,
+      "h": 7,
+      "mul": 1524096,
+      "reverse": false,
+      "rows": 2149,
+      "seed": 20261205
+    },
+    {
+      "add_sub": 4040064,
+      "child_calls": 14966,
+      "copied_entries": 896,
+      "entries": 275072,
+      "f": 1,
+      "h": 7,
+      "mul": 1524096,
+      "reverse": true,
+      "rows": 2149,
+      "seed": 20261205
+    },
+    {
+      "add_sub": 4040064,
+      "child_calls": 14966,
+      "copied_entries": 896,
+      "entries": 275072,
+      "f": 1,
+      "h": 7,
+      "mul": 1524096,
+      "reverse": false,
+      "rows": 2149,
+      "seed": 20261206
+    },
+    {
+      "add_sub": 4040064,
+      "child_calls": 14966,
+      "copied_entries": 896,
+      "entries": 275072,
+      "f": 1,
+      "h": 7,
+      "mul": 1524096,
+      "reverse": true,
+      "rows": 2149,
+      "seed": 20261206
+    }
+  ],
+  "paper": "231fff3d84657fd4e36282e32c099d048bbe6b68",
+  "scope": "exact arithmetic, finite child-call certificates; no wall time or proof performance",
+  "source_sha256": "327cc5053e58b42e9edc98195470a6e66e71c856c22856d920bfd2c0c665a416"
+}
